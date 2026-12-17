@@ -2,7 +2,7 @@
 
 Browser-side machine learning that helps PetFinder.my shelters and donors find the pets that wait longest for adoption. Built for the Kaggle hackathon **PetFinder.my – AI Fur Good**.
 
-**Live shelter tester:** https://joaohounkonnou90-beep.github.io/furguard-care/
+**Live demo:** https://joaohounkonnou90-beep.github.io/furguard-care/ (donor page) · [shelter tester](https://joaohounkonnou90-beep.github.io/furguard-care/shelter.html)
 
 ## What works today
 
@@ -10,7 +10,8 @@ Browser-side machine learning that helps PetFinder.my shelters and donors find t
 | --- | --- |
 | Model 1 — long-stay risk (P(not adopted within 100 days)) | Trained and validated in a public Kaggle notebook |
 | Shelter tester — type a new pet, get a calibrated risk and its 3 main drivers | Live, runs 100 % in the browser |
-| Donor flow, bot protection, transparency ledger, embeddable widget | In progress |
+| Donor page — 3-question quiz, pets ranked by risk, monthly needs, exact fees, test-mode sponsorship, certificate, share link, ledger | Live (test mode, ledger kept in the browser) |
+| Bot protection (Turnstile + Worker), public ledger, Stripe test checkout, embeddable widget | In progress |
 
 ## Model 1 results (5-fold CV grouped by `RescuerID`, 14,993 listings)
 
@@ -31,13 +32,18 @@ The LightGBM model (450 trees) is exported to `docs/furguard_risk_trees.json` an
 ## Repository layout
 
 ```
-docs/       static site served by GitHub Pages (tester + model files)
+docs/       static site served by GitHub Pages (donor page, shelter tester, model files, synthetic pets)
+scripts/    make_synthetic_pets.py: generates the invented demo pets (seed 7)
 notebook/   Kaggle notebook (training, validation, export) and its figures
 ```
 
 ## Data
 
-Trained only on the permitted Kaggle dataset `petfinder-adoption-prediction`. **No competition data is stored in this repository**: re-run the notebook on Kaggle to reproduce the model. Example pets shown in the tester are invented.
+Trained only on the permitted Kaggle dataset `petfinder-adoption-prediction`. **No competition data is stored in this repository**: re-run the notebook on Kaggle to reproduce the model. Pets shown on the site are invented by `scripts/make_synthetic_pets.py` from hand-set distributions; their risk is computed live by the model.
+
+## Fees shown to donors
+
+Card fee: Stripe Malaysia, 3% + RM 1.00 per transaction; recurring billing adds 0.7%. The fixed RM 1 makes small one-off gifts expensive (13% on RM 10), so the page encourages monthly sponsorships. Monthly care budgets come from a transparent rule table in `docs/index.html`, not from the model, and must be validated with a partner shelter.
 
 ## Limitations
 

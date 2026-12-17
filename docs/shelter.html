@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FurGuard shelter tester</title>
+<meta name="claude:search" content="A shelter tool from FurGuard & Care that estimates how likely a pet listing is to wait more than 100 days before adoption. A person fills in a pet's age, breed, health and description, and sees a calibrated risk with the three factors that drive it. It looks like a friendly two-column form with a large percentage dial, in coral and deep blue. Also called an adoption-speed predictor or long-stay risk calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121622);--ink:light-dark(#1b2030,#eef0f6);--soft:light-dark(#5b6275,#a9afc0);--line:light-dark(#e3e5ec,#2b3245);--card:light-dark(#f6f7fb,#1a2030);--deep:light-dark(#1f2f57,#1f2f57);--coral:light-dark(#e8553e,#ff7a62);--calm:light-dark(#2f7d6d,#5cc2ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+header p{margin:10px 0 0;max-width:62ch;color:#d6dcf0}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-bottom:clamp(20px,3vw,36px)}
+nav b{font-size:18px;margin-right:auto}
+nav a{color:#d6dcf0;font-weight:700;text-decoration:none;padding:6px 0}
+nav a[aria-current]{color:#fff;border-bottom:2px solid #ff9a87}
+</style>
+<header class="band"><div class="wrap">
+  <nav><b>FurGuard &amp; Care</b><a href="./">Sponsor a pet</a><a href="shelter.html" aria-current="page">Shelter tester</a><a href="./#how">How it works</a></nav>
+  <h1>Will this pet wait more than 100 days?</h1>
+  <p>Describe a pet as it would appear on its listing. The model runs entirely in your browser, at no cost, and explains what drives the risk.</p>
+</div></header>
+
+<style>
+main .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+fieldset{border:0;padding:0;margin:0;display:contents}
+legend{grid-column:1/-1;font-weight:800;font-size:18px;margin-top:8px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--soft)}
+.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.examples{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.examples span{font-size:14px;color:var(--soft);font-weight:700}
+button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--deep);background:transparent;color:var(--ink);cursor:pointer}
+:root:not([data-theme=light]) button{border-color:var(--soft)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) button{border-color:var(--deep)}}
+.err{grid-column:1/-1;color:var(--coral);font-weight:700;min-height:1.5em;margin:0}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band"><div class="wrap">
+<form id="pet" novalidate>
+  <div class="examples"><span>Try an example listing:</span>
+    <button type="button" data-ex="0">Young kitten</button>
+    <button type="button" data-ex="1">Senior dark dog</button>
+    <button type="button" data-ex="2">Injured cat, short text</button>
+  </div>
+  <fieldset><legend>The pet</legend>
+    <label>Species<select id="type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
+    <label>Name on the listing<input id="name" placeholder="e.g. Bobby (leave empty if none)"></label>
+    <label>Age (months)<input id="age_months" type="number" min="0" max="255" inputmode="numeric"></label>
+    <label>Gender<select id="gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Group, mixed genders</option></select></label>
+    <label>Main breed<select id="breed1"></select></label>
+    <label>Second breed<select id="breed2"></select></label>
+    <label id="otherWrap" class="full" hidden>Other breed: Kaggle BreedID<input id="breed_other" type="number" min="1" max="307" inputmode="numeric"></label>
+    <label>Main coat colour<select id="color1"></select></label>
+    <label>Second coat colour<select id="color2"></select></label>
+    <label>Size when grown<select id="maturity_size"><option value="1">Small</option><option value="2">Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+    <label>Fur length<select id="fur_length"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+  </fieldset>
+  <fieldset><legend>Health</legend>
+    <label>Vaccinated<select id="vaccinated" class="yn"></select></label>
+    <label>Dewormed<select id="dewormed" class="yn"></select></label>
+    <label>Sterilised<select id="sterilized" class="yn"></select></label>
+    <label>Condition<select id="health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></label>
+  </fieldset>
+  <fieldset><legend>The listing</legend>
+    <label>Pets in this listing<input id="quantity" type="number" min="1" max="20" inputmode="numeric"></label>
+    <label>Adoption fee (RM)<input id="fee" type="number" min="0" max="3000" inputmode="numeric"></label>
+    <label>Photos<input id="photo_amt" type="number" min="0" max="30" inputmode="numeric"></label>
+    <label>Videos<input id="video_amt" type="number" min="0" max="10" inputmode="numeric"></label>
+    <label class="full">State<select id="state"></select></label>
+    <label class="full">Description<textarea id="description" placeholder="What a visitor reads on the listing"></textarea></label>
+  </fieldset>
+  <p class="err" id="err" role="alert"></p>
+</form>
+
+<style>
+.result{position:sticky;top:16px;background:var(--card);border-radius:20px;padding:clamp(20px,3vw,32px)}
+@media(max-width:860px){.result{position:static}}
+.result h2{font-size:18px;color:var(--soft);font-weight:800}
+.dial{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
+.dial b{font-size:clamp(56px,9vw,88px);font-weight:800;line-height:1}
+.dial span{font-weight:800;font-size:18px}
+.meter{height:14px;border-radius:99px;background:linear-gradient(90deg,var(--calm),#e9b949 50%,var(--coral));position:relative;margin:14px 0 6px}
+.meter i{position:absolute;top:-6px;width:6px;height:26px;border-radius:4px;background:var(--ink);transform:translateX(-50%);transition:left .3s}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.base{font-size:14px;color:var(--soft);margin:12px 0 22px}
+.result h3{font-size:18px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:12px}
+.f .bar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.f .bar i{display:block;height:100%;border-radius:99px}
+.f em{font-style:normal;font-weight:800;white-space:nowrap}
+.up em{color:var(--coral)}.up .bar i{background:var(--coral)}
+.down em{color:var(--calm)}.down .bar i{background:var(--calm)}
+.note{font-size:14px;color:var(--soft);margin:18px 0 0}
+</style>
+<aside class="result" aria-live="polite">
+  <h2>Risk of waiting more than 100 days</h2>
+  <div class="dial"><b id="pct">…</b><span id="verdict">loading the model</span></div>
+  <div class="meter"><i id="needle" style="left:0%"></i></div>
+  <div class="scale"><span>0%</span><span>Typical listing <span id="avg"></span></span><span>100%</span></div>
+  <p class="base">Compared with a typical listing: a 3-month-old with 3 photos and a short description.</p>
+  <h3>What drives it</h3>
+  <div id="factors"></div>
+  <p class="note" id="hint"></p>
+</aside>
+</div></main>
+
+<style>
+footer{background:var(--card);font-size:14px;color:var(--soft)}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+footer b{display:block;color:var(--ink);font-size:22px}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band"><div class="wrap">
+  <div><b>0.748 ROC-AUC</b>LightGBM, 27 features a shelter can type in, 5-fold validation grouped by rescuer on 14,993 PetFinder.my listings.</div>
+  <div><b>$0 per prediction</b>About 450 small decision trees evaluated in your browser in under 1 ms. No data leaves this page.</div>
+  <div><b>Read with care</b>Trained on Malaysian listings from 2018–2019. A high risk shows a pattern, not a verdict on the pet, and not proof that a donation changes the outcome.</div>
+</div></footer>
+
+<script src="furguard-model.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const BREEDS = [[266, "Domestic Short Hair (cat)"], [265, "Domestic Medium Hair (cat)"], [264, "Domestic Long Hair (cat)"], [307, "Mixed breed (dog)"], [-1, "Other breed (enter its ID)"]];
+const COLORS = [[1, "Black"], [2, "Brown"], [3, "Golden"], [4, "Yellow"], [5, "Cream"], [6, "Gray"], [7, "White"]];
+const STATES = [[41326, "Selangor"], [41401, "Kuala Lumpur"], [41327, "Pulau Pinang"], [41336, "Johor"], [41330, "Perak"], [41332, "Negeri Sembilan"], [41324, "Melaka"], [41325, "Kedah"], [41335, "Pahang"], [41361, "Terengganu"], [41367, "Kelantan"], [41345, "Sabah"], [41342, "Sarawak"], [41380, "Perlis"], [41415, "Labuan"]];
+const opt = (list) => list.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+$("breed1").innerHTML = opt(BREEDS);
+$("breed2").innerHTML = '<option value="0">None</option>' + opt(BREEDS.filter((b) => b[0] > 0));
+$("color1").innerHTML = opt(COLORS);
+$("color2").innerHTML = '<option value="0">None</option>' + opt(COLORS);
+$("state").innerHTML = opt(STATES);
+document.querySelectorAll(".yn").forEach((s) => (s.innerHTML = opt([[1, "Yes"], [2, "No"], [3, "Not sure"]])));
+
+// Sample listings, invented for the demo
+const EXAMPLES = [
+  { type: 2, name: "Mochi", age_months: 2, gender: 2, breed1: 266, breed2: 0, color1: 7, color2: 3, maturity_size: 2, fur_length: 1, vaccinated: 1, dewormed: 1, sterilized: 2, health: 1, quantity: 1, fee: 0, photo_amt: 5, video_amt: 0, state: 41326, description: "Mochi is a playful 2-month-old kitten, litter trained and very curious. She loves chasing toys and napping on laps. Dewormed and first vaccine done. Looking for a loving indoor home." },
+  { type: 1, name: "Bruno", age_months: 96, gender: 1, breed1: 307, breed2: 0, color1: 1, color2: 2, maturity_size: 3, fur_length: 1, vaccinated: 1, dewormed: 1, sterilized: 1, health: 1, quantity: 1, fee: 100, photo_amt: 2, video_amt: 0, state: 41336, description: "Bruno is an 8-year-old gentle boy. Calm, house trained and good on a leash. His owner moved away." },
+  { type: 2, name: "", age_months: 12, gender: 1, breed1: 266, breed2: 0, color1: 6, color2: 0, maturity_size: 2, fur_length: 1, vaccinated: 2, dewormed: 2, sterilized: 2, health: 2, quantity: 1, fee: 0, photo_amt: 1, video_amt: 0, state: 41401, description: "Found injured near the market. Limp on back leg." },
+];
+const FIELDS = ["type", "name", "age_months", "gender", "breed1", "breed2", "color1", "color2", "maturity_size", "fur_length", "vaccinated", "dewormed", "sterilized", "health", "quantity", "fee", "photo_amt", "video_amt", "state", "description"];
+
+function fill(ex) {
+  FIELDS.forEach((k) => { if ($(k)) $(k).value = ex[k] ?? ""; });
+  $("breed_other").value = "";
+  syncOther();
+}
+function syncOther() { $("otherWrap").hidden = $("breed1").value !== "-1"; }
+
+function readPet() {
+  const p = Object.fromEntries(FIELDS.map((k) => [k, $(k).value]));
+  if (p.breed1 === "-1") p.breed1 = $("breed_other").value;
+  return p;
+}
+function check(p) {
+  const n = (v) => (v === "" ? NaN : +v);
+  if (!(n(p.age_months) >= 0 && n(p.age_months) <= 255)) return "Enter an age between 0 and 255 months.";
+  if (!(n(p.breed1) >= 1 && n(p.breed1) <= 307)) return "Enter a breed ID between 1 and 307, or choose a breed from the list.";
+  if (!(n(p.quantity) >= 1)) return "A listing has at least 1 pet.";
+  for (const k of ["fee", "photo_amt", "video_amt"]) if (!(n(p[k]) >= 0)) return "Fee, photos and videos cannot be negative or empty.";
+  return "";
+}
+
+let M = null;
+const pct = (x) => Math.round(x * 100);
+function render() {
+  if (!M) return;
+  const p = readPet(), msg = check(p);
+  $("err").textContent = msg;
+  if (msg) return;
+  const r = FurGuardModel.predict(M.model, M.cal, M.spec, p);
+  const v = pct(r.risk);
+  $("pct").textContent = v + "%";
+  $("verdict").textContent = v >= 45 ? "high risk" : v >= 25 ? "moderate risk" : "low risk";
+  $("needle").style.left = v + "%";
+  const top = r.factors.filter((f) => Math.abs(f.effect) >= 0.005).slice(0, 3);
+  const max = Math.max(0.05, ...top.map((f) => Math.abs(f.effect)));
+  const box = $("factors");
+  box.textContent = "";
+  if (!top.length) box.textContent = "Close to a typical listing: no single factor stands out.";
+  top.forEach((f) => {
+    const d = document.createElement("div");
+    d.className = "f " + (f.effect > 0 ? "up" : "down");
+    const s = document.createElement("span"); s.textContent = f.label;
+    const e = document.createElement("em"); e.textContent = (f.effect > 0 ? "+" : "−") + Math.abs(pct(f.effect)) + " pts";
+    const b = document.createElement("div"); b.className = "bar";
+    const i = document.createElement("i"); i.style.width = (100 * Math.abs(f.effect) / max) + "%";
+    b.append(i); d.append(s, e, b); box.append(d);
+  });
+  const lever = r.factors.find((f) => f.effect > 0.01 && ["photos", "description", "health", "name"].includes(f.key));
+  $("hint").textContent = lever ? `The shelter can act on “${lever.label.toLowerCase()}”: improving it is the quickest way to lower this risk.` : "";
+}
+
+let timer;
+$("pet").addEventListener("input", () => { syncOther(); clearTimeout(timer); timer = setTimeout(render, 120); });
+$("pet").addEventListener("submit", (e) => e.preventDefault());
+document.querySelectorAll("[data-ex]").forEach((b) => b.addEventListener("click", () => { fill(EXAMPLES[+b.dataset.ex]); render(); }));
+
+fill(EXAMPLES[1]);
+Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"].map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })))
+  .then(([model, cal, spec]) => {
+    M = { model, cal, spec };
+    const typical = FurGuardModel.calibrate(cal, FurGuardModel.rawProba(model, spec.features.map((k) => Math.fround(spec.typical_values_for_what_if[k]))));
+    $("avg").textContent = pct(typical) + "%";
+    render();
+  })
+  .catch((e) => { $("verdict").textContent = "the model could not load (" + e.message + ")"; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
