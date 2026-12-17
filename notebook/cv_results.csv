@@ -1,0 +1,6 @@
+model,ROC-AUC,PR-AUC,log-loss,Brier
+1. constant,0.4784,0.2686,0.5933,0.2018
+2. age rule (ranking only),0.6431,0.3657,,
+3. logistic regression,0.6768,0.4427,0.5541,0.1856
+4. LightGBM deployed,0.7484,0.5322,0.5141,0.1699
+5. LightGBM research (ceiling),0.7567,0.5375,0.508,0.1681

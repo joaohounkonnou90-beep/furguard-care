@@ -1,0 +1,9 @@
+# Kaggle competition data must never be committed (non-redistributable)
+data/
+*.csv.zip
+/input/
+train*.csv
+test*.csv
+!notebook/cv_results.csv
+__pycache__/
+.ipynb_checkpoints/
