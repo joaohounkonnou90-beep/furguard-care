@@ -50,7 +50,7 @@ async function loadLedger(env) {
 async function countRejection(env, layer) {
   const l = await loadLedger(env);
   l.rejected[layer] = (l.rejected[layer] || 0) + 1;
-  await env.LEDGER.put(LEDGER_KEY, JSON.stringify(l));
+  try { await env.LEDGER.put(LEDGER_KEY, JSON.stringify(l)); } catch { /* best effort: the request is still refused */ }
 }
 
 async function verifyTurnstile(env, token, ip) {
@@ -94,7 +94,13 @@ async function sponsor(request, env, origin) {
     if (!simulate) await countRejection(env, "rate_limit");
     return json({ ok: false, layer: "rate_limit", msg: "Too many sponsorships from this connection in one hour." }, 429, origin);
   }
-  await env.LEDGER.put(rlKey, String(count + 1), { expirationTtl: 3900 });
+  // KV takes about one write per second per key. A burst that collides on this
+  // counter is itself a bot signal, so a failed write counts as a rate-limit hit.
+  try { await env.LEDGER.put(rlKey, String(count + 1), { expirationTtl: 3900 }); }
+  catch {
+    if (!simulate) await countRejection(env, "rate_limit");
+    return json({ ok: false, layer: "rate_limit", msg: "Too many sponsorships at once from this connection." }, 429, origin);
+  }
 
   // 3. Turnstile: proves a real browser and a likely human
   const t = await verifyTurnstile(env, b.token, ip);
@@ -144,7 +150,8 @@ export default {
     }
     if (url.pathname === "/sponsor" && request.method === "POST") {
       if (reqOrigin && !ALLOWED_ORIGINS.includes(reqOrigin)) return json({ ok: false, layer: "invalid", msg: "Origin not allowed." }, 403, origin);
-      return sponsor(request, env, origin);
+      try { return await sponsor(request, env, origin); }
+      catch (e) { return json({ ok: false, layer: "server", msg: "Temporary server error, please try again." }, 503, origin); }
     }
     return json({ name: "FurGuard & Care API", endpoints: ["GET /ledger", "POST /sponsor"] }, 200, origin);
   },
