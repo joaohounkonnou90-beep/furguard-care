@@ -17,14 +17,14 @@
 /* Rhythm: sections py-12 to py-20 */
 .band{padding-block:clamp(48px,7vw,80px)}
 .quiz{padding-bottom:clamp(32px,4vw,48px)!important}
-.quiz+.matches{padding-top:clamp(16px,2vw,24px)}
+.quiz~.matches{padding-top:clamp(16px,2vw,24px)}
 header.band{padding-block:clamp(28px,4vw,40px) clamp(48px,6vw,72px)}
 body:has(.quiz) header.band{padding-bottom:clamp(80px,10vw,120px)}
 
 /* Type: tight display tracking, tabular numbers wherever figures are compared */
 h1,h2{letter-spacing:-.02em}
 header h1{letter-spacing:-.03em;line-height:1.02}
-.risk b,.bill,.stat .big,.tiles b,#pct,#mpct,table,.need,.gauge+*,.totals{font-variant-numeric:tabular-nums}
+.risk b,.bill,.stat .big,.tiles b,#pct,#mpct,table,.need,.totals,.stats b{font-variant-numeric:tabular-nums}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffb4a5;margin:0 0 16px!important}
 .kicker::before{content:"";width:8px;height:8px;border-radius:99px;background:#ff7a62;box-shadow:0 0 0 4px rgba(255,122,98,.22)}
 
@@ -68,3 +68,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--coral)!important;box-
 th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 
 @media (prefers-reduced-motion:reduce){.pet:hover,.stat a.go:hover{transform:none}}
+
+/* Interface guidelines: headings, skip link, touch, anchors, mobile result bar */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#1b2030;font-weight:800;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow-md);text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+button,a,label,select,input,textarea,.drop{touch-action:manipulation;-webkit-tap-highlight-color:rgba(232,85,62,.15)}
+section[id],h2[id]{scroll-margin-top:16px}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;text-decoration:none;transition:background-color .15s ease-out,border-color .15s ease-out}
+.btnlink:hover{background:light-dark(#f4f6fa,#1f2738);border-color:light-dark(#cdd2de,#3a4360)}
+.btnlink:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hint{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:4px}
+img{height:auto;max-width:100%}
+@media(max-width:860px){html{scroll-padding-bottom:96px}}

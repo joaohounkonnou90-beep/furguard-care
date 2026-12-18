@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f2f57">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
 <title>FurGuard listing widget</title>
 <meta name="claude:search" content="Demo of the FurGuard & Care embeddable widget: one script tag placed under any shelter's pet listing shows the pet's risk of waiting more than 100 days, the main reason, its monthly needs and a Sponsor button. The page shows an example listing from an invented shelter, the copyable embed code, and a box to edit the pet and watch the widget update. Also called a sponsorship badge or listing plugin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +24,7 @@ button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid va
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <style>
 header{background:var(--deep);color:#fff}
@@ -68,7 +71,7 @@ textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
 .err{color:var(--coral);font-weight:700;min-height:1.4em;margin:6px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 </style>
-<main class="demo band"><div class="wrap">
+<main id="main" tabindex="-1" class="demo band"><div class="wrap">
   <div>
     <div class="listing">
       <div class="site">Example listing on an invented shelter site</div>

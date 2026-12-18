@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f2f57">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
 <title>FurGuard shelter tester</title>
 <meta name="claude:search" content="A shelter tool from FurGuard & Care that estimates how likely a pet listing is to wait more than 100 days before adoption. A person fills in a pet's age, breed, health and description, and sees a calibrated risk with the three factors that drive it. It looks like a friendly two-column form with a large percentage dial, in coral and deep blue. Also called an adoption-speed predictor or long-stay risk calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +23,7 @@ h1,h2,h3{line-height:1.05;margin:0}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <style>
 header{background:var(--deep);color:#fff}
@@ -70,7 +73,7 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
 .err{grid-column:1/-1;color:var(--coral);font-weight:700;min-height:1.5em;margin:0}
 @media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
-<main class="band"><div class="wrap">
+<main id="main" tabindex="-1" class="band"><div class="wrap">
 <form id="pet" novalidate>
   <div class="examples"><span>Try an example listing:</span>
     <button type="button" data-ex="0">Young kitten</button>
@@ -78,31 +81,31 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
     <button type="button" data-ex="2">Injured cat, short text</button>
   </div>
   <fieldset><legend>The pet</legend>
-    <label>Species<select id="type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
-    <label>Name on the listing<input id="name" placeholder="e.g. Bobby (leave empty if none)"></label>
-    <label>Age (months)<input id="age_months" type="number" min="0" max="255" inputmode="numeric"></label>
-    <label>Gender<select id="gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Group, mixed genders</option></select></label>
-    <label>Main breed<select id="breed1"></select></label>
-    <label>Second breed<select id="breed2"></select></label>
-    <label id="otherWrap" class="full" hidden>Other breed: Kaggle BreedID<input id="breed_other" type="number" min="1" max="307" inputmode="numeric"></label>
-    <label>Main coat colour<select id="color1"></select></label>
-    <label>Second coat colour<select id="color2"></select></label>
-    <label>Size when grown<select id="maturity_size"><option value="1">Small</option><option value="2">Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
-    <label>Fur length<select id="fur_length"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+    <label>Species<select id="type" name="type" autocomplete="off"><option value="1">Dog</option><option value="2">Cat</option></select></label>
+    <label>Name on the listing<input id="name" name="name" autocomplete="off" placeholder="Bobby…" aria-describedby="nameHint"><small id="nameHint" class="hint">Leave empty if the pet has no name.</small></label>
+    <label>Age (months)<input id="age_months" name="age_months" autocomplete="off" type="number" min="0" max="255" inputmode="numeric"></label>
+    <label>Gender<select id="gender" name="gender" autocomplete="off"><option value="1">Male</option><option value="2">Female</option><option value="3">Group, mixed genders</option></select></label>
+    <label>Main breed<select id="breed1" name="breed1" autocomplete="off"></select></label>
+    <label>Second breed<select id="breed2" name="breed2" autocomplete="off"></select></label>
+    <label id="otherWrap" class="full" hidden>Other breed: Kaggle BreedID<input id="breed_other" name="breed_other" autocomplete="off" type="number" min="1" max="307" inputmode="numeric"></label>
+    <label>Main coat colour<select id="color1" name="color1" autocomplete="off"></select></label>
+    <label>Second coat colour<select id="color2" name="color2" autocomplete="off"></select></label>
+    <label>Size when grown<select id="maturity_size" name="maturity_size" autocomplete="off"><option value="1">Small</option><option value="2">Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+    <label>Fur length<select id="fur_length" name="fur_length" autocomplete="off"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
   </fieldset>
   <fieldset><legend>Health</legend>
-    <label>Vaccinated<select id="vaccinated" class="yn"></select></label>
-    <label>Dewormed<select id="dewormed" class="yn"></select></label>
-    <label>Sterilised<select id="sterilized" class="yn"></select></label>
-    <label>Condition<select id="health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></label>
+    <label>Vaccinated<select id="vaccinated" name="vaccinated" autocomplete="off" class="yn"></select></label>
+    <label>Dewormed<select id="dewormed" name="dewormed" autocomplete="off" class="yn"></select></label>
+    <label>Sterilised<select id="sterilized" name="sterilized" autocomplete="off" class="yn"></select></label>
+    <label>Condition<select id="health" name="health" autocomplete="off"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></label>
   </fieldset>
   <fieldset><legend>The listing</legend>
-    <label>Pets in this listing<input id="quantity" type="number" min="1" max="20" inputmode="numeric"></label>
-    <label>Adoption fee (RM)<input id="fee" type="number" min="0" max="3000" inputmode="numeric"></label>
-    <label>Photos<input id="photo_amt" type="number" min="0" max="30" inputmode="numeric"></label>
-    <label>Videos<input id="video_amt" type="number" min="0" max="10" inputmode="numeric"></label>
-    <label class="full">State<select id="state"></select></label>
-    <label class="full">Description<textarea id="description" placeholder="What a visitor reads on the listing"></textarea></label>
+    <label>Pets in this listing<input id="quantity" name="quantity" autocomplete="off" type="number" min="1" max="20" inputmode="numeric"></label>
+    <label>Adoption fee (RM)<input id="fee" name="fee" autocomplete="off" type="number" min="0" max="3000" inputmode="numeric"></label>
+    <label>Photos<input id="photo_amt" name="photo_amt" autocomplete="off" type="number" min="0" max="30" inputmode="numeric"></label>
+    <label>Videos<input id="video_amt" name="video_amt" autocomplete="off" type="number" min="0" max="10" inputmode="numeric"></label>
+    <label class="full">State<select id="state" name="state" autocomplete="off"></select></label>
+    <label class="full">Description<textarea id="description" name="description" autocomplete="off" placeholder="Calm, house trained, good with children…"></textarea></label>
   </fieldset>
   <p class="err" id="err" role="alert"></p>
 </form>
@@ -325,7 +328,7 @@ async function handle(files) {
   res.forEach((x) => {
     const card = document.createElement("article"); card.className = "shot" + (x === best && ok.length > 1 ? " best" : "");
     if (x.error) { card.innerHTML = '<div class="in">This file could not be read as an image.</div>'; box.append(card); return; }
-    const im = document.createElement("img"); im.src = x.url; im.alt = "Uploaded photo";
+    const im = document.createElement("img"); im.src = x.url; im.alt = "Uploaded photo"; im.width = x.img.naturalWidth; im.height = x.img.naturalHeight;
     const inner = document.createElement("div"); inner.className = "in";
     const sc = document.createElement("div"); sc.innerHTML = "<b></b> / 100"; sc.querySelector("b").textContent = x.r.score;
     inner.append(sc);

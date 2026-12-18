@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f2f57">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
 <title>Sponsor a pet who waits</title>
 <meta name="claude:search" content="FurGuard & Care donor page: a three-question quiz matches a visitor with shelter pets that are likely to wait more than 100 days for adoption, ranked by a browser-side machine-learning model. Each card shows the pet's risk, the main reason, and a monthly care budget; the visitor sponsors in test mode, sees the exact payment fees, gets a shareable certificate, and can watch a public ledger and a simulated bot attack being blocked. Also called a pet sponsorship matcher or adoption fundraising page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +25,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <style>
 header{background:var(--deep);color:#fff}
@@ -59,6 +62,7 @@ header p{margin:12px 0 0;max-width:60ch;color:#d6dcf0}
   </div>
 </div></header>
 
+<main id="main" tabindex="-1">
 <style>
 .quiz{background:var(--card)}
 .quiz .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -139,8 +143,8 @@ canvas{width:100%;height:auto;border-radius:12px}
     <p class="small" id="paymsg" role="status" style="min-height:1.4em"></p>
     <p class="small">Test mode: no money moves and no card is asked. In production, Stripe Checkout sends the gift straight to the shelter's verified account; FurGuard never holds the money.</p>
     <div class="done" id="done" hidden>
-      <canvas id="cert" width="1200" height="630" aria-label="Sponsorship certificate"></canvas>
-      <div class="row"><a id="dl" download="furguard-certificate.png"><button type="button">Download certificate</button></a><button id="share">Copy a link asking friends to help</button></div>
+      <canvas id="cert" width="1200" height="630" role="img" aria-label="Sponsorship certificate"></canvas>
+      <div class="row"><a id="dl" class="btnlink" download="furguard-certificate.png">Download certificate</a><button id="share">Copy a link asking friends to help</button></div>
       <p class="small" id="sharemsg" role="status"></p>
     </div>
   </div>
@@ -202,6 +206,7 @@ th{color:var(--soft);font-weight:700}
   <div><b>Read with care</b><p>A high risk is a pattern seen in 2018–2019 Malaysian listings, not a verdict on a pet, and not proof that a gift changes the outcome.</p></div>
 </div>
 </section>
+</main>
 
 <script src="furguard-model.js"></script>
 <script src="furguard-shared.js"></script>
@@ -210,7 +215,9 @@ th{color:var(--soft);font-weight:700}
 {
 const $ = (i) => document.getElementById(i);
 const { COLORS, needs, reason, portrait } = FurGuardShared;
-const RM = (x) => "RM " + x.toFixed(2);
+const MYR = new Intl.NumberFormat("en-MY", { style: "currency", currency: "MYR" });
+const PCT = new Intl.NumberFormat("en-MY", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const RM = (x) => MYR.format(x);
 const state = { species: "any", mode: "monthly", heart: "waiting", page: 0, sel: null, amount: null };
 let M, PETS = [];
 
@@ -290,7 +297,7 @@ function renderGive() {
   const opts = [...new Set(amountsFor(p))];
   if (!opts.includes(state.amount) && !state.custom) state.amount = opts[1];
   $("amts").innerHTML = opts.map((a) => `<button aria-pressed="${!state.custom && a === state.amount}" data-amt="${a}">RM ${a}${a === nd.total ? (state.mode === "monthly" ? " (all needs)" : "") : ""}${state.mode === "monthly" ? "/mo" : ""}</button>`).join("") +
-    `<input id="custom" type="number" min="5" max="5000" inputmode="decimal" placeholder="Other amount" aria-label="Other amount in RM" value="${state.custom ? state.amount : ""}">`;
+    `<input id="custom" name="amount" autocomplete="off" type="number" min="5" max="5000" inputmode="decimal" placeholder="Other amount, e.g. 45…" aria-label="Other amount in RM" value="${state.custom ? state.amount : ""}">`;
   renderBill();
 }
 function renderBill() {
@@ -299,7 +306,7 @@ function renderBill() {
   $("b-fee").textContent = "− " + RM(f.card);
   $("b-recrow").hidden = state.mode !== "monthly";
   $("b-rec").textContent = "− " + RM(f.rec);
-  $("b-net").textContent = RM(f.net) + (g ? ` (${((100 * f.net) / g).toFixed(1)}%)` : "");
+  $("b-net").textContent = RM(f.net) + (g ? ` (${PCT.format(f.net / g)})` : "");
   $("s-net").style.width = g ? (100 * f.net) / g + "%" : "0";
   $("s-fee").style.width = g ? (100 * (f.card + f.rec)) / g + "%" : "0";
   $("b-tip").textContent = g && g < 20 ? "Small gifts lose a lot to the fixed RM 1 card fee: a monthly gift of RM 20 or more keeps fees under 9%." : "The fixed RM 1 fee is why we suggest monthly gifts over many small ones.";
