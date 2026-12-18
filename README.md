@@ -2,7 +2,7 @@
 
 Browser-side machine learning that helps PetFinder.my shelters and donors find the pets that wait longest for adoption. Built for the Kaggle hackathon **PetFinder.my – AI Fur Good**.
 
-**Live demo:** https://joaohounkonnou90-beep.github.io/furguard-care/ (donor page) · [shelter tester](https://joaohounkonnou90-beep.github.io/furguard-care/shelter.html)
+**Live demo:** https://joaohounkonnou90-beep.github.io/furguard-care/ (donor page) · [shelter tester](https://joaohounkonnou90-beep.github.io/furguard-care/shelter.html) · [listing widget](https://joaohounkonnou90-beep.github.io/furguard-care/widget.html)
 
 ## What works today
 
@@ -11,7 +11,8 @@ Browser-side machine learning that helps PetFinder.my shelters and donors find t
 | Model 1 — long-stay risk (P(not adopted within 100 days)) | Trained and validated in a public Kaggle notebook |
 | Shelter tester — type a new pet, get a calibrated risk and its 3 main drivers | Live, runs 100 % in the browser |
 | Donor page — 3-question quiz, pets ranked by risk, monthly needs, exact fees, test-mode sponsorship, certificate, share link, ledger | Live (test mode, ledger kept in the browser) |
-| Bot protection (Turnstile + Worker), public ledger, Stripe test checkout, embeddable widget | In progress |
+| Embeddable listing widget — one script tag under any listing, Shadow DOM, risk computed by the visitor's browser | Live |
+| Bot protection (Turnstile + Worker), public ledger, Stripe test checkout | In progress |
 
 ## Model 1 results (5-fold CV grouped by `RescuerID`, 14,993 listings)
 
@@ -36,6 +37,17 @@ docs/       static site served by GitHub Pages (donor page, shelter tester, mode
 scripts/    make_synthetic_pets.py: generates the invented demo pets (seed 7)
 notebook/   Kaggle notebook (training, validation, export) and its figures
 ```
+
+## Embed the widget
+
+```html
+<div class="furguard-pet"
+     data-pet='{"name":"Bruno","type":1,"age_months":96,"color1":1,"vaccinated":1,"photo_amt":2,"description":"..."}'
+     data-sponsor-url="https://your-shelter.example/sponsor"></div>
+<script src="https://joaohounkonnou90-beep.github.io/furguard-care/widget.js" async></script>
+```
+
+Fields use the PetFinder.my listing codes; missing ones get neutral defaults. The widget loads the model once (about 1 MB, cached), styles itself in a Shadow DOM, and sends no data anywhere.
 
 ## Data
 

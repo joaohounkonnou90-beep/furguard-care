@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FurGuard listing widget</title>
+<meta name="claude:search" content="Demo of the FurGuard & Care embeddable widget: one script tag placed under any shelter's pet listing shows the pet's risk of waiting more than 100 days, the main reason, its monthly needs and a Sponsor button. The page shows an example listing from an invented shelter, the copyable embed code, and a box to edit the pet and watch the widget update. Also called a sponsorship badge or listing plugin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121622);--ink:light-dark(#1b2030,#eef0f6);--soft:light-dark(#5b6275,#a9afc0);--line:light-dark(#e3e5ec,#2b3245);--card:light-dark(#f6f7fb,#1a2030);--deep:#1f2f57;--coral:light-dark(#e8553e,#ff7a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-bottom:clamp(20px,3vw,36px)}
+nav b{font-size:18px;margin-right:auto}
+nav a{color:#d6dcf0;font-weight:700;text-decoration:none;padding:6px 0}
+nav a[aria-current]{color:#fff;border-bottom:2px solid #ff9a87}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:800;max-width:20ch}
+header p{margin:12px 0 0;max-width:62ch;color:#d6dcf0}
+</style>
+<header class="band"><div class="wrap">
+  <nav><b>FurGuard &amp; Care</b><a href="./">Sponsor a pet</a><a href="shelter.html">Shelter tester</a><a href="widget.html" aria-current="page">Listing widget</a><a href="./#how">How it works</a></nav>
+  <h1>One line of code under any pet listing</h1>
+  <p>A shelter, or PetFinder.my itself, pastes the widget below a listing. Each visitor's browser computes the pet's risk and shows a Sponsor button: no server, no account, no cost per view.</p>
+</div></header>
+
+<style>
+.demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.demo .wrap{grid-template-columns:minmax(0,1fr)}}
+.listing{border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--card)}
+.listing .site{font-size:13px;color:var(--soft);font-weight:700;margin-bottom:12px}
+.listing h2{font-size:28px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.facts span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px}
+.listing p{margin:0 0 16px}
+.side h2{font-size:22px;margin-bottom:8px}
+pre{background:#14192a;color:#e6e9f2;border-radius:14px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.5;margin:10px 0}
+textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
+.small{font-size:14px;color:var(--soft)}
+.err{color:var(--coral);font-weight:700;min-height:1.4em;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+<main class="demo band"><div class="wrap">
+  <div>
+    <div class="listing">
+      <div class="site">Example listing on an invented shelter site</div>
+      <h2 id="lname">Bruno</h2>
+      <div class="facts" id="lfacts"></div>
+      <p id="ldesc"></p>
+      <div class="furguard-pet" id="w" data-sponsor-url="./#pet-02"></div>
+    </div>
+    <p class="small">The shelter and the pet are invented for this demo. The widget above is the real one, loaded from the same file a shelter would use.</p>
+  </div>
+  <div class="side">
+    <h2>Embed code</h2>
+    <p class="small">Fill <code>data-pet</code> with the listing's fields (the same ones a shelter types on PetFinder.my) and point <code>data-sponsor-url</code> at the shelter's sponsorship page.</p>
+    <pre id="code"></pre>
+    <div class="row"><button id="copy">Copy the code</button><span class="small" id="copied" role="status"></span></div>
+    <h2 style="margin-top:24px">Try another pet</h2>
+    <p class="small">Edit the fields and the widget updates. Type: 1 dog, 2 cat. Vaccinated, dewormed, sterilized: 1 yes, 2 no, 3 not sure. Health: 1 healthy, 2 minor injury, 3 serious injury.</p>
+    <textarea id="pet" spellcheck="false" aria-label="Pet fields as JSON"></textarea>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+</div></main>
+
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const SRC = new URL("widget.js", location.href).href;
+const start = { name: "Bruno", type: 1, age_months: 96, breed1: 307, color1: 1, color2: 2, maturity_size: 3, vaccinated: 1, dewormed: 1, sterilized: 1, health: 1, photo_amt: 2, fee: 100, state: 41336, description: "Bruno is an 8-year-old gentle boy. Calm, house trained and good on a leash. His owner moved away." };
+
+function showListing(p) {
+  $("lname").textContent = p.name || "";
+  const facts = [p.type === 2 ? "Cat" : "Dog", p.age_months < 24 ? `${p.age_months} months` : `${Math.floor(p.age_months / 12)} years`, p.fee ? `Fee RM ${p.fee}` : "Free adoption", p.vaccinated === 1 ? "Vaccinated" : "Not vaccinated"];
+  $("lfacts").replaceChildren(...facts.map((t) => { const s = document.createElement("span"); s.textContent = t; return s; }));
+  $("ldesc").textContent = p.description || "";
+}
+function showCode(p) {
+  const attr = JSON.stringify(p).replace(/'/g, "&#39;");
+  $("code").textContent = `<div class="furguard-pet"\n     data-pet='${attr}'\n     data-sponsor-url="https://your-shelter.example/sponsor"></div>\n<script src="${SRC}" async><\/script>`;
+}
+function apply(p) {
+  $("w").dataset.pet = JSON.stringify(p);
+  showListing(p); showCode(p);
+  if (window.FurGuardWidget) FurGuardWidget.render($("w"));
+}
+$("pet").value = JSON.stringify(start, null, 1);
+apply(start);
+$("pet").addEventListener("input", () => {
+  try { const p = JSON.parse($("pet").value); $("err").textContent = ""; apply(p); }
+  catch { $("err").textContent = "Not valid JSON yet: check commas and quotes."; }
+});
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("code").textContent); $("copied").textContent = "Copied."; }
+  catch { $("copied").textContent = "Select the code above and copy it."; }
+});
+}
+</script>
+<script src="widget.js"></script>
+</body>
+</html>
