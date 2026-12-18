@@ -11,6 +11,7 @@ Browser-side machine learning that helps PetFinder.my shelters and donors find t
 | Model 1 — long-stay risk (P(not adopted within 100 days)) | Trained and validated in a public Kaggle notebook |
 | Shelter tester — type a new pet, get a calibrated risk and its 3 main drivers | Live, runs 100 % in the browser |
 | Donor page — 3-question quiz, pets ranked by risk, monthly needs, exact fees, test-mode sponsorship, certificate, share link, ledger | Live (test mode, ledger kept in the browser) |
+| Photo coach — measures sharpness, light, contrast and framing in the browser, picks the best cover photo, and proves itself by re-scoring a blurred and a darkened copy | Live, on the shelter page |
 | Embeddable listing widget — one script tag under any listing, Shadow DOM, risk computed by the visitor's browser | Live |
 | Bot protection (Turnstile + Worker), public ledger, Stripe test checkout | In progress |
 
@@ -52,6 +53,14 @@ Fields use the PetFinder.my listing codes; missing ones get neutral defaults. Th
 ## Data
 
 Trained only on the permitted Kaggle dataset `petfinder-adoption-prediction`. **No competition data is stored in this repository**: re-run the notebook on Kaggle to reproduce the model. Pets shown on the site are invented by `scripts/make_synthetic_pets.py` from hand-set distributions; their risk is computed live by the model.
+
+## Photo coach
+
+`docs/photo-coach.js` measures each photo at 400 px in the browser: variance of the Laplacian (sharpness), mean and spread of luminance (light, contrast), share of clipped pixels, and the share of detail in the central 60 % of the frame. Thresholds are provisional and listed in the file. It does not predict clicks: the Pawpularity metadata flags explain almost none of the score, so no percentage is promised. A built-in check blurs and darkens a copy of the best photo; both copies must score lower.
+
+## Payments
+
+The demo simulates payment, as the competition requires. In production the payment account belongs to PetFinder.my or the shelter (Stripe Malaysia or a local FPX gateway) and pays them directly; FurGuard only ranks pets and draws the interface, and never holds money.
 
 ## Fees shown to donors
 

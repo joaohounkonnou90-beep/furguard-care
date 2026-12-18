@@ -126,6 +126,41 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
 </div></main>
 
 <style>
+.coach{background:var(--card)}
+.coach h2{font-size:clamp(26px,3.5vw,36px)}
+.coach .lead{max-width:62ch;color:var(--soft);margin:8px 0 18px}
+.drop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:2px dashed var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.drop.over{border-color:var(--coral)}
+.drop input{font:inherit;font-size:16px;max-width:100%}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
+.shot{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.shot.best{border-color:var(--calm);box-shadow:0 0 0 2px var(--calm)}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.shot .in{padding:14px 16px;display:grid;gap:8px}
+.shot b{font-size:28px}
+.shot .badge{font-weight:800;color:var(--calm)}
+.shot ul{margin:0;padding-left:18px}
+.shot .nums{font-size:13px;color:var(--soft)}
+.check{margin-top:22px;background:var(--bg);border-radius:16px;padding:16px 18px}
+.check table{width:100%;border-collapse:collapse;font-size:14px}
+.check th,.check td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+</style>
+<section class="coach band" id="photos"><div class="wrap">
+  <h2>Photo coach</h2>
+  <p class="lead">Add up to three photos of the pet. Your browser measures sharpness, light, contrast and framing, picks the best cover photo and says what to fix. Photos never leave this page.</p>
+  <label class="drop" id="drop">Choose or drop photos <input id="files" type="file" accept="image/*" multiple></label>
+  <div class="shots" id="shots"></div>
+  <div class="check" id="check" hidden>
+    <h3 style="font-size:18px;margin-bottom:6px">Does the coach really measure something?</h3>
+    <p class="small" style="margin:0 0 10px;color:var(--soft)">We blur and darken a copy of your best photo and measure again. A working coach must give the damaged copies a lower score.</p>
+    <div class="scroll"><table><thead><tr><th>Version</th><th>Score</th><th>Sharpness</th><th>Brightness</th></tr></thead><tbody id="checkrows"></tbody></table></div>
+  </div>
+  <p class="small" style="color:var(--soft);margin-top:16px">These are image-quality measurements with provisional thresholds, not a prediction of clicks: the PetFinder photo flags are known to predict popularity very poorly, so we promise no percentage.</p>
+</div></section>
+
+<style>
 footer{background:var(--card);font-size:14px;color:var(--soft)}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 footer b{display:block;color:var(--ink);font-size:22px}
@@ -138,6 +173,7 @@ footer b{display:block;color:var(--ink);font-size:22px}
 </div></footer>
 
 <script src="furguard-model.js"></script>
+<script src="photo-coach.js"></script>
 <script>
 {
 const $ = (i) => document.getElementById(i);
@@ -225,6 +261,51 @@ Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"
     render();
   })
   .catch((e) => { $("verdict").textContent = "the model could not load (" + e.message + ")"; });
+}
+</script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const C = window.FurGuardPhotoCoach;
+const loadImg = (file) => new Promise((ok, ko) => { const u = URL.createObjectURL(file); const i = new Image(); i.onload = () => ok({ img: i, url: u }); i.onerror = () => ko(new Error("not an image")); i.src = u; });
+async function handle(files) {
+  const list = [...files].filter((f) => f.type.startsWith("image/")).slice(0, 3);
+  if (!list.length) return;
+  const res = [];
+  for (const f of list) {
+    try { const { img, url } = await loadImg(f); res.push({ name: f.name, url, img, r: C.analyse(img) }); }
+    catch { res.push({ name: f.name, error: true }); }
+  }
+  const ok = res.filter((x) => !x.error);
+  const best = ok.length ? ok.reduce((a, b) => (b.r.score > a.r.score ? b : a)) : null;
+  const box = $("shots"); box.textContent = "";
+  res.forEach((x) => {
+    const card = document.createElement("article"); card.className = "shot" + (x === best && ok.length > 1 ? " best" : "");
+    if (x.error) { card.innerHTML = '<div class="in">This file could not be read as an image.</div>'; box.append(card); return; }
+    const im = document.createElement("img"); im.src = x.url; im.alt = "Uploaded photo";
+    const inner = document.createElement("div"); inner.className = "in";
+    const sc = document.createElement("div"); sc.innerHTML = "<b></b> / 100"; sc.querySelector("b").textContent = x.r.score;
+    inner.append(sc);
+    if (x === best && ok.length > 1) { const bd = document.createElement("div"); bd.className = "badge"; bd.textContent = "Best cover photo"; inner.append(bd); }
+    const ul = document.createElement("ul");
+    (x.r.tips.length ? x.r.tips : ["Good photo: sharp, well lit and well framed."]).forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.append(li); });
+    const m = x.r.metrics, nums = document.createElement("div"); nums.className = "nums";
+    nums.textContent = `Sharpness ${Math.round(m.sharpness)} · brightness ${Math.round(m.brightness)} · contrast ${Math.round(m.contrast)} · centre detail ${Math.round(m.centre * 100)}% · ${m.width}×${m.height}`;
+    inner.append(ul, nums); card.append(im, inner); box.append(card);
+  });
+  if (best) {
+    const rows = [["Your photo", best.img], ["Blurred copy", C.degrade(best.img, "blur")], ["Darkened copy", C.degrade(best.img, "dark")]];
+    const tb = $("checkrows"); tb.textContent = "";
+    rows.forEach(([label, im]) => { const r = C.analyse(im); const tr = document.createElement("tr");
+      [label, r.score, Math.round(r.metrics.sharpness), Math.round(r.metrics.brightness)].forEach((v) => { const td = document.createElement("td"); td.textContent = v; tr.append(td); }); tb.append(tr); });
+    $("check").hidden = false;
+  }
+}
+$("files").addEventListener("change", (e) => handle(e.target.files));
+const drop = $("drop");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => handle(e.dataTransfer.files));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
