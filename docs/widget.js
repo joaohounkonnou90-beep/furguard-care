@@ -29,7 +29,7 @@
     .why{font-weight:700;margin-top:4px}
     .bot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:#f6f7fb}
     .need{font-size:14px}
-    a{display:inline-block;background:#e8553e;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;min-height:44px;box-sizing:border-box}
+    a{display:inline-block;background:#cc3d26;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;min-height:44px;box-sizing:border-box}
     a:focus-visible{outline:3px solid #1f2f57;outline-offset:2px}
     .foot{font-size:12px;color:#5b6275;padding:8px 16px 12px}
     .low .risk{color:#2f7d6d}
