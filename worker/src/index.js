@@ -131,7 +131,13 @@ export default {
     const reqOrigin = request.headers.get("origin") || "";
     const origin = ALLOWED_ORIGINS.includes(reqOrigin) ? reqOrigin : ALLOWED_ORIGINS[0];
     const url = new URL(request.url);
-    if (request.method === "OPTIONS") return json({}, 204, origin);
+    // A 204 response must have no body, or the Response constructor throws.
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: {
+      "access-control-allow-origin": origin,
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "content-type",
+      "access-control-max-age": "86400",
+    } });
     if (url.pathname === "/ledger" && request.method === "GET") {
       const l = await loadLedger(env);
       return json({ ...l, configured: !!env.TURNSTILE_SECRET }, 200, origin);
