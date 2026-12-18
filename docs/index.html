@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sponsor a pet who waits</title>
-<meta name="claude:search" content="FurGuard & Care donor page: a three-question quiz matches a visitor with shelter pets that are likely to wait more than 100 days for adoption, ranked by a browser-side machine-learning model. Each card shows the pet's risk, the main reason, and a monthly care budget; the visitor sponsors in test mode, sees the exact payment fees, and gets a shareable certificate. Also called a pet sponsorship matcher or adoption fundraising page.">
+<meta name="claude:search" content="FurGuard & Care donor page: a three-question quiz matches a visitor with shelter pets that are likely to wait more than 100 days for adoption, ranked by a browser-side machine-learning model. Each card shows the pet's risk, the main reason, and a monthly care budget; the visitor sponsors in test mode, sees the exact payment fees, gets a shareable certificate, and can watch a public ledger and a simulated bot attack being blocked. Also called a pet sponsorship matcher or adoption fundraising page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -111,7 +111,9 @@ canvas{width:100%;height:auto;border-radius:12px}
     <p id="gsub" class="small">Pick a pet above to see its monthly needs.</p>
     <div id="needs"></div>
     <div class="amts" id="amts"></div>
+    <div id="ts" style="min-height:66px;margin:6px 0 10px"></div>
     <button class="cta" id="pay">Sponsor in test mode</button>
+    <p class="small" id="paymsg" role="status" style="min-height:1.4em"></p>
     <p class="small">Test mode: no money moves and no card is asked. In production, Stripe Checkout sends the gift straight to the shelter's verified account; FurGuard never holds the money.</p>
     <div class="done" id="done" hidden>
       <canvas id="cert" width="1200" height="630" aria-label="Sponsorship certificate"></canvas>
@@ -139,16 +141,26 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{color:var(--soft);font-weight:700}
 .scroll{overflow-x:auto}
+.layers{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.layers span{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.attack{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.attack h3{font-size:20px;margin-bottom:4px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style>
 <section class="ledger band" id="ledger">
 <div class="wrap">
-  <h2>Transparency ledger</h2>
-  <p class="small">Every sponsorship, its fee and what the shelter receives. In this demo the ledger lives only in your browser; the production version keeps a public one, with rejected (bot) attempts counted separately.</p>
-  <div class="tot"><div><b id="t-n">0</b>sponsorships</div><div><b id="t-gift">RM 0</b>given</div><div><b id="t-net">RM 0</b>reached shelters</div></div>
+  <h2>Public transparency ledger</h2>
+  <p class="small" id="lsrc">Every test sponsorship made by any visitor, its fees and what the shelter receives, kept by our Cloudflare Worker. Rejected attempts are counted by the layer that stopped them.</p>
+  <div class="tot"><div><b id="t-n">0</b>sponsorships</div><div><b id="t-gift">RM 0</b>given</div><div><b id="t-net">RM 0</b>reached shelters</div><div><b id="t-rej">0</b>attempts rejected</div></div>
+  <div class="layers" id="rej"></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Pet</th><th>Type</th><th>Gift</th><th>Fees</th><th>To shelter</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <p class="small" id="empty">No sponsorship yet in this browser.</p>
-  <button id="clear" hidden>Clear my demo ledger</button>
+  <p class="small" id="empty">No sponsorship yet.</p>
+  <div class="attack">
+    <h3>Try to cheat it</h3>
+    <p class="small">This button acts like a bot: it fires 20 sponsorships at once with a fake human-check token and an inhumanly fast session. Watch which layer stops each one. Simulated attempts are not added to the public ledger.</p>
+    <button id="attack">Simulate a bot attack</button>
+    <div id="attackout" class="layers" aria-live="polite"></div>
+  </div>
 </div>
 </section>
 
@@ -170,6 +182,7 @@ th{color:var(--soft);font-weight:700}
 
 <script src="furguard-model.js"></script>
 <script src="furguard-shared.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 {
 const $ = (i) => document.getElementById(i);
@@ -266,18 +279,41 @@ function pick(id, scroll = true) {
   if (scroll) $("give").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// --- Ledger kept in this browser only (demo) ---
-const KEY = "furguard.ledger.v1";
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-const save = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch {} };
-function renderLedger() {
-  const l = load();
+// --- Public ledger and sponsorships through the FurGuard Worker (Cloudflare) ---
+const API = "https://furguard-api.joaohounkonnou90.workers.dev";
+const SITE_KEY = "0x4AAAAAAG1S6O2oJ2W-K5NE";
+const LAYERS = { invalid: "Invalid data", rate_limit: "Rate limit", turnstile: "Human check (Turnstile)", behaviour: "Behaviour rules" };
+const sess = { start: performance.now(), moves: 0, keys: 0 };
+addEventListener("pointermove", () => sess.moves++, { passive: true });
+addEventListener("keydown", () => sess.keys++);
+let tsToken = "", tsId = null;
+function mountTurnstile() {
+  if (!window.turnstile || tsId !== null) return;
+  tsId = turnstile.render("#ts", { sitekey: SITE_KEY, theme: "auto", callback: (t) => (tsToken = t), "expired-callback": () => (tsToken = ""), "error-callback": () => (tsToken = "") });
+}
+const tsWait = setInterval(() => { if (window.turnstile) { clearInterval(tsWait); mountTurnstile(); } }, 300);
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+
+async function renderLedger() {
+  let l;
+  try { l = await fetch(API + "/ledger", { cache: "no-store" }).then((r) => r.json()); }
+  catch { $("lsrc").textContent = "The public ledger could not be reached right now."; return; }
   const tr = (e) => { const r = document.createElement("tr"); [new Date(e.t).toLocaleDateString(), e.pet, e.mode === "monthly" ? "Monthly" : "One-off", RM(e.gift), RM(e.fees), RM(e.net)].forEach((v) => { const d = document.createElement("td"); d.textContent = v; r.append(d); }); return r; };
-  $("rows").replaceChildren(...l.slice().reverse().map(tr));
-  $("empty").hidden = l.length > 0; $("clear").hidden = !l.length;
-  $("t-n").textContent = l.length;
-  $("t-gift").textContent = "RM " + l.reduce((s, e) => s + e.gift, 0).toFixed(0);
-  $("t-net").textContent = "RM " + l.reduce((s, e) => s + e.net, 0).toFixed(0);
+  $("rows").replaceChildren(...l.entries.slice(0, 20).map(tr));
+  $("empty").hidden = l.entries.length > 0;
+  $("t-n").textContent = l.totals.n;
+  $("t-gift").textContent = "RM " + Math.round(l.totals.gift);
+  $("t-net").textContent = "RM " + Math.round(l.totals.net);
+  const rej = l.rejected || {};
+  $("t-rej").textContent = Object.values(rej).reduce((a, b) => a + b, 0);
+  $("rej").replaceChildren(...Object.entries(LAYERS).map(([k, v]) => { const sp = document.createElement("span"); sp.textContent = `${v}: ${rej[k] || 0}`; return sp; }));
+}
+
+async function sendSponsorship(p, g) {
+  const body = { petId: p.id, petName: p.name, mode: state.mode, gift: g, token: tsToken, idem: uid(),
+    session: { fillMs: Math.round(performance.now() - sess.start), pointerMoves: sess.moves, keys: sess.keys } };
+  const r = await fetch(API + "/sponsor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  return r.json();
 }
 
 function drawCertificate(p, gift) {
@@ -308,13 +344,32 @@ $("more").addEventListener("click", () => { state.page++; state.sel = null; rend
 $("grid").addEventListener("click", (e) => { const b = e.target.closest("[data-pick]"); if (b) pick(b.dataset.pick); });
 $("amts").addEventListener("click", (e) => { const b = e.target.closest("[data-amt]"); if (!b) return; state.amount = +b.dataset.amt; state.custom = false; renderGive(); });
 $("amts").addEventListener("input", (e) => { if (e.target.id !== "custom") return; state.amount = +e.target.value || 0; state.custom = true; $("amts").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false")); renderBill(); });
-$("pay").addEventListener("click", () => {
+$("pay").addEventListener("click", async () => {
   const p = PETS.find((x) => x.id === state.sel); const g = +state.amount;
   if (!p || !(g >= 5)) return;
-  const f = fees(g);
-  const l = load(); l.push({ t: Date.now(), pet: p.name, id: p.id, mode: state.mode, gift: g, fees: +(f.card + f.rec).toFixed(2), net: +f.net.toFixed(2) }); save(l);
-  renderLedger(); drawCertificate(p, g); $("done").hidden = false; $("sharemsg").textContent = "";
+  if (!tsToken) { $("paymsg").textContent = "Please wait for the human check above to finish, then try again."; return; }
+  $("pay").disabled = true; $("paymsg").textContent = "Checking…";
+  let res;
+  try { res = await sendSponsorship(p, g); } catch { res = { ok: false, msg: "The server could not be reached. Try again in a moment." }; }
+  if (window.turnstile && tsId !== null) { turnstile.reset(tsId); tsToken = ""; }
+  $("pay").disabled = false;
+  if (!res.ok) { $("paymsg").textContent = "Not recorded: " + (res.msg || "unknown error"); renderLedger(); return; }
+  $("paymsg").textContent = res.duplicate ? "Already recorded." : "Recorded in the public ledger (test mode, no money moved).";
+  drawCertificate(p, g); $("done").hidden = false; $("sharemsg").textContent = "";
+  renderLedger();
   $("done").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+$("attack").addEventListener("click", async () => {
+  const p = PETS.find((x) => x.id === state.sel) || PETS[0];
+  $("attack").disabled = true; $("attackout").textContent = "Attacking…";
+  const shots = Array.from({ length: 20 }, () => fetch(API + "/sponsor", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ petId: p.id, petName: p.name, mode: "once", gift: 30, token: "fake-bot-token", simulate: true, session: { fillMs: 40, pointerMoves: 0, keys: 0 } }) })
+    .then((r) => r.json()).catch(() => ({ ok: false, layer: "network" })));
+  const out = await Promise.all(shots);
+  const tally = {};
+  out.forEach((o) => { const k = o.ok ? "accepted" : o.layer || "other"; tally[k] = (tally[k] || 0) + 1; });
+  $("attackout").replaceChildren(...Object.entries(tally).map(([k, n]) => { const sp = document.createElement("span"); sp.textContent = `${n} × ${k === "accepted" ? "accepted (should be 0)" : "blocked by " + (LAYERS[k] || k)}`; return sp; }));
+  $("attack").disabled = false;
 });
 $("share").addEventListener("click", async () => {
   const p = PETS.find((x) => x.id === state.sel); if (!p) return;
@@ -323,7 +378,6 @@ $("share").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(text); $("sharemsg").textContent = "Copied. Paste it in WhatsApp or Facebook."; }
   catch { $("sharemsg").textContent = text; }
 });
-$("clear").addEventListener("click", () => { save([]); renderLedger(); });
 
 Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })))
   .then(([model, cal, spec, pets]) => {
