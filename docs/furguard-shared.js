@@ -18,7 +18,9 @@ function needs(p) {
 function reason(p, f) {
   const yrs = Math.floor(p.age_months / 12);
   const m = {
-    age: p.age_months >= 24 ? `Older pets wait longer: ${yrs} years old` : `At ${p.age_months} months, past the age most adopters look for`,
+    age: p.age_months >= 84 ? `A senior at ${yrs} years: older pets wait the longest`
+      : p.age_months >= 24 ? `An adult at ${yrs} years: most adopters want a ${p.type === 2 ? "kitten" : "puppy"}`
+      : `At ${p.age_months} months, past the age most adopters look for`,
     colour: `${COLORS[p.color1][0][0].toUpperCase() + COLORS[p.color1][0].slice(1)} coats are often overlooked`,
     condition: "Has a health condition that worries adopters",
     health: "Not yet vaccinated or sterilised",

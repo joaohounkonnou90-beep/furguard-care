@@ -30,11 +30,24 @@ nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-bottom:cl
 nav b{font-size:18px;margin-right:auto}
 nav a{color:#d6dcf0;font-weight:700;text-decoration:none;padding:6px 0}
 nav a[aria-current]{color:#fff;border-bottom:2px solid #ff9a87}
+.nav-links{display:flex;gap:6px 20px;flex-wrap:wrap}
+@media(max-width:640px){nav b{flex:1 0 100%}.nav-links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;margin-inline:-4px;padding-inline:4px}.nav-links::-webkit-scrollbar{display:none}.nav-links a{white-space:nowrap;flex:0 0 auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 14px 12px}
+.tiles b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;color:#ff9a87;line-height:1.1}
+.tiles span{font-size:13px;color:#d6dcf0;line-height:1.3;display:block;margin-top:4px}
 </style>
 <header class="band"><div class="wrap">
-  <nav><b>FurGuard &amp; Care</b><a href="./">Sponsor a pet</a><a href="shelter.html" aria-current="page">Shelter tester</a><a href="widget.html">Listing widget</a><a href="./#how">How it works</a></nav>
+  <nav><b>FurGuard &amp; Care</b><span class="nav-links"><a href="./">Sponsor a pet</a><a href="shelter.html" aria-current="page">Shelter tester</a><a href="widget.html">Listing widget</a><a href="./#how">How it works</a></span></nav>
+  <div class="hero">
+  <div>
   <h1>Will this pet wait more than 100 days?</h1>
   <p>Describe a pet as it would appear on its listing. The model runs entirely in your browser, at no cost, and explains what drives the risk.</p>
+  </div>
+  <div class="tiles"><div><b>0.748</b><span>ROC-AUC, validated by rescuer</span></div><div><b>&lt;1 ms</b><span>per prediction, in your browser</span></div><div><b>$0</b><span>server cost per prediction</span></div></div>
+  </div>
 </div></header>
 
 <style>
@@ -112,8 +125,17 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
 .up em{color:var(--coral)}.up .bar i{background:var(--coral)}
 .down em{color:var(--calm)}.down .bar i{background:var(--calm)}
 .note{font-size:14px;color:var(--soft);margin:18px 0 0}
+.mbar{display:none}
+@media(max-width:860px){
+  .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s,opacity .2s}
+  .mbar[data-off]{transform:translateY(140%);opacity:0;pointer-events:none}
+  .mbar b{font-size:26px;font-weight:800;color:#ff9a87}
+  .mbar span{flex:1;font-weight:700;font-size:15px}
+  .mbar a{color:#fff;font-weight:800;text-decoration:none;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px}
+  body{padding-bottom:84px}
+}
 </style>
-<aside class="result" aria-live="polite">
+<aside class="result" id="result" aria-live="polite">
   <h2>Risk of waiting more than 100 days</h2>
   <div class="dial"><b id="pct">…</b><span id="verdict">loading the model</span></div>
   <div class="meter"><i id="needle" style="left:0%"></i></div>
@@ -124,6 +146,7 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
   <p class="note" id="hint"></p>
 </aside>
 </div></main>
+<div class="mbar" id="mbar" data-off aria-hidden="true"><b id="mpct">…</b><span id="mverdict">risk of a long wait</span><a href="#result">Why?</a></div>
 
 <style>
 .coach{background:var(--card)}
@@ -229,6 +252,7 @@ function render() {
   $("pct").textContent = v + "%";
   $("verdict").textContent = v >= 45 ? "high risk" : v >= 25 ? "moderate risk" : "low risk";
   $("needle").style.left = v + "%";
+  $("mpct").textContent = v + "%"; $("mverdict").textContent = $("verdict").textContent + " of a 100+ day wait";
   const top = r.factors.filter((f) => Math.abs(f.effect) >= 0.005).slice(0, 3);
   const max = Math.max(0.05, ...top.map((f) => Math.abs(f.effect)));
   const box = $("factors");
@@ -244,7 +268,7 @@ function render() {
     b.append(i); d.append(s, e, b); box.append(d);
   });
   const lever = r.factors.find((f) => f.effect > 0.01 && ["photos", "description", "health", "name"].includes(f.key));
-  $("hint").textContent = lever ? `The shelter can act on “${lever.label.toLowerCase()}”: improving it is the quickest way to lower this risk.` : "";
+  $("hint").textContent = lever ? `Of the things a shelter controls, “${lever.label.toLowerCase()}” adds the most risk here (+${pct(lever.effect)} pts): start there.` : "";
 }
 
 let timer;
@@ -252,6 +276,13 @@ $("pet").addEventListener("input", () => { syncOther(); clearTimeout(timer); tim
 $("pet").addEventListener("submit", (e) => e.preventDefault());
 document.querySelectorAll("[data-ex]").forEach((b) => b.addEventListener("click", () => { fill(EXAMPLES[+b.dataset.ex]); render(); }));
 
+// On a phone the result sits below the long form: keep a small copy of it in view.
+if ("IntersectionObserver" in window) {
+  let seen = false, formIn = false;
+  const upd = () => { const off = seen || !formIn; $("mbar").toggleAttribute("data-off", off); $("mbar").setAttribute("aria-hidden", String(off)); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; upd(); }).observe($("result"));
+  new IntersectionObserver(([e]) => { formIn = e.isIntersecting; upd(); }).observe($("pet"));
+}
 fill(EXAMPLES[1]);
 Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"].map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })))
   .then(([model, cal, spec]) => {
