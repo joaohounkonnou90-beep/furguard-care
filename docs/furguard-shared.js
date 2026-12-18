@@ -36,24 +36,37 @@ function reason(p, f) {
   return m[f.key] || f.label;
 }
 
-// --- Simple illustrated portrait, drawn from species and coat colour ---
+// --- Simple illustrated portrait, drawn from species, coat colours and a stable
+// hash of the pet's name, so every pet keeps the same face but faces differ ---
 function portrait(p) {
   const c = COLORS[p.color1][1], c2 = p.color2 ? COLORS[p.color2][1] : c;
+  const h = [...String(p.name || p.id || "")].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
   const eye = p.color1 === 1 ? "#f3d36b" : "#1b2030";
-  const ears = p.type === 2
-    ? `<path d="M38 62 L50 18 L78 48 Z" fill="${c}"/><path d="M162 62 L150 18 L122 48 Z" fill="${c}"/><path d="M47 52 L53 30 L68 47 Z" fill="#f2a7a0"/><path d="M153 52 L147 30 L132 47 Z" fill="#f2a7a0"/>`
-    : `<ellipse cx="44" cy="86" rx="22" ry="46" fill="${c2}" transform="rotate(18 44 86)"/><ellipse cx="156" cy="86" rx="22" ry="46" fill="${c2}" transform="rotate(-18 156 86)"/>`;
+  const collar = ["#e8553e", "#2f7d6d", "#3b6fd8", "#d9a21b"][(h >> 5) % 4];
+  const cat = p.type === 2, earStyle = h % 3, mark = (h >> 2) % 3, tongue = !cat && (h >> 4) % 2 === 1;
+  let ears;
+  if (cat) ears = `<path d="M40 70 L52 16 L84 48 Z" fill="${c}"/><path d="M160 70 L148 16 L116 48 Z" fill="${c}"/><path d="M50 58 L55 30 L72 47 Z" fill="#f2a7a0"/><path d="M150 58 L145 30 L128 47 Z" fill="#f2a7a0"/>`;
+  else if (earStyle === 0) ears = `<ellipse cx="44" cy="88" rx="22" ry="46" fill="${c2}" transform="rotate(18 44 88)"/><ellipse cx="156" cy="88" rx="22" ry="46" fill="${c2}" transform="rotate(-18 156 88)"/>`;
+  else if (earStyle === 1) ears = `<path d="M44 74 Q40 26 70 34 L82 52 Z" fill="${c2}"/><path d="M156 74 Q160 26 130 34 L118 52 Z" fill="${c2}"/><path d="M54 64 Q52 40 68 44 L74 54 Z" fill="#f2a7a0" opacity=".7"/><path d="M146 64 Q148 40 132 44 L126 54 Z" fill="#f2a7a0" opacity=".7"/>`;
+  else ears = `<path d="M48 56 Q40 40 70 38 Q66 62 48 72 Z" fill="${c2}"/><path d="M152 56 Q160 40 130 38 Q134 62 152 72 Z" fill="${c2}"/>`;
+  const marks = mark === 0 ? `<ellipse cx="126" cy="84" rx="22" ry="18" fill="${c2}" opacity=".9"/>`
+    : mark === 1 ? (cat ? `<path d="M90 44 L92 62 M100 40 L100 60 M110 44 L108 62" stroke="${c2 === c ? "rgba(0,0,0,.18)" : c2}" stroke-width="5" stroke-linecap="round"/>` : `<path d="M100 38 Q90 70 100 108 Q110 70 100 38 Z" fill="#fff" opacity=".7"/>`)
+    : "";
+  const whiskers = cat ? `<path d="M70 120 L40 114 M70 126 L40 128 M130 120 L160 114 M130 126 L160 128" stroke="#3a2a2a" stroke-width="2" stroke-linecap="round" opacity=".55"/>` : "";
   return `<svg viewBox="0 0 200 200" role="img" aria-label="Illustration of ${p.name}">
     <ellipse cx="100" cy="196" rx="70" ry="10" fill="rgba(0,0,0,.12)"/>
     <path d="M40 200 Q42 140 100 138 Q158 140 160 200 Z" fill="${c}"/>
+    <path d="M62 152 Q100 168 138 152" stroke="${collar}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="100" cy="166" r="7" fill="#f4c542"/>
     ${ears}
     <circle cx="100" cy="96" r="62" fill="${c}"/>
-    <ellipse cx="128" cy="82" rx="22" ry="18" fill="${c2}" opacity=".9"/>
-    <ellipse cx="100" cy="122" rx="${p.type === 2 ? 26 : 32}" ry="${p.type === 2 ? 18 : 24}" fill="#fff" opacity=".85"/>
+    ${marks}
+    <ellipse cx="100" cy="122" rx="${cat ? 26 : 32}" ry="${cat ? 18 : 24}" fill="#fff" opacity=".85"/>
     <circle cx="78" cy="92" r="8" fill="${eye}"/><circle cx="122" cy="92" r="8" fill="${eye}"/>
     <circle cx="80" cy="89" r="2.5" fill="#fff"/><circle cx="124" cy="89" r="2.5" fill="#fff"/>
     <path d="M92 112 Q100 104 108 112 Q100 120 92 112 Z" fill="#3a2a2a"/>
+    ${tongue ? `<path d="M94 128 Q100 142 106 128 Z" fill="#e8708a"/>` : ""}
     <path d="M100 118 Q100 128 90 130 M100 118 Q100 128 110 130" stroke="#3a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${whiskers}
   </svg>`;
 }
 
