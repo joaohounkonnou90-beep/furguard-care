@@ -289,7 +289,7 @@ addEventListener("keydown", () => sess.keys++);
 let tsToken = "", tsId = null;
 function mountTurnstile() {
   if (!window.turnstile || tsId !== null) return;
-  tsId = turnstile.render("#ts", { sitekey: SITE_KEY, theme: "auto", callback: (t) => (tsToken = t), "expired-callback": () => (tsToken = ""), "error-callback": () => (tsToken = "") });
+  tsId = turnstile.render("#ts", { sitekey: SITE_KEY, theme: "auto", callback: (t) => (tsToken = t), "expired-callback": () => (tsToken = ""), "error-callback": (code) => { tsToken = ""; $("paymsg").textContent = "The human check could not run in this browser (code " + code + "). Try again, or open the page in Chrome, Edge, Firefox or Safari."; return true; } });
 }
 const tsWait = setInterval(() => { if (window.turnstile) { clearInterval(tsWait); mountTurnstile(); } }, 300);
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
