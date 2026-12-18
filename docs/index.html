@@ -116,9 +116,11 @@ header p{margin:12px 0 0;max-width:60ch;color:#d6dcf0}
 .amts button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .amts input{font:inherit;font-size:16px;width:180px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);padding:8px 14px;background:var(--bg);color:var(--ink)}
 .bill{background:var(--bg);border-radius:16px;padding:18px 20px}
-.bill div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
-.bill div:last-of-type{border:0;font-weight:800;font-size:20px}
-.split{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.bill .line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.bill .line span:last-child{white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums}
+.bill .line.net{border:0;font-weight:800;font-size:20px}
+.split{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:12px 0 6px;background:var(--line)}
+.split i{display:block;height:100%}
 .split i:first-child{background:var(--calm)}.split i:last-child{background:var(--coral)}
 .done{margin-top:18px;display:grid;gap:12px}
 canvas{width:100%;height:auto;border-radius:12px}
@@ -143,10 +145,10 @@ canvas{width:100%;height:auto;border-radius:12px}
   </div>
   <div class="bill" aria-live="polite">
     <h3 style="font-size:18px;margin-bottom:8px">Where your money goes</h3>
-    <div><span>Your gift</span><span id="b-gift"></span></div>
-    <div><span>Card fee (Stripe Malaysia, 3% + RM 1.00)</span><span id="b-fee"></span></div>
-    <div id="b-recrow"><span>Recurring billing (0.7%)</span><span id="b-rec"></span></div>
-    <div><span>Reaches the shelter</span><span id="b-net"></span></div>
+    <div class="line"><span>Your gift</span><span id="b-gift"></span></div>
+    <div class="line"><span>Card fee (3% + RM 1, Stripe Malaysia)</span><span id="b-fee"></span></div>
+    <div class="line" id="b-recrow"><span>Recurring billing (0.7%)</span><span id="b-rec"></span></div>
+    <div class="line net"><span>Reaches the shelter</span><span id="b-net"></span></div>
     <div class="split"><i id="s-net"></i><i id="s-fee"></i></div>
     <p class="small" id="b-tip"></p>
   </div>
