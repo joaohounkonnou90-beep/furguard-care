@@ -1,0 +1,12 @@
+{
+  // FurGuard & Care API (Cloudflare Workers free plan)
+  "name": "furguard-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "kv_namespaces": [
+    { "binding": "LEDGER", "id": "20d5bd0e9db14b648b57ac2536b9fb57" }
+  ],
+  "observability": { "enabled": true }
+  // Secret, set in the dashboard: TURNSTILE_SECRET (never commit it)
+}
