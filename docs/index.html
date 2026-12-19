@@ -108,7 +108,7 @@ header p{margin:12px 0 0;max-width:60ch;color:#d6dcf0}
 <div class="wrap">
   <div class="head"><h2 id="mtitle">Three pets for you</h2><button id="more">Show three others</button></div>
   <div class="grid" id="grid"></div>
-  <p class="small">Demo profiles: pets, names and photos are invented, so no real listing is shown. Risks are computed live by the same model shelters use.</p>
+  <p class="small">Demo profiles: pets and names are invented, so they are illustrated. In production each card shows the photo the shelter published with the listing. Risks are computed live by the same model shelters use.</p>
 </div>
 </section>
 
@@ -219,7 +219,7 @@ th{color:var(--soft);font-weight:700}
 <script>
 {
 const $ = (i) => document.getElementById(i);
-const { COLORS, needs, reason, portrait } = FurGuardShared;
+const { COLORS, needs, reason, portrait, petImage } = FurGuardShared;
 const MYR = new Intl.NumberFormat("en-MY", { style: "currency", currency: "MYR" });
 const PCT = new Intl.NumberFormat("en-MY", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const RM = (x) => MYR.format(x);
@@ -269,7 +269,7 @@ function renderGrid() {
     const no = String(list.indexOf(p) + 1).padStart(2, "0"), sel = state.sel === p.id;
     return `<article class="pet${sel ? " sel" : ""}" id="${p.id}">
       <div class="file"><span>Demo profile · #${no}</span><span class="tag">${sel ? "✓ Selected" : p.type === 1 ? "Dog" : "Cat"}</span></div>
-      <div class="pic">${portrait(p)}</div>
+      <div class="pic${p.photo ? " has-photo" : ""}">${petImage(p)}</div>
       <div class="body">
         <h3>${p.name}</h3>
         <div class="meta">${p.type === 1 ? "Dog" : "Cat"} · ${age} · ${COLORS[p.color1][0]}</div>

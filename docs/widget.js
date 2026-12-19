@@ -3,7 +3,8 @@
  * Paste under a pet listing:
  *   <div class="furguard-pet"
  *        data-pet='{"name":"Bruno","type":1,"age_months":96,"breed1":307,"color1":1,"vaccinated":1,"dewormed":1,
- *                   "sterilized":1,"health":1,"photo_amt":2,"fee":100,"state":41336,"description":"..."}'
+ *                   "sterilized":1,"health":1,"photo_amt":2,"fee":100,"state":41336,"description":"...",
+ *                   "photo":"https://shelter.example/bruno.jpg"}'   (photo is optional; without it an illustration is shown)
  *        data-sponsor-url="https://your-shelter.example/sponsor/bruno"></div>
  *   <script src="https://joaohounkonnou90-beep.github.io/furguard-care/widget.js" async></script>
  *
@@ -34,6 +35,11 @@
     a:focus-visible{outline:2px solid #1B4332;outline-offset:2px}
     .foot{font:400 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;color:#5E5950;padding:8px 16px 12px}
     .low .risk{color:#1B4332}
+    .ph{display:block;flex:none;width:76px;height:76px}
+    .ph img{width:76px;height:76px;object-fit:cover;border-radius:3px;display:block;background:#EFEAE0}
+    .ph svg{display:none}
+    .ph.fail img{display:none}
+    .ph.fail svg{display:block}
   `;
 
   function render(host, M, S) {
@@ -55,7 +61,7 @@
     const name = esc(full.name);
     root.innerHTML = `<style>${CSS}</style>
       <div class="card ${pct < 25 ? "low" : ""}" role="group" aria-label="Sponsor ${name}">
-        <div class="top">${S.portrait(full)}
+        <div class="top">${S.petImage ? S.petImage(full, 76) : S.portrait(full)}
           <div><div class="risk">${pct}%</div><div class="lbl">risk that ${name} waits more than 100 days</div>
           <div class="why">${top ? esc(S.reason(full, top)) : "Close to a typical listing"}</div></div></div>
         <div class="bot"><span class="need">${name} needs about <b>RM ${need}/month</b> while waiting.</span>

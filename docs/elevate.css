@@ -212,3 +212,12 @@ input:not([type=file]),select{height:46px!important;min-height:46px!important;pa
   .bill .line span:last-child{flex:none}
   .bill .line.net{font-size:17px!important}
 }
+
+/* Shelter photo in place of the illustration (falls back to it if the photo fails) */
+.ph svg{display:none}
+.ph.fail img{display:none}
+.ph.fail svg{display:block}
+.pic.has-photo{padding:0!important}
+.pic.has-photo .ph,.pic.has-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pic.has-photo .ph.fail{padding-top:16px;text-align:center}
+.pic.has-photo .ph.fail svg{display:inline-block;width:140px;height:140px}

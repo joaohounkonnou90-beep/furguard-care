@@ -72,5 +72,21 @@ function portrait(p) {
 }
 
 
-root.FurGuardShared = { COLORS, needs, reason, portrait };
+
+// --- Pet picture: the shelter's own listing photo when one is given (an http or https
+// URL in the optional "photo" field), otherwise the illustration. If the photo fails to
+// load, the illustration shows instead. ---
+function photoUrl(p) {
+  if (!p || typeof p.photo !== "string" || !p.photo.trim()) return "";
+  try { const u = new URL(p.photo.trim(), typeof location !== "undefined" ? location.href : "https://example.org/"); return /^https?:$/.test(u.protocol) ? u.href : ""; }
+  catch { return ""; }
+}
+function petImage(p, size = 140) {
+  const url = photoUrl(p);
+  if (!url) return portrait(p);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return `<span class="ph"><img src="${esc(url)}" alt="Photo of ${esc(p.name || "the pet")} from the shelter's listing" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fail')">${portrait(p)}</span>`;
+}
+
+root.FurGuardShared = { COLORS, needs, reason, portrait, petImage, photoUrl };
 })(typeof window !== "undefined" ? window : globalThis);
