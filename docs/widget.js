@@ -21,24 +21,23 @@
   const json = (f) => fetch(BASE + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 
   const CSS = `
-    :host{all:initial;display:block;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#F5F5F7;max-width:520px}
-    .card{border-radius:16px;overflow:hidden;background:#2E2E2E}
-    .top{display:flex;gap:16px;align-items:center;padding:16px 18px}
-    .top svg{width:76px;height:76px;flex:none;background:#262627;border-radius:12px}
-    .risk{font:300 38px/1 Fraunces,Georgia,serif;color:#DD90D8}
-    .lbl{font-size:13px;color:#9F9FA0}
-    .why{font-weight:300;font-size:16px;margin-top:4px;color:#F5F5F7}
-    .bot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;background:#262627}
-    .need{font-size:14px;color:#9F9FA0}
-    .need b{color:#F5F5F7;font-weight:400}
-    a{display:inline-block;background:#FFFFFF;color:#000000;text-decoration:none;font-weight:400;border-radius:8px;padding:11px 18px;min-height:44px;box-sizing:border-box}
+    :host{all:initial;display:block;font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#181B18;max-width:520px}
+    .card{border:1px solid #DFD9CE;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 1px 2px rgba(24,27,24,.04)}
+    .top{display:flex;gap:14px;align-items:center;padding:14px 16px}
+    .top svg{width:76px;height:76px;flex:none;background:#EFEAE0;border-radius:10px}
+    .risk{font:600 28px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#C2552F;font-variant-numeric:tabular-nums}
+    .lbl{font-size:13px;color:#5E5950}
+    .why{font-weight:500;margin-top:4px;color:#3E403A}
+    .bot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:#F7F4EE;border-top:1px solid #DFD9CE}
+    .need{font-size:14px;color:#3E403A}
+    a{display:inline-block;background:#B34620;color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px;min-height:44px;box-sizing:border-box;transition:background-color .18s ease}
     a::after{content:" \\2192"}
-    a:hover{background:#E6E6E8}
-    a:focus-visible{outline:2px solid #847DFF;outline-offset:2px}
-    .foot{font:400 10px/1.6 "Roboto Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9F9FA0;padding:10px 18px 14px}
-    .low .risk{color:#00B3DD}
+    a:hover{background:#963818}
+    a:focus-visible{outline:2px solid #1B4332;outline-offset:2px}
+    .foot{font:400 11px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;color:#5E5950;padding:8px 16px 12px}
+    .low .risk{color:#1B4332}
     .ph{display:block;flex:none;width:76px;height:76px}
-    .ph img{width:76px;height:76px;object-fit:cover;border-radius:12px;display:block;background:#262627}
+    .ph img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block;background:#EFEAE0}
     .ph svg{display:none}
     .ph.fail img{display:none}
     .ph.fail svg{display:block}
@@ -63,7 +62,7 @@
     const name = esc(full.name);
     root.innerHTML = `<style>${CSS}</style>
       <div class="card ${pct < 25 ? "low" : ""}" role="group" aria-label="Sponsor ${name}">
-        <div class="top">${S.petImage ? S.petImage(full, 76) : S.portrait(full)}
+        <div class="top">${S.petImage ? S.petImage(full, 76, 2.8) : S.portrait(full, 2.8)}
           <div><div class="risk">${pct}%</div><div class="lbl">risk that ${name} waits more than 100 days</div>
           <div class="why">${top ? esc(S.reason(full, top)) : "Close to a typical listing"}</div></div></div>
         <div class="bot"><span class="need">${name} needs about <b>RM ${need}/month</b> while waiting.</span>
