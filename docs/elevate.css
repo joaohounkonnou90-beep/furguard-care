@@ -221,3 +221,8 @@ input:not([type=file]),select{height:46px!important;min-height:46px!important;pa
 .pic.has-photo .ph,.pic.has-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .pic.has-photo .ph.fail{padding-top:16px;text-align:center}
 .pic.has-photo .ph.fail svg{display:inline-block;width:140px;height:140px}
+
+/* Tester: sponsor card preview with the shelter's best photo */
+.preview{margin-top:24px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:4px;max-width:600px}
+.preview h3{font-size:20px;margin-bottom:6px}
+.preview .small{margin:0 0 14px}

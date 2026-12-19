@@ -194,6 +194,11 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
     <p class="small" style="margin:0 0 10px;color:var(--soft)">We blur and darken a copy of your best photo and measure again. A working coach must give the damaged copies a lower score.</p>
     <div class="scroll"><table><thead><tr><th>Version</th><th>Score</th><th>Sharpness</th><th>Brightness</th></tr></thead><tbody id="checkrows"></tbody></table></div>
   </div>
+  <div class="preview" id="preview" hidden>
+    <h3>Your sponsor card with this photo</h3>
+    <p class="small">What a visitor would see under the listing: the pet described above, with the best photo. The card updates when you change the form. The photo stays in this browser and is never uploaded.</p>
+    <div class="furguard-pet" id="pv" data-sponsor-url="./"></div>
+  </div>
   <p class="small" style="color:var(--soft);margin-top:16px">These are image-quality measurements with provisional thresholds, not a prediction of clicks: the PetFinder photo flags are known to predict popularity very poorly, so we promise no percentage.</p>
 </div></section>
 
@@ -211,6 +216,7 @@ footer b{display:block;color:var(--ink);font-size:22px}
 
 <script src="furguard-model.js"></script>
 <script src="photo-coach.js"></script>
+<script src="widget.js" async></script>
 <script>
 {
 const $ = (i) => document.getElementById(i);
@@ -313,6 +319,20 @@ Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"
 const $ = (i) => document.getElementById(i);
 const C = window.FurGuardPhotoCoach;
 const loadImg = (file) => new Promise((ok, ko) => { const u = URL.createObjectURL(file); const i = new Image(); i.onload = () => ok({ img: i, url: u }); i.onerror = () => ko(new Error("not an image")); i.src = u; });
+// Preview of the real widget card with the best photo (a local blob: URL, never uploaded).
+let bestUrl = null;
+const TEXT_FIELDS = ["name", "description"];
+function updatePreview() {
+  if (!bestUrl) return;
+  const p = readPet();
+  for (const k of Object.keys(p)) if (!TEXT_FIELDS.includes(k) && p[k] !== "") p[k] = +p[k];
+  if (!p.name) p.name = "This pet";
+  p.photo = bestUrl;
+  const pv = $("pv"); pv.dataset.pet = JSON.stringify(p); $("preview").hidden = false;
+  if (window.FurGuardWidget) window.FurGuardWidget.render(pv);
+}
+$("pet").addEventListener("input", updatePreview);
+$("pet").addEventListener("change", updatePreview);
 async function handle(files) {
   const list = [...files].filter((f) => f.type.startsWith("image/")).slice(0, 3);
   if (!list.length) return;
@@ -338,6 +358,7 @@ async function handle(files) {
     nums.textContent = `Sharpness ${Math.round(m.sharpness)} · brightness ${Math.round(m.brightness)} · contrast ${Math.round(m.contrast)} · centre detail ${Math.round(m.centre * 100)}% · ${m.width}×${m.height}`;
     inner.append(ul, nums); card.append(im, inner); box.append(card);
   });
+  if (best) { bestUrl = best.url; updatePreview(); }
   if (best) {
     const rows = [["Your photo", best.img], ["Blurred copy", C.degrade(best.img, "blur")], ["Darkened copy", C.degrade(best.img, "dark")]];
     const tb = $("checkrows"); tb.textContent = "";

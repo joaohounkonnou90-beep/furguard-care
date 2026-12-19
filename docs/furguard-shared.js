@@ -74,11 +74,11 @@ function portrait(p) {
 
 
 // --- Pet picture: the shelter's own listing photo when one is given (an http or https
-// URL in the optional "photo" field), otherwise the illustration. If the photo fails to
+// URL in the optional "photo" field, or a blob: URL for a local preview), otherwise the illustration. If the photo fails to
 // load, the illustration shows instead. ---
 function photoUrl(p) {
   if (!p || typeof p.photo !== "string" || !p.photo.trim()) return "";
-  try { const u = new URL(p.photo.trim(), typeof location !== "undefined" ? location.href : "https://example.org/"); return /^https?:$/.test(u.protocol) ? u.href : ""; }
+  try { const u = new URL(p.photo.trim(), typeof location !== "undefined" ? location.href : "https://example.org/"); return /^https?:$/.test(u.protocol) || u.protocol === "blob:" ? u.href : ""; }
   catch { return ""; }
 }
 function petImage(p, size = 140) {
