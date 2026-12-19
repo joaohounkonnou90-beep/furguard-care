@@ -36,11 +36,11 @@ function reason(p, f) {
   return m[f.key] || f.label;
 }
 
-// --- Editorial duotone portrait: forest ink lines and terracotta accents on paper.
+// --- Night-gallery line portrait: near-white strokes and pale iris accents on graphite.
 // Species, ear shape, markings and details come from a stable hash of the name,
 // so each invented pet keeps the same face and faces differ. No real photos. ---
 function portrait(p) {
-  const INK = "#1B4332", TERRA = "#C2552F", PAPER = "#F7F4EE";
+  const INK = "#F5F5F7", TERRA = "#B9B4FF", PAPER = "#2E2E2E";
   const h = [...String(p.name || p.id || "")].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
   const cat = p.type === 2, ear = h % 3, mark = (h >> 2) % 3, tongue = !cat && (h >> 4) % 2 === 1, dark = [1, 2].includes(p.color1);
   const L = `stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
@@ -60,11 +60,11 @@ function portrait(p) {
     <path d="M46 200 Q50 150 100 146 Q150 150 154 200" fill="${PAPER}" ${L}/>
     <path d="M70 160 Q100 172 130 160" fill="none" stroke="${TERRA}" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="174" r="6" fill="${PAPER}" stroke="${TERRA}" stroke-width="2.5"/>
     ${ears}
-    <ellipse cx="100" cy="96" rx="${cat ? 50 : 52}" ry="${cat ? 46 : 50}" fill="${dark ? "#E9E4D9" : PAPER}" ${L}/>
+    <ellipse cx="100" cy="96" rx="${cat ? 50 : 52}" ry="${cat ? 46 : 50}" fill="${dark ? "#262627" : PAPER}" ${L}/>
     ${marks}
     ${flaps}
     <circle cx="80" cy="92" r="5" fill="${INK}"/><circle cx="120" cy="92" r="5" fill="${INK}"/>
-    <path d="M93 110 Q100 104 107 110 Q100 117 93 110 Z" fill="${TERRA}"/>
+    <path d="M93 110 Q100 104 107 110 Q100 117 93 110 Z" fill="#DD90D8"/>
     <path d="M100 116 Q100 124 90 126 M100 116 Q100 124 110 126" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>
     ${tongue ? `<path d="M95 127 Q100 138 105 127" fill="${TERRA}" opacity=".85"/>` : ""}
     ${whiskers}

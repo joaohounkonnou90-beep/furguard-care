@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F7F4EE">
+<meta name="theme-color" content="#0F1011">
 <title>Sponsor a pet who waits</title>
 <meta name="claude:search" content="FurGuard & Care donor page: a three-question quiz matches a visitor with shelter pets that are likely to wait more than 100 days for adoption, ranked by a browser-side machine-learning model. Each card shows the pet's risk, the main reason, and a monthly care budget; the visitor sponsors in test mode, sees the exact payment fees, gets a shareable certificate, and can watch a public ledger and a simulated bot attack being blocked. Also called a pet sponsorship matcher or adoption fundraising page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter:wght@300;400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#F7F4EE;--ink:#181B18;--soft:#5E5950;--line:#DFD9CE;--card:#FFFFFF;--deep:#1B4332;--coral:#C2552F;--calm:#1B4332;--sand:#EAE4D8;--paper:#EFEAE0;--terminal:#111513;--terra-text:#A8452A}
+:root{color-scheme:dark;--bg:#0F1011;--ink:#F5F5F7;--soft:#9F9FA0;--line:#2A2B2D;--card:#2E2E2E;--deep:#3F4041;--coral:#DD90D8;--calm:#00B3DD}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -49,7 +49,7 @@ header p{margin:12px 0 0;max-width:60ch;color:#d6dcf0}
   <div class="hero">
     <div>
       <p class="kicker">Sponsor a waiting pet</p>
-      <h1>Meet the pets most likely to be overlooked</h1>
+      <h1>Meet the pets most likely to be <em>overlooked</em></h1>
       <p>Our model reads each listing in your browser and estimates which pets risk waiting more than 100 days. Sponsor one of them: the money covers their care while they wait.</p>
     </div>
     <div class="stat">
@@ -343,7 +343,7 @@ addEventListener("keydown", () => sess.keys++);
 let tsToken = "", tsId = null;
 function mountTurnstile() {
   if (!window.turnstile || tsId !== null) return;
-  tsId = turnstile.render("#ts", { sitekey: SITE_KEY, theme: "auto", callback: (t) => (tsToken = t), "expired-callback": () => (tsToken = ""), "error-callback": (code) => { tsToken = ""; $("paymsg").textContent = "The human check could not run in this browser (code " + code + "). Try again, or open the page in Chrome, Edge, Firefox or Safari."; return true; } });
+  tsId = turnstile.render("#ts", { sitekey: SITE_KEY, theme: "dark", callback: (t) => (tsToken = t), "expired-callback": () => (tsToken = ""), "error-callback": (code) => { tsToken = ""; $("paymsg").textContent = "The human check could not run in this browser (code " + code + "). Try again, or open the page in Chrome, Edge, Firefox or Safari."; return true; } });
 }
 const tsWait = setInterval(() => { if (window.turnstile) { clearInterval(tsWait); mountTurnstile(); } }, 300);
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
@@ -372,15 +372,15 @@ async function sendSponsorship(p, g) {
 
 function drawCertificate(p, gift) {
   const cv = $("cert"), x = cv.getContext("2d");
-  x.fillStyle = "#F7F4EE"; x.fillRect(0, 0, 1200, 630); x.strokeStyle = "#DFD9CE"; x.lineWidth = 2; x.strokeRect(30, 30, 1140, 570);
-  x.fillStyle = "#1B4332"; x.fillRect(30, 560, 1140, 40);
-  x.fillStyle = "#A8452A"; x.font = "500 24px 'JetBrains Mono', monospace"; x.fillText("FurGuard & Care · certificate of sponsorship", 70, 100);
-  x.fillStyle = "#181B18"; x.font = "600 72px Fraunces, Georgia, serif"; x.fillText(`Thank you for ${p.name}`, 70, 210);
-  x.font = "400 32px Inter, sans-serif"; x.fillStyle = "#5E5950";
+  x.fillStyle = "#0F1011"; x.fillRect(0, 0, 1200, 630); x.strokeStyle = "#3F4041"; x.lineWidth = 2; x.strokeRect(30, 30, 1140, 570);
+  x.fillStyle = "#847DFF"; x.fillRect(30, 560, 1140, 40);
+  x.fillStyle = "#9F9FA0"; x.font = "500 22px 'Roboto Mono', monospace"; x.fillText("FurGuard & Care · certificate of sponsorship", 70, 100);
+  x.fillStyle = "#F5F5F7"; x.font = "300 76px Fraunces, Georgia, serif"; x.fillText(`Thank you for ${p.name}`, 70, 210);
+  x.font = "300 32px Inter, sans-serif"; x.fillStyle = "#9F9FA0";
   x.fillText(`${RM(gift)} ${state.mode === "monthly" ? "every month" : "one-off gift"} towards their care`, 70, 280);
   x.fillText(`while ${p.name} waits for a home.`, 70, 330);
-  x.font = "500 24px 'JetBrains Mono', monospace"; x.fillText(new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }), 70, 420);
-  x.fillStyle = "#ffffff"; x.font = "500 20px 'JetBrains Mono', monospace"; x.fillText("TEST MODE · DEMO CERTIFICATE · NO REAL PAYMENT", 70, 587);
+  x.font = "400 22px 'Roboto Mono', monospace"; x.fillText(new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }), 70, 420);
+  x.fillStyle = "#0F1011"; x.font = "500 18px 'Roboto Mono', monospace"; x.fillText("TEST MODE · DEMO CERTIFICATE · NO REAL PAYMENT", 70, 587);
   const img = new Image();
   img.onload = () => { x.drawImage(img, 820, 150, 320, 320); $("dl").href = cv.toDataURL("image/png"); };
   img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(portrait(p).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
