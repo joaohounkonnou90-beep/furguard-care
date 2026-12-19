@@ -17,9 +17,9 @@ N_PETS = 48
 rng = random.Random(SEED)
 
 CAT_NAMES = ["Mochi", "Oreo", "Kiki", "Tofu", "Milo", "Luna", "Boba", "Coco", "Pumpkin", "Snowy", "Tiger", "Ginger",
-             "Mimi", "Sushi", "Peanut", "Shadow", "Bijou", "Kaya", "Nasi", "Comel", "Pepper", "Olive"]
+             "Mimi", "Sushi", "Peanut", "Shadow", "Bijou", "Kaya", "Nasi", "Comel", "Pepper", "Olive", "Bubu", "Ketupat", "Lychee", "Socks"]
 DOG_NAMES = ["Bruno", "Lucky", "Max", "Bella", "Rocky", "Daisy", "Kopi", "Teddy", "Buddy", "Lola", "Hitam", "Brownie",
-             "Simba", "Rusty", "Sandy", "Duke", "Momo", "Coffee", "Biscuit", "Ah Boy", "Rex", "Honey"]
+             "Simba", "Rusty", "Sandy", "Duke", "Momo", "Coffee", "Biscuit", "Ah Boy", "Rex", "Honey", "Coklat", "Sultan", "Ranger", "Pixie"]
 COLORS = {1: "black", 2: "brown", 3: "golden", 4: "yellow", 5: "cream", 6: "gray", 7: "white"}
 STATES = [(41326, 0.45), (41401, 0.25), (41327, 0.08), (41336, 0.07), (41330, 0.05), (41332, 0.04), (41324, 0.03), (41345, 0.03)]
 
