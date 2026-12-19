@@ -50,9 +50,10 @@ function portrait(p) {
   else if (ear === 1) ears = `<path d="M52 86 Q30 22 70 30 Q84 34 90 52" fill="${PAPER}" ${L}/><path d="M148 86 Q170 22 130 30 Q116 34 110 52" fill="${PAPER}" ${L}/><path d="M56 66 Q50 40 68 42" fill="none" stroke="${TERRA}" stroke-width="2.5" stroke-linecap="round"/><path d="M144 66 Q150 40 132 42" fill="none" stroke="${TERRA}" stroke-width="2.5" stroke-linecap="round"/>`;
   else ears = "";
   const flaps = !cat && ear === 2 ? `<path d="M58 52 Q46 72 58 92 Q72 84 82 56 Q70 46 58 52 Z" fill="${PAPER}" ${L}/><path d="M142 52 Q154 72 142 92 Q128 84 118 56 Q130 46 142 52 Z" fill="${PAPER}" ${L}/>` : "";
-  const hatch = (x, y, r) => `<clipPath id="c${h}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#c${h})" stroke="${TERRA}" stroke-width="2" opacity=".55">${Array.from({ length: 9 }, (_, k) => `<line x1="${x - r + k * 6}" y1="${y - r}" x2="${x - r + k * 6 - 14}" y2="${y + r}"/>`).join("")}</g>`;
-  const marks = mark === 0 ? hatch(124, 86, 17)
-    : mark === 1 ? (cat ? `<path d="M90 50 L92 64 M100 47 L100 62 M110 50 L108 64" stroke="${TERRA}" stroke-width="2.5" stroke-linecap="round"/>` : `<path d="M100 46 Q93 72 100 100 Q107 72 100 46" fill="none" stroke="${TERRA}" stroke-width="2.2"/>`)
+  // Markings: a soft solid patch over one eye (mark 0), a wide soft blaze on dogs or
+  // forehead stripes on cats (mark 1), or a clear face (mark 2).
+  const marks = mark === 0 ? `<circle cx="124" cy="88" r="17" fill="${TERRA}" opacity=".22"/>`
+    : mark === 1 ? (cat ? `<path d="M90 50 L92 64 M100 47 L100 62 M110 50 L108 64" stroke="${TERRA}" stroke-width="2.5" stroke-linecap="round"/>` : `<ellipse cx="100" cy="70" rx="17" ry="24" fill="${TERRA}" opacity=".18"/>`)
     : "";
   const whiskers = cat ? `<path d="M74 118 L46 112 M74 124 L46 126 M126 118 L154 112 M126 124 L154 126" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>` : "";
   return `<svg viewBox="0 0 200 200" role="img" aria-label="Line illustration of ${p.name}, a ${cat ? "cat" : "dog"}">

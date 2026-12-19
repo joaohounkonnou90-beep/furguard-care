@@ -188,3 +188,27 @@ label{font-weight:500!important}
 input,select,textarea{font-weight:400!important;font-family:Inter,sans-serif!important}
 input:not([type=file]),select{height:46px!important;min-height:46px!important;padding-block:0!important}
 #pet label{align-content:start;align-self:start}
+
+/* ---- Mobile polish (< 640px) ---- */
+@media (max-width:640px){
+  /* 1. Nav: one scrollable row, scrollbar hidden, fade on the right hints at more tabs */
+  .nav-links{gap:16px!important;padding-right:28px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);scroll-padding-inline:16px}
+  .nav-links a{font-size:15px;padding:6px 0;white-space:nowrap}
+  /* 2. Hero button full width; quiz choices even, no orphan */
+  .stat a.go{justify-self:stretch;width:100%;text-align:center}
+  .quiz .q{padding:16px 18px}
+  .chips{display:flex;flex-wrap:nowrap!important;gap:8px}
+  .chips button{flex:1 1 0;padding-inline:10px;white-space:nowrap}
+  .chips[data-q=heart]{display:grid!important;grid-template-columns:minmax(0,1fr)}
+  .chips[data-q=heart] button{width:100%}
+  /* 4. Amounts: 2 x 2 grid of equal pills, custom amount full width, action button full width */
+  .amts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
+  .amts button{width:100%;min-width:0;min-height:52px}
+  .amts input{grid-column:1/-1;width:100%!important}
+  #pay{width:100%;max-width:300px}
+  /* 5. Money box: each amount stays level with the first line of its label */
+  .bill .line{flex-wrap:nowrap!important;align-items:flex-start!important}
+  .bill .line span:first-child{flex:1 1 auto}
+  .bill .line span:last-child{flex:none}
+  .bill .line.net{font-size:17px!important}
+}
