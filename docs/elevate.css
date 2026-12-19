@@ -20,7 +20,7 @@
   color-scheme:light;
 }
 html{overflow-x:clip}
-body{background:var(--bg)!important;color:var(--ink);font:400 15.5px/1.6 var(--sans);overflow-x:clip}
+body{background:var(--bg)!important;color:var(--ink);font:400 15.5px/1.6 var(--sans);overflow-x:clip;opacity:1!important;animation:none!important}
 
 /* ---------- Type ---------- */
 h1,h2,h3{font-family:var(--serif);font-weight:600!important;color:var(--ink);text-wrap:balance}
