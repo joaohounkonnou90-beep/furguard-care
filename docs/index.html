@@ -50,7 +50,7 @@ header p{margin:12px 0 0;max-width:60ch;color:#d6dcf0}
     <div>
       <p class="kicker">Sponsor a waiting pet</p>
       <h1>Meet the pets most likely to be <em>overlooked</em></h1>
-      <p>Our model reads each listing in your browser and estimates which pets risk waiting more than 100 days. Sponsor one of them: the money covers their care while they wait.</p>
+      <p>Older dogs, dark coats, thin listings: some pets wait months for a home. Our model spots them before they are forgotten, and your monthly gift pays for their food and vet care until someone adopts them.</p>
     </div>
     <div class="stat">
       <div class="big">28%</div>
@@ -186,7 +186,7 @@ th{color:var(--soft);font-weight:700}
     <div>
       <p class="kicker">Security lab</p>
       <h3>Try to cheat it</h3>
-      <p class="small">This button acts like a bot: it fires 20 sponsorships at once with a fake human-check token and an inhumanly fast session. Watch which layer stops each one. Simulated attempts are not added to the public ledger.</p>
+      <p class="small">Play the bot: this button fires 20 fake sponsorships at once, each with a forged human-check token and a form filled in 40 ms. Watch which layer stops each one. Simulated attempts never touch the public ledger.</p>
       <button id="attack">Simulate a bot attack</button>
       <div id="attackout" class="layers" aria-live="polite"></div>
     </div>
@@ -278,7 +278,7 @@ function renderGrid() {
         ${(() => { const nx = p._r.factors.find((f) => f !== top && f.effect > 0.01); return nx ? `<div class="also">Also: ${reason(p, nx)}</div>` : ""; })()}
         <div class="need">Needs about <b>RM ${nd.total}/mo</b> · <b>RM ${raised}</b> raised this month (demo)</div>
         <div class="gauge"><i style="width:${Math.min(100, (100 * raised) / nd.total)}%"></i></div>
-        <button aria-pressed="${sel}" data-pick="${p.id}">${sel ? "Selected: see the panel below" : "Sponsor " + p.name}</button>
+        <button aria-pressed="${sel}" data-pick="${p.id}">${sel ? "Selected ↓ choose an amount" : "Sponsor " + p.name}</button>
       </div></article>`;
   }).join("");
   if (!state.sel || !show.some((p) => p.id === state.sel)) pick(show[0]?.id, false);
@@ -299,7 +299,7 @@ function renderGive() {
   if (!p) return;
   const nd = needs(p);
   $("gtitle").textContent = `Sponsor ${p.name}`;
-  $("gsub").textContent = state.mode === "monthly" ? `A monthly gift covers ${p.name}'s care while they wait. Cancel any time.` : `A one-off gift towards ${p.name}'s care.`;
+  $("gsub").textContent = state.mode === "monthly" ? `Every month, your gift pays for ${p.name}’s food and vet care until adoption. Cancel any time.` : `A one-off gift towards ${p.name}’s food and vet care.`;
   $("needs").innerHTML = `<div class="small">Estimated monthly needs: ${nd.items.map(([k, v]) => `${k} RM ${v}`).join(" · ")} = <b>RM ${nd.total}</b></div>`;
   const opts = [...new Set(amountsFor(p))];
   if (!opts.includes(state.amount) && !state.custom) state.amount = opts[1];
@@ -326,7 +326,7 @@ function pick(id, scroll = true) {
   document.querySelectorAll(".pet").forEach((el) => {
     const on = el.id === id; el.classList.toggle("sel", on);
     const b = el.querySelector("button"); const p = PETS.find((x) => x.id === el.id);
-    b.className = ""; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Selected: see the panel below" : "Sponsor " + p.name;
+    b.className = ""; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Selected ↓ choose an amount" : "Sponsor " + p.name;
     const tag = el.querySelector(".file .tag"); if (tag) tag.textContent = on ? "✓ Selected" : p.type === 1 ? "Dog" : "Cat";
   });
   renderGive();

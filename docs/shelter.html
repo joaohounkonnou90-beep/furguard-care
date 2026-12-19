@@ -47,7 +47,7 @@ nav a[aria-current]{color:#fff;border-bottom:2px solid #ff9a87}
   <div>
   <p class="kicker">For shelters · free risk check</p>
   <h1>Will this pet wait <em>more than 100 days?</em></h1>
-  <p>Describe a pet as it would appear on its listing. The model runs entirely in your browser, at no cost, and explains what drives the risk.</p>
+  <p>Fill in a pet the way you would on its listing. You get its risk of a long wait, the reasons behind it, and the first thing to fix. Everything runs in your browser, free.</p>
   </div>
   <div class="tiles"><div><b>0.748</b><span>ROC-AUC, validated by rescuer</span></div><div><b>&lt;1 ms</b><span>per prediction, in your browser</span></div><div><b>$0</b><span>server cost per prediction</span></div></div>
   </div>
@@ -199,7 +199,7 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
     <p class="small">What a visitor would see under the listing: the pet described above, with the best photo. The card updates when you change the form. The photo stays in this browser and is never uploaded.</p>
     <div class="furguard-pet" id="pv" data-sponsor-url="./"></div>
   </div>
-  <p class="small" style="color:var(--soft);margin-top:16px">These are image-quality measurements with provisional thresholds, not a prediction of clicks: the PetFinder photo flags are known to predict popularity very poorly, so we promise no percentage.</p>
+  <p class="small" style="color:var(--soft);margin-top:16px">These scores measure image quality, not clicks. PetFinder’s photo data predicts popularity poorly, so we promise no uplift, only clearer photos.</p>
 </div></section>
 
 <style>
@@ -288,7 +288,7 @@ function render() {
     b.append(i); d.append(s, e, b); box.append(d);
   });
   const lever = r.factors.find((f) => f.effect > 0.01 && ["photos", "description", "health", "name"].includes(f.key));
-  $("hint").textContent = lever ? `Of the things a shelter controls, “${lever.label.toLowerCase()}” adds the most risk here (+${pct(lever.effect)} pts): start there.` : "";
+  $("hint").textContent = lever ? `Start here: “${lever.label}” adds +${pct(lever.effect)} pts of risk, and you can change it today.` : "";
 }
 
 let timer;
