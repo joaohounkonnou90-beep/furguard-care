@@ -1,12 +1,12 @@
 # Refuge design tokens
 > Style name: Refuge (editorial × data journal)
-> Created: 2026-12-18 | Version: 2.0 (final) | Updated: 2026-12-19
+> Created: 2026-12-18 | Version: 2.1 (final, Montserrat) | Updated: 2026-12-19
 > Source: the FurGuard & Care site (docs/*.html + docs/elevate.css). Use: web. Mode: light only.
 > Previous version (navy/coral/Nunito, v1.0): bds_refuge_prev.md and the *_prev showcase files
 
 ## Idea in one line
 Ivory paper, white cards, 1px rules. Forest green means trust, selection and money reaching the shelter.
-Terracotta means the main action and risk. The only dark surface is the security console.
+Terracotta means the main action, risk and the one emphasised word of each title. The only dark surface is the security console.
 
 ## Brand colours
 
@@ -52,14 +52,14 @@ Terracotta means the main action and risk. The only dark surface is the security
 
 | Role | Font | Size / line height |
 |------|------|------|
-| H1 | Fraunces 600, one italic word in `<em>` | clamp(2.1rem, 5vw, 3.5rem) / 1.12, letter-spacing -0.02em |
-| H2 | Fraunces 600 | clamp(1.6rem, 3vw, 2.15rem) / 1.18 |
-| H3, legends, card titles | Fraunces 600 | 1.25–1.45rem / 1.25 |
-| Body | Inter 400 | 0.95–1rem / 1.55, ink-secondary |
+| H1 | Montserrat 700, one italic word in `<em>` set in terracotta | clamp(2rem, 4.6vw, 3.25rem) / 1.12, letter-spacing -0.025em |
+| H2 | Montserrat 600 | clamp(1.5rem, 2.8vw, 2rem) / 1.2 |
+| H3, legends, card titles | Montserrat 600 | 1.25–1.45rem / 1.25 |
+| Body | Montserrat 400 | 15.5px / 1.6, ink-secondary |
 | Eyebrow | JetBrains Mono 500, uppercase, 0.08em | 0.72rem, terracotta, no pill |
 | Figures (risk, money, KPIs, table numbers) | JetBrains Mono 600, tabular-nums | context size |
 
-Fonts: Google Fonts, Fraunces (ital, opsz, 500/600), Inter (400/500/600), JetBrains Mono (400/500/600).
+Fonts: Google Fonts, Montserrat (400/500/600/700, italic 600/700) and JetBrains Mono (400/500/600). The embeddable widget falls back to Inter or the system font when the host page has not loaded Montserrat.
 
 ## Shape, depth, motion
 

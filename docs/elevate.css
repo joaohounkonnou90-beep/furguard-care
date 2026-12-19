@@ -1,6 +1,6 @@
 /* FurGuard & Care — final theme: "Refuge editorial x data journal".
    Ivory paper, white cards, 1px rules. Forest = trust, selection and money that reaches the
-   shelter; terracotta = the main action and risk. Fraunces for headings, Inter for text,
+   shelter; terracotta = the main action and risk. Montserrat for headings and text,
    JetBrains Mono for figures and labels. One dark area only: the security console.
    Light only. All colour pairs checked for WCAG AA. */
 
@@ -14,19 +14,19 @@
   --terminal-bg:#111513; --terminal-surface:#1A201D; --terminal-border:#2C3530; --terminal-ink:#E6EAE7;
   --terminal-muted:#9AA39C; --terminal-block:#F08A6C; --terminal-pass:#6FCF97;
   --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --shadow-subtle:0 1px 2px rgba(24,27,24,.04);
-  --serif:Fraunces,Georgia,serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --sans:Inter,system-ui,sans-serif;
+  --serif:Montserrat,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --sans:Montserrat,system-ui,sans-serif;
   /* page-level aliases used by the inline styles of each page */
   --card:var(--surface); --line:var(--border); --soft:var(--ink-muted); --deep:var(--forest); --coral:var(--terracotta-accent); --calm:var(--forest);
   color-scheme:light;
 }
 html{overflow-x:clip}
-body{background:var(--bg)!important;color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip}
+body{background:var(--bg)!important;color:var(--ink);font:400 15.5px/1.6 var(--sans);overflow-x:clip}
 
 /* ---------- Type ---------- */
 h1,h2,h3{font-family:var(--serif);font-weight:600!important;color:var(--ink);text-wrap:balance}
-h1{font-size:clamp(2.1rem,5vw,3.5rem)!important;line-height:1.12!important;letter-spacing:-.02em}
-h1 em,h2 em{font-style:italic;font-weight:600}
-h2{font-size:clamp(1.6rem,3vw,2.15rem)!important;line-height:1.18!important;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,4.6vw,3.25rem)!important;line-height:1.12!important;letter-spacing:-.025em;font-weight:700!important}
+h1 em,h2 em{font-style:italic;font-weight:700;color:var(--terracotta)}
+h2{font-size:clamp(1.5rem,2.8vw,2rem)!important;line-height:1.2!important;letter-spacing:-.015em}
 h3{font-size:1.3rem!important;line-height:1.25!important}
 p{text-wrap:pretty}
 .small,.lead,header p{color:var(--ink-secondary)!important}

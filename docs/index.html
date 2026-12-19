@@ -8,12 +8,12 @@
 <meta name="claude:search" content="FurGuard & Care donor page: a three-question quiz matches a visitor with shelter pets that are likely to wait more than 100 days for adoption, ranked by a browser-side machine-learning model. Each card shows the pet's risk, the main reason, and a monthly care budget; the visitor sponsors in test mode, sees the exact payment fees, gets a shareable certificate, and can watch a public ledger and a simulated bot attack being blocked. Also called a pet sponsorship matcher or adoption fundraising page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#F7F4EE;--ink:#181B18;--soft:#5E5950;--line:#DFD9CE;--card:#FFFFFF;--deep:#1B4332;--coral:#C2552F;--calm:#1B4332}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}[hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.05;margin:0}
 .band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -375,8 +375,8 @@ function drawCertificate(p, gift) {
   x.fillStyle = "#F7F4EE"; x.fillRect(0, 0, 1200, 630); x.strokeStyle = "#DFD9CE"; x.lineWidth = 2; x.strokeRect(30, 30, 1140, 570);
   x.fillStyle = "#1B4332"; x.fillRect(30, 560, 1140, 40);
   x.fillStyle = "#B34620"; x.font = "500 22px 'JetBrains Mono', monospace"; x.fillText("FurGuard & Care · certificate of sponsorship", 70, 100);
-  x.fillStyle = "#181B18"; x.font = "600 70px Fraunces, Georgia, serif"; x.fillText(`Thank you for ${p.name}`, 70, 210);
-  x.font = "400 32px Inter, sans-serif"; x.fillStyle = "#3E403A";
+  x.fillStyle = "#181B18"; x.font = "700 64px Montserrat, sans-serif"; x.fillText(`Thank you for ${p.name}`, 70, 210);
+  x.font = "400 30px Montserrat, sans-serif"; x.fillStyle = "#3E403A";
   x.fillText(`${RM(gift)} ${state.mode === "monthly" ? "every month" : "one-off gift"} towards their care`, 70, 280);
   x.fillText(`while ${p.name} waits for a home.`, 70, 330);
   x.font = "500 22px 'JetBrains Mono', monospace"; x.fillStyle = "#5E5950"; x.fillText(new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }), 70, 420);

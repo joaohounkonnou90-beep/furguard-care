@@ -21,7 +21,7 @@
   const json = (f) => fetch(BASE + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 
   const CSS = `
-    :host{all:initial;display:block;font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#181B18;max-width:520px}
+    :host{all:initial;display:block;font:15px/1.55 Montserrat,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#181B18;max-width:520px}
     .card{border:1px solid #DFD9CE;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 1px 2px rgba(24,27,24,.04)}
     .top{display:flex;gap:14px;align-items:center;padding:14px 16px}
     .top svg{width:76px;height:76px;flex:none;background:#EFEAE0;border-radius:10px}
