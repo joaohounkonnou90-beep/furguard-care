@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101B2D">
+<title>Privacy policy · FurGuard &amp; Care</title>
+<meta name="description" content="What FurGuard & Care stores, for how long, and what it never collects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="elevate.css">
+<style>
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,16px)}
+.topbar .wrap{padding:0}
+.doc{max-width:72ch}
+.doc h2{font-size:clamp(1.3rem,2.2vw,1.6rem)!important;margin:40px 0 10px}
+.doc p,.doc li{color:var(--ink-secondary);line-height:1.7}
+.doc ul{padding-left:1.2em}
+.doc code{font-size:.9em;background:var(--surface-tint);padding:1px 5px;border-radius:4px}
+.note{background:var(--mint-soft);border:1px solid #BFE0D2;border-radius:var(--radius-md);padding:16px 18px;color:var(--navy)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><nav><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><span class="nav-links"><a href="./">Sponsor a pet</a><a href="shelter.html">Shelter tester</a><a href="widget.html">Listing widget</a><a href="./#how">How it works</a></span></nav></div></div>
+<main id="main" class="band" tabindex="-1"><div class="wrap doc">
+<p class="kicker">Trust · privacy</p>
+<h1>Privacy policy</h1>
+<p class="lead">FurGuard &amp; Care is a hackathon demo in test mode. It has no accounts, asks for no personal details and takes no card numbers.</p>
+<p class="note"><b>In short:</b> the only trace of your visit that we keep is a salted hash of your IP address, used to limit how many sponsorships one connection can send in an hour. It is deleted after 65 minutes.</p>
+
+<h2>What the public ledger stores</h2>
+<p>When a test sponsorship passes every check, our Cloudflare Worker adds one line to the public ledger: the time, the demo pet's id and name, monthly or one-off, the amount, the computed fees and the amount that would reach the shelter. Nothing about you is in it, and anyone can read it on the donor page.</p>
+<p>Rejected attempts are only counted, by the layer that stopped them (invalid data, rate limit, human check, behaviour). Attempts sent by the “Simulate a bot attack” button are marked as simulations and are neither recorded nor counted.</p>
+
+<h2>Rate limiting</h2>
+<p>To stop floods, the Worker computes a SHA-256 hash of your IP address combined with a secret salt, and keeps a counter under that hash for the current hour. The counter expires automatically after 65 minutes. The IP address itself is never stored.</p>
+<p>If your browser resends the same sponsorship (for example after a network error), its result is kept for 24 hours under a random request id so it is not recorded twice. That id is not linked to you.</p>
+
+<h2>Human check</h2>
+<p>Before a sponsorship is accepted, Cloudflare Turnstile checks that a real browser is in use. Your browser talks to Cloudflare for this, and the Worker sends the resulting token and your IP address to Cloudflare to verify it. Cloudflare's own privacy policy covers that check.</p>
+<p>The page also measures, without sending any content, how long the form took to fill and whether the pointer or keyboard was used. Only those counts are sent, and only to decide whether to accept the sponsorship.</p>
+
+<h2>What runs in your browser</h2>
+<p>The risk model, the shelter tester and the photo coach run entirely on your device. A photo you drop into the photo coach is analysed in the browser and never uploaded.</p>
+
+<h2>Third parties</h2>
+<ul>
+<li>GitHub Pages hosts the site and may keep standard server logs.</li>
+<li>Google Fonts serves the typefaces, so your browser contacts Google to download them.</li>
+<li>Cloudflare runs the Worker and Turnstile.</li>
+</ul>
+<p>There are no analytics, advertising cookies or trackers.</p>
+
+<h2>Payments</h2>
+<p>No money moves in this demo. In production, Stripe Checkout would collect payment details directly and send the gift to the shelter's verified account; FurGuard would never see or hold card data.</p>
+
+<h2>Contact</h2>
+<p>Questions or a request about this demo: open an issue on the <a href="https://github.com/joaohounkonnou90-beep/furguard-care/issues">GitHub repository</a>.</p>
+<p class="small">Last updated: December 2026.</p>
+</div></main>
+<footer class="site-foot"><div class="in">
+  <div class="f-brand"><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><p>AI-assisted monthly sponsorship for the pets who wait longest. Built for the PetFinder.my AI Fur Good hackathon on Kaggle.</p><p class="f-fine">Demo pets are invented and illustrated · test mode, no real payments.</p></div>
+  <div><h4>About FurGuard</h4><a href="./#engine">How the AI works</a><a href="./#give">Where the money goes</a><a href="./#ledger">Public ledger</a></div>
+  <div><h4>For shelters</h4><a href="shelter.html">Shelter tester &amp; photo coach</a><a href="widget.html">Listing widget</a></div>
+  <div><h4>Technology &amp; AI</h4><a href="https://www.kaggle.com/code/joaohounkonnou/furguard-care-model-1-long-stay-risk">Kaggle notebook</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care#readme">Methodology</a></div>
+  <div><h4>Open source</h4><a href="https://github.com/joaohounkonnou90-beep/furguard-care">GitHub repository</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care/blob/main/LICENSE">MIT License</a><a href="privacy.html">Privacy policy</a></div>
+</div></footer>
+</body>
+</html>
