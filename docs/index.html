@@ -154,7 +154,8 @@ canvas{width:100%;height:auto;border-radius:12px}
   <div class="eng-grid">
     <div class="imp" role="group" aria-label="What drives the prediction">
       <h3>What drives the prediction</h3>
-      <p class="small">Mean contribution to the score (mean |SHAP|, log-odds), from section 6 of the Kaggle notebook. Select a factor.</p>
+      <div class="seg" role="tablist" aria-label="Explanation view"><button role="tab" id="tabModel" aria-selected="true" aria-controls="impBars">Whole model</button><button role="tab" id="tabPet" aria-selected="false" aria-controls="impBars">Selected pet · live</button></div>
+      <p class="small" id="impNote">Mean contribution to the score (mean |SHAP|, log-odds), read from the SHAP chart in section 6 of the Kaggle notebook. Select a factor.</p>
       <div id="impBars"></div>
     </div>
     <div class="imp-detail" id="impDetail" aria-live="polite"></div>
@@ -213,7 +214,7 @@ th{color:var(--soft);font-weight:700}
   <p class="kicker">Track · public ledger</p>
   <h2>Public transparency ledger</h2>
   <p class="small" id="lsrc">Every test sponsorship made by any visitor, its fees and what the shelter receives, kept by our Cloudflare Worker. Rejected attempts are counted by the layer that stopped them.</p>
-  <div class="tot"><div><b id="t-n">0</b>sponsorships</div><div><b id="t-gift">RM 0.00</b>given</div><div><b id="t-net">RM 0.00</b>reached shelters</div><div><b id="t-rej">0</b>attempts rejected</div></div>
+  <div class="tot"><div><b id="t-n">0</b>sponsorships</div><div><b id="t-gift">RM 0.00</b>given</div><div><b id="t-fees">RM 0.00</b>card and billing fees</div><div><b id="t-net">RM 0.00</b>reached shelters</div><div><b id="t-rej">0</b>attempts rejected</div></div>
   <div class="layers" id="rej"></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Pet</th><th>Type</th><th class="num">Gift</th><th class="num">Fees</th><th class="num">To shelter</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p class="small" id="empty">No sponsorship yet.</p>
@@ -221,11 +222,11 @@ th{color:var(--soft);font-weight:700}
     <div>
       <p class="kicker">Trust · security lab</p>
       <h3>Can you break <em>FurGuard?</em></h3>
-      <p class="small">Play the bot: this button fires 20 fake sponsorships at once, each with a forged human-check token and a form filled in 40 ms. Watch which layer stops each one. Simulated attempts never touch the public ledger.</p>
+      <p class="small">Play the bot: this button sends 20 fake sponsorships at once to our real Cloudflare Worker. Four carry broken data; sixteen look valid but carry a forged human-check token and a form filled in 40 ms. Each line is the Worker’s actual answer. Simulated attempts are never written to the public ledger.</p>
       <button id="attack">Simulate a bot attack</button>
       <div class="ctrl" id="ctrl" aria-hidden="true"><span data-k="invalid">Invalid data</span><span data-k="rate_limit">Rate limiting</span><span data-k="turnstile">Cloudflare Turnstile</span><span data-k="behaviour">Behavioural validation</span></div>
       <div id="attackout" class="layers" aria-live="polite"></div>
-      <p class="small fine">Results come from the Worker's real answers to these forged requests. Simulated attempts are never written to the ledger.</p>
+      <p class="small fine">Results come from the Worker’s real answers. Behavioural validation runs only after a genuine Turnstile pass, so a forged token never reaches it: this demo does not bypass Turnstile. Simulated attempts are never written to the ledger.</p>
     </div>
     <pre class="console" id="console" aria-label="Attack log"><span class="dim">&gt; Idle. Click "Simulate a bot attack" to fire 20 forged requests.
   Each one is listed here with the layer that stopped it.</span></pre>
@@ -264,7 +265,7 @@ const state = { species: "any", mode: "monthly", heart: "waiting", page: 0, sel:
 let M, PETS = [];
 
 const hash = (s) => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
-const raisedDemo = (p, goal) => Math.round(goal * (0.1 + (hash(p.id) % 55) / 100));
+const raisedDemo = (p, goal) => Math.min(goal, p.raised_demo ?? Math.round(goal * (0.1 + (hash(p.id) % 55) / 100)));
 
 function score(p) {
   const r = p._r.risk;
@@ -306,13 +307,13 @@ function renderGrid() {
     const no = String(list.indexOf(p) + 1).padStart(2, "0"), sel = state.sel === p.id;
     return `<article class="pet${sel ? " sel" : ""}" id="${p.id}">
       <div class="file"><span>Demo profile · #${no}</span><span class="tag">${sel ? "✓ Selected" : p.type === 1 ? "Dog" : "Cat"}</span></div>
-      <div class="pic${p.photo ? " has-photo" : ""}">${petImage(p)}</div>
+      <div class="pic${p.photo ? " has-photo" : ""}">${petImage(p)}${p.photo_credit ? `<span class="credit">Stock photo · ${p.photo_credit}</span>` : ""}</div>
       <div class="body">
         <h3>${p.name}</h3>
         <div class="meta">${p.type === 1 ? "Dog" : "Cat"} · ${age} · ${COLORS[p.color1][0]}</div>
         <div class="risk"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="trk"/><circle cx="22" cy="22" r="18" pathLength="100" class="val" stroke-dasharray="${Math.round(p._r.risk * 100)} 100"/></svg><b>${Math.round(p._r.risk * 100)}%</b><span>historical risk of waiting 100+ days</span></div>
         <div class="why">${reason(p, top)}</div>
-        ${(() => { const nx = p._r.factors.find((f) => f !== top && f.effect > 0.01); return nx ? `<div class="also">Also: ${reason(p, nx)}</div>` : ""; })()}
+        ${(() => { const nx = p._r.factors.filter((f) => f !== top && f.effect > 0.01).slice(0, 2); return nx.length ? `<div class="also">Also: ${nx.map((f) => reason(p, f)).join(" · ")}</div>` : ""; })()}
         <div class="need"><span>Monthly budget <b>RM ${nd.total}</b></span><span><b>RM ${raised}</b> raised (demo) · <b>RM ${Math.max(0, nd.total - raised)}</b> to go</span></div>
         <div class="gauge"><i style="width:${Math.min(100, (100 * raised) / nd.total)}%"></i></div>
         <button aria-pressed="${sel}" data-pick="${p.id}" aria-label="${sel ? "Selected: " + p.name : "Sponsor " + p.name}">${sel ? "Selected ↓ choose an amount" : "Sponsor this pet"}</button>
@@ -325,10 +326,14 @@ function amountsFor(p) {
   const t = needs(p).total;
   return state.mode === "monthly" ? [20, 30, 50, t] : [30, 50, 100, t * 2];
 }
+// Fees in whole cents, rounded half up per line, so the lines always add up to the gift.
+// Same rule as the Worker (worker/src/index.js) and scripts/test_fees.mjs.
 function fees(gift) {
-  const card = gift > 0 ? 0.03 * gift + 1 : 0;
-  const rec = state.mode === "monthly" ? 0.007 * gift : 0;
-  return { card, rec, net: Math.max(0, gift - card - rec) };
+  const g = Math.round((+gift || 0) * 100);
+  const card = g > 0 ? Math.floor((g * 3 + 50) / 100) + 100 : 0;      // 3% + RM 1
+  const rec = state.mode === "monthly" ? Math.floor((g * 7 + 500) / 1000) : 0; // 0.7%
+  const net = Math.max(0, g - card - rec);
+  return { card: card / 100, rec: rec / 100, net: net / 100 };
 }
 
 function renderGive() {
@@ -387,13 +392,21 @@ const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) 
 
 async function renderLedger() {
   let l;
-  try { l = await fetch(API + "/ledger", { cache: "no-store" }).then((r) => r.json()); }
-  catch { $("lsrc").textContent = "The public ledger could not be reached right now."; return; }
+  try { l = await fetch(API + "/ledger", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); if (!l || !Array.isArray(l.entries) || !l.totals) throw new Error("unexpected answer"); }
+  catch (e) {
+    document.getElementById("ledger").classList.remove("fg-loading");
+    ["t-n", "t-gift", "t-fees", "t-net", "t-rej"].forEach((i) => { if ($(i)) $(i).textContent = "–"; });
+    $("rows").replaceChildren(); $("empty").hidden = false;
+    $("empty").textContent = `The public ledger could not be reached right now (${e.message || "network error"}), so nothing is shown rather than guessed. It refreshes after your next sponsorship, or reload the page.`;
+    return;
+  }
+  $("empty").textContent = "No sponsorship yet.";
   const tr = (e) => { const r = document.createElement("tr"); [new Date(e.t).toLocaleDateString(), e.pet, e.mode === "monthly" ? "Monthly" : "One-off", RM(e.gift), RM(e.fees), RM(e.net), "Test mode · verified"].forEach((v, i) => { const d = document.createElement("td"); d.textContent = v; d.dataset.l = ["Date","Pet","Type","Gift","Fees","To shelter","Status"][i]; if (i > 2 && i < 6) d.className = "num"; if (i === 6) d.className = "st"; r.append(d); }); return r; };
   $("rows").replaceChildren(...l.entries.slice(0, 20).map(tr));
   $("empty").hidden = l.entries.length > 0;
   $("t-n").textContent = l.totals.n;
   $("t-gift").textContent = RM(l.totals.gift);
+  $("t-fees").textContent = RM(l.totals.fees ?? l.entries.reduce((a, e) => a + (e.fees || 0), 0));
   $("t-net").textContent = RM(l.totals.net);
   const rej = l.rejected || {};
   $("t-rej").textContent = Object.values(rej).reduce((a, b) => a + b, 0);
@@ -455,20 +468,30 @@ $("attack").addEventListener("click", async () => {
   $("attack").disabled = true; $("attackout").textContent = "Attacking…";
   const log = $("console"), t0 = performance.now();
   log.textContent = ""; const line = (txt, cls) => { const sp = document.createElement("span"); if (cls) sp.className = cls; sp.textContent = txt + "\n"; log.append(sp); };
-  line(`$ POST /sponsor × 20  (token: fake-bot-token, form filled in 40 ms)`, "dim");
-  const shots = Array.from({ length: 20 }, () => fetch(API + "/sponsor", { method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ petId: p.id, petName: p.name, mode: "once", gift: 30, token: "fake-bot-token", simulate: true, session: { fillMs: 40, pointerMoves: 0, keys: 0 } }) })
-    .then((r) => r.json()).catch(() => ({ ok: false, layer: "network" })));
+  // 20 real requests to the real Worker, all flagged simulate:true so the Worker never records or counts them.
+  // 4 carry broken data; 16 look valid but carry a forged human-check token and a 40 ms, no-input session.
+  const base = { petId: p.id, petName: p.name, mode: "once", gift: 30, token: "fake-bot-token", simulate: true, session: { fillMs: 40, pointerMoves: 0, keys: 0 } };
+  const broken = [[{ gift: -50 }, "negative amount"], [{ gift: 99999 }, "amount over RM 5,000"], [{ petName: "" }, "no pet"], [{ mode: "weekly" }, "unknown mode"]];
+  const payloads = Array.from({ length: 20 }, (_, i) => broken[i] ? { body: { ...base, ...broken[i][0] }, why: broken[i][1] } : { body: base, why: "forged token" });
+  line("$ POST /sponsor × 20  (4 with broken data, 16 with a forged token and a form filled in 40 ms)", "dim");
+  const shots = payloads.map(({ body }) => fetch(API + "/sponsor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(async (r) => { try { return { status: r.status, ...(await r.json()) }; } catch { return { ok: false, net: true, status: r.status, msg: "answer was not JSON" }; } })
+    .catch(() => ({ ok: false, net: true, msg: "no answer (network error)" })));
   shots.forEach((pr, i) => pr.then((o) => {
     const ms = String(Math.round(performance.now() - t0)).padStart(4, " ");
-    line(`#${String(i + 1).padStart(2, "0")}  +${ms} ms  ${o.ok ? "200 accepted" : "blocked"}  [layer: ${o.ok ? "none" : LAYERS[o.layer] || o.layer || "other"}]`, o.ok ? "ok" : "blk");
+    const what = o.net ? `no answer: ${o.msg}` : o.ok ? "200 accepted" : `${o.status || ""} blocked  [layer: ${LAYERS[o.layer] || o.layer || "other"}]`;
+    line(`#${String(i + 1).padStart(2, "0")}  +${ms} ms  ${payloads[i].why.padEnd(21, " ")} ${what}`, o.net ? "dim" : o.ok ? "ok" : "blk");
   }));
   const out = await Promise.all(shots);
   const tally = {};
-  out.forEach((o) => { const k = o.ok ? "accepted" : o.layer || "other"; tally[k] = (tally[k] || 0) + 1; });
-  $("attackout").replaceChildren(...Object.entries(tally).map(([k, n]) => { const sp = document.createElement("span"); sp.textContent = `${n} × ${k === "accepted" ? "accepted (should be 0)" : "blocked by " + (LAYERS[k] || k)}`; return sp; }));
-  line(`$ done: ${out.filter((o) => !o.ok).length}/20 blocked, ${out.filter((o) => o.ok).length} accepted`, "dim");
+  out.forEach((o) => { const k = o.net ? "network" : o.ok ? "accepted" : o.layer || "other"; tally[k] = (tally[k] || 0) + 1; });
+  const label = (k) => k === "accepted" ? "accepted (should be 0)" : k === "network" ? "got no answer (network, not a security block)" : "blocked by " + (LAYERS[k] || k);
+  $("attackout").replaceChildren(...Object.entries(tally).map(([k, n]) => { const sp = document.createElement("span"); sp.textContent = `${n} × ${label(k)}`; return sp; }));
+  const blocked = out.filter((o) => !o.ok && !o.net).length, net = out.filter((o) => o.net).length;
+  line(`$ done: ${blocked}/20 blocked by the Worker, ${out.filter((o) => o.ok).length} accepted${net ? `, ${net} without an answer (network)` : ""}. Nothing was written to the ledger.`, "dim");
+  if (net === 20) line("The Worker could not be reached, so no security result is shown. Try again in a moment.", "blk");
   $("attack").disabled = false;
+  document.dispatchEvent(new CustomEvent("fg-attack-done", { detail: { tally } }));
 });
 $("share").addEventListener("click", async () => {
   const p = PETS.find((x) => x.id === state.sel); if (!p) return;

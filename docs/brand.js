@@ -14,6 +14,8 @@
     Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f).then((r) => r.json())))
       .then(([model, cal, spec, pets]) => {
         const list = pets.pets;
+        window.__fgEngine = { model, cal, spec, pets: list };
+        document.dispatchEvent(new Event("fg-engine-ready"));
         const t0 = performance.now();
         const scored = list.map((p) => ({ p, r: MDL.predict(model, cal, spec, p) }));
         const per = (performance.now() - t0) / list.length;
@@ -22,7 +24,7 @@
         if (!top) return;
         const p = top.p, pct = Math.round(top.r.risk * 100);
         const age = p.age_months < 24 ? `${p.age_months} months` : `${Math.floor(p.age_months / 12)} years`;
-        $("hpArt").innerHTML = S.portrait(p);
+        $("hpArt").innerHTML = S.petImage(p) + (p.photo_credit ? `<span class="credit">Stock photo · ${p.photo_credit}</span>` : "");
         $("hpName").textContent = p.name;
         $("hpMeta").textContent = `${p.type === 1 ? "Dog" : "Cat"} · ${age}`;
         $("hpRing").innerHTML = ringSvg(pct, "lg") + `<b>${pct}%</b><span>risk</span>`;
@@ -45,16 +47,42 @@
     ["Adoption fee", 0.105, "Whether an adoption fee was asked, and how much."],
   ];
   const bars = $("impBars"), detail = $("impDetail");
+  let view = "model", rows = [];
+  const showDetail = (i) => {
+    bars.querySelectorAll(".ib").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+    const r = rows[i]; if (!r) return;
+    detail.innerHTML = view === "model"
+      ? `<span class="kicker">Whole model · factor ${i + 1} of ${rows.length}</span><h3>${r.n}</h3><p class="dv"><b>${r.v.toFixed(2)}</b> mean |SHAP|, log-odds (approx.)</p><p>${r.t}</p><p class="small">Read from the SHAP chart in section 6 of the notebook and rounded. It describes the whole model over 14,993 listings, not one animal.</p>`
+      : `<span class="kicker">${r.pet} · live, exact</span><h3>${r.n}</h3><p class="dv"><b>${r.v > 0 ? "+" : "−"}${Math.abs(r.v * 100).toFixed(1)}</b> points of risk</p><p>${r.v > 0 ? "Raises" : "Lowers"} ${r.pet}’s score: if this factor were replaced by the value of a typical listing, the risk would move by this much, other things equal.</p><p class="small">Computed now by the same model in your browser. It is a statistical association from 2018–2019 listings: it does not say that ${r.pet} will wait a given time, or that a gift shortens the wait.</p>`;
+  };
+  const drawBars = () => {
+    const max = Math.max(...rows.map((r) => Math.abs(r.v))) || 1;
+    bars.innerHTML = rows.map((r, i) => `<button class="ib${r.v < 0 ? " neg" : ""}" aria-pressed="${i === 0}" data-i="${i}"><span class="ib-n">${r.n}</span><span class="ib-t"><i style="--w:${(100 * Math.abs(r.v) / max).toFixed(1)}%"></i></span><span class="ib-v">${view === "model" ? r.v.toFixed(2) : (r.v > 0 ? "+" : "−") + Math.abs(r.v * 100).toFixed(0)}</span></button>`).join("");
+    showDetail(0);
+  };
+  const modelRows = () => IMP.map(([n, v, t]) => ({ n, v, t }));
+  const selPet = () => { const e = window.__fgEngine; if (!e) return null; const id = document.querySelector(".pet.sel")?.id; return e.pets.find((p) => p.id === id) || null; };
+  const petRows = () => {
+    const e = window.__fgEngine, p = selPet(); if (!e || !p) return null;
+    const r = MDL.predict(e.model, e.cal, e.spec, p);
+    return r.factors.filter((f) => Math.abs(f.effect) >= 0.005).slice(0, 8).map((f) => ({ n: f.label, v: f.effect, pet: p.name }));
+  };
+  const setView = (v) => {
+    const pr = v === "pet" ? petRows() : null;
+    if (v === "pet" && !pr) { $("impNote").textContent = "Pick a pet above first: its factors are then computed live."; return; }
+    view = v; rows = v === "pet" ? pr : modelRows();
+    $("tabModel").setAttribute("aria-selected", String(v === "model")); $("tabPet").setAttribute("aria-selected", String(v === "pet"));
+    $("impNote").textContent = v === "model"
+      ? "Mean contribution to the score (mean |SHAP|, log-odds), read from the SHAP chart in section 6 of the Kaggle notebook. Select a factor."
+      : `Exact what-if effects for ${rows[0]?.pet || "this pet"}, in points of risk, computed now by the model. Orange raises the risk, mint lowers it.`;
+    bars.classList.remove("in"); drawBars(); requestAnimationFrame(() => requestAnimationFrame(() => bars.classList.add("in")));
+  };
   if (bars) {
-    const max = IMP[0][1];
-    bars.innerHTML = IMP.map(([n, v], i) => `<button class="ib" aria-pressed="${i === 0}" data-i="${i}"><span class="ib-n">${n}</span><span class="ib-t"><i style="--w:${(100 * v / max).toFixed(1)}%"></i></span><span class="ib-v">${v.toFixed(2)}</span></button>`).join("");
-    const show = (i) => {
-      bars.querySelectorAll(".ib").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
-      const [n, v, t] = IMP[i];
-      detail.innerHTML = `<span class="kicker">Factor ${i + 1} of ${IMP.length}</span><h3>${n}</h3><p class="dv"><b>${v.toFixed(2)}</b> mean |SHAP|, log-odds (approx.)</p><p>${t}</p><p class="small">Values are read from the SHAP chart in section 6 of the notebook and rounded. They describe the whole model, not one animal.</p>`;
-    };
-    bars.addEventListener("click", (e) => { const b = e.target.closest(".ib"); if (b) show(+b.dataset.i); });
-    show(0);
+    rows = modelRows(); drawBars();
+    bars.addEventListener("click", (e) => { const b = e.target.closest(".ib"); if (b) showDetail(+b.dataset.i); });
+    $("tabModel").addEventListener("click", () => setView("model"));
+    $("tabPet").addEventListener("click", () => setView("pet"));
+    $("grid") && new MutationObserver(() => { if (view === "pet") setView("pet"); }).observe($("grid"), { subtree: true, attributes: true, attributeFilter: ["class"] });
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { bars.classList.add("in"); io.disconnect(); } }), { threshold: 0.3 });
       io.observe(bars);
@@ -92,6 +120,10 @@
         el.classList.add("hit"); el.dataset.n = count[k];
       }));
     }).observe(con, { childList: true });
+    document.addEventListener("fg-attack-done", () => {
+      ctrl.querySelectorAll("span").forEach((el) => { if (!el.classList.contains("hit")) { el.classList.add("idle"); el.dataset.n = "0"; } });
+    });
+    $("attack") && $("attack").addEventListener("click", () => ctrl.querySelectorAll("span").forEach((el) => el.classList.remove("idle")));
     ctrl.removeAttribute("aria-hidden");
   }
 })();

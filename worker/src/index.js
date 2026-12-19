@@ -34,10 +34,13 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 24);
 }
 
+// Whole cents, rounded half up per line, so fees + net always equal the gift.
+// Same rule as the donor page (docs/index.html) and scripts/test_fees.mjs.
 function fees(gift, mode) {
-  const card = 0.03 * gift + 1;                 // Stripe Malaysia, domestic card
-  const rec = mode === "monthly" ? 0.007 * gift : 0;
-  return { fees: +(card + rec).toFixed(2), net: +(gift - card - rec).toFixed(2) };
+  const g = Math.round(gift * 100);
+  const card = Math.floor((g * 3 + 50) / 100) + 100;                       // Stripe Malaysia, domestic card: 3% + RM 1
+  const rec = mode === "monthly" ? Math.floor((g * 7 + 500) / 1000) : 0;   // recurring billing: 0.7%
+  return { fees: (card + rec) / 100, net: (g - card - rec) / 100 };
 }
 
 async function loadLedger(env) {
@@ -118,12 +121,13 @@ async function sponsor(request, env, origin) {
 
   // Accepted: record in the public ledger (no personal data)
   const f = fees(gift, mode);
-  const entry = { t: Date.now(), petId, pet, mode, gift, ...f };
+  const g2 = Math.round(gift * 100) / 100;
+  const entry = { t: Date.now(), petId, pet, mode, gift: g2, ...f };
   const l = await loadLedger(env);
   l.entries.unshift(entry);
   l.entries = l.entries.slice(0, MAX_ENTRIES);
   l.totals.n += 1;
-  l.totals.gift = +(l.totals.gift + gift).toFixed(2);
+  l.totals.gift = +(l.totals.gift + g2).toFixed(2);
   l.totals.fees = +(l.totals.fees + f.fees).toFixed(2);
   l.totals.net = +(l.totals.net + f.net).toFixed(2);
   await env.LEDGER.put(LEDGER_KEY, JSON.stringify(l));
