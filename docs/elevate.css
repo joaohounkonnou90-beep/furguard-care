@@ -255,3 +255,72 @@ img{height:auto;max-width:100%}
 .kicker{white-space:nowrap;letter-spacing:.14em!important;line-height:1.2!important;max-width:100%!important;overflow:hidden;text-overflow:ellipsis}
 .tiles b{white-space:nowrap}
 @media(max-width:640px){.tiles{gap:8px}.tiles div{padding:14px!important}.tiles b{font-size:24px!important}.tiles span{font-size:10px!important;letter-spacing:.04em}.kicker{letter-spacing:.1em!important;padding:8px 14px}}
+
+/* ===== Liquid glass (web adaptation) =====
+   Translucent material = see-through fill + backdrop blur + saturation + a 1px light rim and a
+   specular top edge. Glass needs colour behind it, so a soft, fixed aurora of the palette sits
+   under the page. Used on bars (sticky nav, mobile result bar) and cards; the silver stat card,
+   the security console and the chromatic tiles stay opaque. Solid fallbacks below. */
+:root{
+  --glass-fill:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
+  --glass-rim:rgba(255,255,255,.16);
+  --glass-spec:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04);
+  --glass-blur:blur(22px) saturate(170%);
+}
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vw 30vw at 12% 18%,rgba(132,125,255,.30),transparent 70%),
+    radial-gradient(34vw 28vw at 88% 30%,rgba(221,144,216,.22),transparent 70%),
+    radial-gradient(40vw 30vw at 70% 92%,rgba(0,179,221,.16),transparent 70%),
+    radial-gradient(30vw 26vw at 20% 85%,rgba(144,184,240,.16),transparent 70%)}
+header,.ledger,.how,footer.band,.site-foot{background:transparent!important}
+.ledger{background:rgba(9,10,11,.35)!important}
+
+.glass,nav,.quiz .wrap,.pet,.bill,.tot>div,.scroll,.tiles div,.result,.listing,.preview,.drop,.shot,.check{
+  background:var(--glass-fill)!important;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-rim)!important;
+  box-shadow:var(--glass-spec),0 18px 40px rgba(0,0,0,.25)!important}
+.pic{background:rgba(0,0,0,.28)!important}
+.pet:hover{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06))!important;border-color:rgba(255,255,255,.26)!important}
+.pet.sel{border-color:rgba(255,255,255,.85)!important;box-shadow:var(--glass-spec),0 0 0 1px rgba(255,255,255,.5),0 18px 40px rgba(0,0,0,.3)!important}
+.drop:hover,.drop.over{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07))!important}
+
+/* Sticky glass top bar */
+.topbar{position:sticky;top:0;z-index:50;padding:12px max(5vw,16px) 0}
+.topbar nav{margin:0!important;border-radius:14px}
+header.band{padding-top:clamp(36px,6vw,72px)!important}
+html{scroll-padding-top:88px}
+section[id],h2[id]{scroll-margin-top:88px}
+
+/* Ghost buttons become small glass pills of the same material */
+button:not(.cta):not(#attack):not([aria-pressed=true]){background:rgba(255,255,255,.05)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+button[aria-pressed=true]{background:rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)!important}
+
+/* Mobile result bar: dark glass */
+@media(max-width:860px){
+  .mbar{background:rgba(20,21,23,.62)!important;color:var(--cloud)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-rim);box-shadow:var(--glass-spec),0 18px 20px rgba(0,0,0,.35)!important}
+  .mbar b,.mbar span{color:var(--pure)!important}
+  .mbar a{color:var(--pure)!important;border-color:rgba(255,255,255,.35)!important}
+}
+
+/* Solid fallbacks: no backdrop-filter support, or the visitor asks for less transparency */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  nav,.quiz .wrap,.pet,.bill,.tot>div,.scroll,.tiles div,.result,.listing,.preview,.drop,.shot,.check{background:var(--graphite)!important}
+  .mbar{background:#1A1B1D!important}
+}
+@media (prefers-reduced-transparency:reduce){
+  body::before{display:none}
+  nav,.quiz .wrap,.pet,.bill,.tot>div,.scroll,.tiles div,.result,.listing,.preview,.drop,.shot,.check{background:var(--graphite)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mbar{background:#1A1B1D!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(max-width:640px){
+  .topbar{padding:8px 12px 0}
+  .topbar nav{flex-wrap:nowrap!important;gap:8px;padding:6px 8px 6px 12px}
+  .topbar nav b{flex:none!important;font-size:18px;white-space:nowrap}
+  .topbar .nav-links{flex:1 1 auto;min-width:0}
+  .topbar .nav-links a{font-size:14px;padding:6px 10px!important}
+  html{scroll-padding-top:72px}
+  section[id],h2[id]{scroll-margin-top:72px}
+}
