@@ -20,19 +20,20 @@
   const json = (f) => fetch(BASE + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 
   const CSS = `
-    :host{all:initial;display:block;font:15px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b2030;max-width:520px}
-    .card{border:1.5px solid #e3e5ec;border-radius:16px;overflow:hidden;background:#fff}
+    :host{all:initial;display:block;font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#181B18;max-width:520px}
+    .card{border:1px solid #DFD9CE;border-radius:4px;overflow:hidden;background:#fff}
     .top{display:flex;gap:14px;align-items:center;padding:14px 16px}
-    .top svg{width:76px;height:76px;flex:none;background:#eef1f8;border-radius:14px}
-    .risk{font-size:30px;font-weight:800;color:#e8553e;line-height:1}
-    .lbl{font-size:13px;color:#5b6275}
-    .why{font-weight:700;margin-top:4px}
-    .bot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:#f6f7fb}
+    .top svg{width:76px;height:76px;flex:none;background:#EFEAE0;border-radius:3px}
+    .risk{font:500 28px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#A8452A}
+    .lbl{font-size:13px;color:#5E5950}
+    .why{font-weight:500;margin-top:4px}
+    .bot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:#F7F4EE;border-top:1px solid #DFD9CE}
     .need{font-size:14px}
-    a{display:inline-block;background:#cc3d26;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;min-height:44px;box-sizing:border-box}
-    a:focus-visible{outline:3px solid #1f2f57;outline-offset:2px}
-    .foot{font-size:12px;color:#5b6275;padding:8px 16px 12px}
-    .low .risk{color:#2f7d6d}
+    a{display:inline-block;background:#C2552F;color:#fff;text-decoration:none;font-weight:600;border-radius:4px;padding:10px 18px;min-height:44px;box-sizing:border-box}
+    a:hover{background:#A8452A}
+    a:focus-visible{outline:2px solid #1B4332;outline-offset:2px}
+    .foot{font:400 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;color:#5E5950;padding:8px 16px 12px}
+    .low .risk{color:#1B4332}
   `;
 
   function render(host, M, S) {

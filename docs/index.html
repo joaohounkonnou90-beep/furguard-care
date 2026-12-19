@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1f2f57">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<meta name="theme-color" content="#F7F4EE">
 <title>Sponsor a pet who waits</title>
 <meta name="claude:search" content="FurGuard & Care donor page: a three-question quiz matches a visitor with shelter pets that are likely to wait more than 100 days for adoption, ranked by a browser-side machine-learning model. Each card shows the pet's risk, the main reason, and a monthly care budget; the visitor sponsors in test mode, sees the exact payment fees, gets a shareable certificate, and can watch a public ledger and a simulated bot attack being blocked. Also called a pet sponsorship matcher or adoption fundraising page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121622);--ink:light-dark(#1b2030,#eef0f6);--soft:light-dark(#5b6275,#a9afc0);--line:light-dark(#e3e5ec,#2b3245);--card:light-dark(#f6f7fb,#1a2030);--deep:#1f2f57;--coral:light-dark(#e8553e,#ff7a62);--calm:light-dark(#2f7d6d,#5cc2ab)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#F7F4EE;--ink:#181B18;--soft:#5E5950;--line:#DFD9CE;--card:#FFFFFF;--deep:#1B4332;--coral:#C2552F;--calm:#1B4332;--sand:#EAE4D8;--paper:#EFEAE0;--terminal:#111513;--terra-text:#A8452A}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}[hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.05;margin:0}
 .band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -55,7 +54,8 @@ header p{margin:12px 0 0;max-width:60ch;color:#d6dcf0}
     </div>
     <div class="stat">
       <div class="big">28%</div>
-      <p>of the 14,993 PetFinder.my listings in the training data were still waiting after 100 days.</p>
+      <div class="dots" role="img" aria-label="28 of 100 squares filled: each square is 1% of listings"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p>of the 14,993 PetFinder.my listings in the training data were still waiting after 100 days. Each square is 1%.</p>
       <div class="fine">A monthly gift of RM 30 keeps 93% for the shelter after card fees.</div>
       <a class="go" href="#matches">Find a pet to sponsor</a>
     </div>
@@ -178,15 +178,20 @@ th{color:var(--soft);font-weight:700}
 <div class="wrap">
   <h2>Public transparency ledger</h2>
   <p class="small" id="lsrc">Every test sponsorship made by any visitor, its fees and what the shelter receives, kept by our Cloudflare Worker. Rejected attempts are counted by the layer that stopped them.</p>
-  <div class="tot"><div><b id="t-n">0</b>sponsorships</div><div><b id="t-gift">RM 0</b>given</div><div><b id="t-net">RM 0</b>reached shelters</div><div><b id="t-rej">0</b>attempts rejected</div></div>
+  <div class="tot"><div><b id="t-n">0</b>sponsorships</div><div><b id="t-gift">RM 0.00</b>given</div><div><b id="t-net">RM 0.00</b>reached shelters</div><div><b id="t-rej">0</b>attempts rejected</div></div>
   <div class="layers" id="rej"></div>
-  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Pet</th><th>Type</th><th>Gift</th><th>Fees</th><th>To shelter</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Pet</th><th>Type</th><th class="num">Gift</th><th class="num">Fees</th><th class="num">To shelter</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p class="small" id="empty">No sponsorship yet.</p>
   <div class="attack">
-    <h3>Try to cheat it</h3>
-    <p class="small">This button acts like a bot: it fires 20 sponsorships at once with a fake human-check token and an inhumanly fast session. Watch which layer stops each one. Simulated attempts are not added to the public ledger.</p>
-    <button id="attack">Simulate a bot attack</button>
-    <div id="attackout" class="layers" aria-live="polite"></div>
+    <div>
+      <p class="kicker">Security lab</p>
+      <h3>Try to cheat it</h3>
+      <p class="small">This button acts like a bot: it fires 20 sponsorships at once with a fake human-check token and an inhumanly fast session. Watch which layer stops each one. Simulated attempts are not added to the public ledger.</p>
+      <button id="attack">Simulate a 20-request bot attack</button>
+      <div id="attackout" class="layers" aria-live="polite"></div>
+    </div>
+    <pre class="console" id="console" aria-label="Attack log"><span class="dim">$ waiting for an attack…
+  Each request will be listed here with the layer that stopped it.</span></pre>
   </div>
 </div>
 </section>
@@ -261,17 +266,19 @@ function renderGrid() {
     const top = p._r.factors.find((f) => f.effect > 0.005) || p._r.factors[0];
     const nd = needs(p), raised = raisedDemo(p, nd.total);
     const age = p.age_months < 24 ? `${p.age_months} months` : `${Math.floor(p.age_months / 12)} years`;
-    return `<article class="pet${state.sel === p.id ? " sel" : ""}" id="${p.id}">
+    const no = String(list.indexOf(p) + 1).padStart(2, "0"), sel = state.sel === p.id;
+    return `<article class="pet${sel ? " sel" : ""}" id="${p.id}">
+      <div class="file"><span>Demo profile · #${no}</span><span class="tag">${sel ? "✓ Selected" : p.type === 1 ? "Dog" : "Cat"}</span></div>
       <div class="pic">${portrait(p)}</div>
       <div class="body">
         <h3>${p.name}</h3>
         <div class="meta">${p.type === 1 ? "Dog" : "Cat"} · ${age} · ${COLORS[p.color1][0]}</div>
-        <div class="risk"><b>${Math.round(p._r.risk * 100)}%</b><span>risk of waiting 100+ days</span></div>
+        <div class="risk"><b>${Math.round(p._r.risk * 100)}%</b><span>risk of waiting 100+ days</span><div class="riskbar"><i style="width:${Math.round(p._r.risk * 100)}%"></i></div></div>
         <div class="why">${reason(p, top)}</div>
         ${(() => { const nx = p._r.factors.find((f) => f !== top && f.effect > 0.01); return nx ? `<div class="also">Also: ${reason(p, nx)}</div>` : ""; })()}
-        <div class="need">Needs about <b>RM ${nd.total} a month</b> · RM ${raised} raised this month (demo)</div>
+        <div class="need">Needs about <b>RM ${nd.total}/mo</b> · <b>RM ${raised}</b> raised this month (demo)</div>
         <div class="gauge"><i style="width:${Math.min(100, (100 * raised) / nd.total)}%"></i></div>
-        <button class="${state.sel === p.id ? "cta" : ""}" data-pick="${p.id}">${state.sel === p.id ? "Selected" : "Sponsor " + p.name}</button>
+        <button aria-pressed="${sel}" data-pick="${p.id}">${sel ? "Selected: see the panel below" : "Sponsor " + p.name}</button>
       </div></article>`;
   }).join("");
   if (!state.sel || !show.some((p) => p.id === state.sel)) pick(show[0]?.id, false);
@@ -296,8 +303,8 @@ function renderGive() {
   $("needs").innerHTML = `<div class="small">Estimated monthly needs: ${nd.items.map(([k, v]) => `${k} RM ${v}`).join(" · ")} = <b>RM ${nd.total}</b></div>`;
   const opts = [...new Set(amountsFor(p))];
   if (!opts.includes(state.amount) && !state.custom) state.amount = opts[1];
-  $("amts").innerHTML = opts.map((a) => `<button aria-pressed="${!state.custom && a === state.amount}" data-amt="${a}">RM ${a}${a === nd.total ? (state.mode === "monthly" ? " (all needs)" : "") : ""}${state.mode === "monthly" ? "/mo" : ""}</button>`).join("") +
-    `<input id="custom" name="amount" autocomplete="off" type="number" min="5" max="5000" inputmode="decimal" placeholder="Other amount, e.g. 45…" aria-label="Other amount in RM" value="${state.custom ? state.amount : ""}">`;
+  $("amts").innerHTML = opts.map((a) => `<button aria-pressed="${!state.custom && a === state.amount}" data-amt="${a}"><span>RM ${a}${state.mode === "monthly" ? "/mo" : ""}</span>${a === nd.total && state.mode === "monthly" ? "<small>All needs</small>" : ""}</button>`).join("") +
+    `<input id="custom" name="amount" autocomplete="off" type="number" min="5" max="5000" inputmode="decimal" placeholder="Other, e.g. 45…" aria-label="Other amount in RM" value="${state.custom ? state.amount : ""}">`;
   renderBill();
 }
 function renderBill() {
@@ -319,7 +326,8 @@ function pick(id, scroll = true) {
   document.querySelectorAll(".pet").forEach((el) => {
     const on = el.id === id; el.classList.toggle("sel", on);
     const b = el.querySelector("button"); const p = PETS.find((x) => x.id === el.id);
-    b.className = on ? "cta" : ""; b.textContent = on ? "Selected" : "Sponsor " + p.name;
+    b.className = ""; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Selected: see the panel below" : "Sponsor " + p.name;
+    const tag = el.querySelector(".file .tag"); if (tag) tag.textContent = on ? "✓ Selected" : p.type === 1 ? "Dog" : "Cat";
   });
   renderGive();
   if (scroll) $("give").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -344,15 +352,15 @@ async function renderLedger() {
   let l;
   try { l = await fetch(API + "/ledger", { cache: "no-store" }).then((r) => r.json()); }
   catch { $("lsrc").textContent = "The public ledger could not be reached right now."; return; }
-  const tr = (e) => { const r = document.createElement("tr"); [new Date(e.t).toLocaleDateString(), e.pet, e.mode === "monthly" ? "Monthly" : "One-off", RM(e.gift), RM(e.fees), RM(e.net)].forEach((v) => { const d = document.createElement("td"); d.textContent = v; r.append(d); }); return r; };
+  const tr = (e) => { const r = document.createElement("tr"); [new Date(e.t).toLocaleDateString(), e.pet, e.mode === "monthly" ? "Monthly" : "One-off", RM(e.gift), RM(e.fees), RM(e.net)].forEach((v, i) => { const d = document.createElement("td"); d.textContent = v; if (i > 2) d.className = "num"; r.append(d); }); return r; };
   $("rows").replaceChildren(...l.entries.slice(0, 20).map(tr));
   $("empty").hidden = l.entries.length > 0;
   $("t-n").textContent = l.totals.n;
-  $("t-gift").textContent = "RM " + Math.round(l.totals.gift);
-  $("t-net").textContent = "RM " + Math.round(l.totals.net);
+  $("t-gift").textContent = RM(l.totals.gift);
+  $("t-net").textContent = RM(l.totals.net);
   const rej = l.rejected || {};
   $("t-rej").textContent = Object.values(rej).reduce((a, b) => a + b, 0);
-  $("rej").replaceChildren(...Object.entries(LAYERS).map(([k, v]) => { const sp = document.createElement("span"); sp.textContent = `${v}: ${rej[k] || 0}`; return sp; }));
+  $("rej").replaceChildren(...Object.entries(LAYERS).map(([k, v]) => { const sp = document.createElement("span"); sp.textContent = `${v}: ${rej[k] || 0}`; if (rej[k]) sp.className = "hit"; return sp; }));
 }
 
 async function sendSponsorship(p, g) {
@@ -364,15 +372,15 @@ async function sendSponsorship(p, g) {
 
 function drawCertificate(p, gift) {
   const cv = $("cert"), x = cv.getContext("2d");
-  x.fillStyle = "#1f2f57"; x.fillRect(0, 0, 1200, 630);
-  x.fillStyle = "#e8553e"; x.fillRect(0, 590, 1200, 40);
-  x.fillStyle = "#ffb3a5"; x.font = "800 30px Nunito, sans-serif"; x.fillText("FurGuard & Care · certificate of sponsorship", 70, 100);
-  x.fillStyle = "#ffffff"; x.font = "800 76px Nunito, sans-serif"; x.fillText(`Thank you for ${p.name}`, 70, 210);
-  x.font = "600 34px Nunito, sans-serif"; x.fillStyle = "#d6dcf0";
+  x.fillStyle = "#F7F4EE"; x.fillRect(0, 0, 1200, 630); x.strokeStyle = "#DFD9CE"; x.lineWidth = 2; x.strokeRect(30, 30, 1140, 570);
+  x.fillStyle = "#1B4332"; x.fillRect(30, 560, 1140, 40);
+  x.fillStyle = "#A8452A"; x.font = "500 24px 'JetBrains Mono', monospace"; x.fillText("FurGuard & Care · certificate of sponsorship", 70, 100);
+  x.fillStyle = "#181B18"; x.font = "600 72px Fraunces, Georgia, serif"; x.fillText(`Thank you for ${p.name}`, 70, 210);
+  x.font = "400 32px Inter, sans-serif"; x.fillStyle = "#5E5950";
   x.fillText(`${RM(gift)} ${state.mode === "monthly" ? "every month" : "one-off gift"} towards their care`, 70, 280);
   x.fillText(`while ${p.name} waits for a home.`, 70, 330);
-  x.font = "600 26px Nunito, sans-serif"; x.fillText(new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }), 70, 420);
-  x.fillStyle = "#ffb3a5"; x.fillText("Test mode: demo certificate, no real payment.", 70, 540);
+  x.font = "500 24px 'JetBrains Mono', monospace"; x.fillText(new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }), 70, 420);
+  x.fillStyle = "#ffffff"; x.font = "500 20px 'JetBrains Mono', monospace"; x.fillText("TEST MODE · DEMO CERTIFICATE · NO REAL PAYMENT", 70, 587);
   const img = new Image();
   img.onload = () => { x.drawImage(img, 820, 150, 320, 320); $("dl").href = cv.toDataURL("image/png"); };
   img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(portrait(p).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
@@ -408,13 +416,21 @@ $("pay").addEventListener("click", async () => {
 $("attack").addEventListener("click", async () => {
   const p = PETS.find((x) => x.id === state.sel) || PETS[0];
   $("attack").disabled = true; $("attackout").textContent = "Attacking…";
+  const log = $("console"), t0 = performance.now();
+  log.textContent = ""; const line = (txt, cls) => { const sp = document.createElement("span"); if (cls) sp.className = cls; sp.textContent = txt + "\n"; log.append(sp); };
+  line(`$ POST /sponsor × 20  (token: fake-bot-token, form filled in 40 ms)`, "dim");
   const shots = Array.from({ length: 20 }, () => fetch(API + "/sponsor", { method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ petId: p.id, petName: p.name, mode: "once", gift: 30, token: "fake-bot-token", simulate: true, session: { fillMs: 40, pointerMoves: 0, keys: 0 } }) })
     .then((r) => r.json()).catch(() => ({ ok: false, layer: "network" })));
+  shots.forEach((pr, i) => pr.then((o) => {
+    const ms = String(Math.round(performance.now() - t0)).padStart(4, " ");
+    line(`#${String(i + 1).padStart(2, "0")}  +${ms} ms  ${o.ok ? "200 accepted" : "blocked"}  [layer: ${o.ok ? "none" : LAYERS[o.layer] || o.layer || "other"}]`, o.ok ? "ok" : "blk");
+  }));
   const out = await Promise.all(shots);
   const tally = {};
   out.forEach((o) => { const k = o.ok ? "accepted" : o.layer || "other"; tally[k] = (tally[k] || 0) + 1; });
   $("attackout").replaceChildren(...Object.entries(tally).map(([k, n]) => { const sp = document.createElement("span"); sp.textContent = `${n} × ${k === "accepted" ? "accepted (should be 0)" : "blocked by " + (LAYERS[k] || k)}`; return sp; }));
+  line(`$ done: ${out.filter((o) => !o.ok).length}/20 blocked, ${out.filter((o) => o.ok).length} accepted`, "dim");
   $("attack").disabled = false;
 });
 $("share").addEventListener("click", async () => {

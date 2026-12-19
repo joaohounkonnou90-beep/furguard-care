@@ -36,36 +36,36 @@ function reason(p, f) {
   return m[f.key] || f.label;
 }
 
-// --- Simple illustrated portrait, drawn from species, coat colours and a stable
-// hash of the pet's name, so every pet keeps the same face but faces differ ---
+// --- Editorial duotone portrait: forest ink lines and terracotta accents on paper.
+// Species, ear shape, markings and details come from a stable hash of the name,
+// so each invented pet keeps the same face and faces differ. No real photos. ---
 function portrait(p) {
-  const c = COLORS[p.color1][1], c2 = p.color2 ? COLORS[p.color2][1] : c;
+  const INK = "#1B4332", TERRA = "#C2552F", PAPER = "#F7F4EE";
   const h = [...String(p.name || p.id || "")].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
-  const eye = p.color1 === 1 ? "#f3d36b" : "#1b2030";
-  const collar = ["#e8553e", "#2f7d6d", "#3b6fd8", "#d9a21b"][(h >> 5) % 4];
-  const cat = p.type === 2, earStyle = h % 3, mark = (h >> 2) % 3, tongue = !cat && (h >> 4) % 2 === 1;
+  const cat = p.type === 2, ear = h % 3, mark = (h >> 2) % 3, tongue = !cat && (h >> 4) % 2 === 1, dark = [1, 2].includes(p.color1);
+  const L = `stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
   let ears;
-  if (cat) ears = `<path d="M40 70 L52 16 L84 48 Z" fill="${c}"/><path d="M160 70 L148 16 L116 48 Z" fill="${c}"/><path d="M50 58 L55 30 L72 47 Z" fill="#f2a7a0"/><path d="M150 58 L145 30 L128 47 Z" fill="#f2a7a0"/>`;
-  else if (earStyle === 0) ears = `<ellipse cx="44" cy="88" rx="22" ry="46" fill="${c2}" transform="rotate(18 44 88)"/><ellipse cx="156" cy="88" rx="22" ry="46" fill="${c2}" transform="rotate(-18 156 88)"/>`;
-  else if (earStyle === 1) ears = `<path d="M44 74 Q40 26 70 34 L82 52 Z" fill="${c2}"/><path d="M156 74 Q160 26 130 34 L118 52 Z" fill="${c2}"/><path d="M54 64 Q52 40 68 44 L74 54 Z" fill="#f2a7a0" opacity=".7"/><path d="M146 64 Q148 40 132 44 L126 54 Z" fill="#f2a7a0" opacity=".7"/>`;
-  else ears = `<path d="M48 56 Q40 40 70 38 Q66 62 48 72 Z" fill="${c2}"/><path d="M152 56 Q160 40 130 38 Q134 62 152 72 Z" fill="${c2}"/>`;
-  const marks = mark === 0 ? `<ellipse cx="126" cy="84" rx="22" ry="18" fill="${c2}" opacity=".9"/>`
-    : mark === 1 ? (cat ? `<path d="M90 44 L92 62 M100 40 L100 60 M110 44 L108 62" stroke="${c2 === c ? "rgba(0,0,0,.18)" : c2}" stroke-width="5" stroke-linecap="round"/>` : `<path d="M100 38 Q90 70 100 108 Q110 70 100 38 Z" fill="#fff" opacity=".7"/>`)
+  if (cat) ears = `<path d="M54 74 L62 28 L92 56" fill="${PAPER}" ${L}/><path d="M146 74 L138 28 L108 56" fill="${PAPER}" ${L}/><path d="M64 60 L67 42 L80 54" fill="none" stroke="${TERRA}" stroke-width="2.5" stroke-linecap="round"/><path d="M136 60 L133 42 L120 54" fill="none" stroke="${TERRA}" stroke-width="2.5" stroke-linecap="round"/>`;
+  else if (ear === 0) ears = `<path d="M60 64 Q34 70 38 118 Q44 132 58 118 Q62 96 70 78" fill="${PAPER}" ${L}/><path d="M140 64 Q166 70 162 118 Q156 132 142 118 Q138 96 130 78" fill="${PAPER}" ${L}/>`;
+  else if (ear === 1) ears = `<path d="M52 86 Q30 22 70 30 Q84 34 90 52" fill="${PAPER}" ${L}/><path d="M148 86 Q170 22 130 30 Q116 34 110 52" fill="${PAPER}" ${L}/><path d="M56 66 Q50 40 68 42" fill="none" stroke="${TERRA}" stroke-width="2.5" stroke-linecap="round"/><path d="M144 66 Q150 40 132 42" fill="none" stroke="${TERRA}" stroke-width="2.5" stroke-linecap="round"/>`;
+  else ears = "";
+  const flaps = !cat && ear === 2 ? `<path d="M58 52 Q46 72 58 92 Q72 84 82 56 Q70 46 58 52 Z" fill="${PAPER}" ${L}/><path d="M142 52 Q154 72 142 92 Q128 84 118 56 Q130 46 142 52 Z" fill="${PAPER}" ${L}/>` : "";
+  const hatch = (x, y, r) => `<clipPath id="c${h}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#c${h})" stroke="${TERRA}" stroke-width="2" opacity=".55">${Array.from({ length: 9 }, (_, k) => `<line x1="${x - r + k * 6}" y1="${y - r}" x2="${x - r + k * 6 - 14}" y2="${y + r}"/>`).join("")}</g>`;
+  const marks = mark === 0 ? hatch(124, 86, 17)
+    : mark === 1 ? (cat ? `<path d="M90 50 L92 64 M100 47 L100 62 M110 50 L108 64" stroke="${TERRA}" stroke-width="2.5" stroke-linecap="round"/>` : `<path d="M100 46 Q93 72 100 100 Q107 72 100 46" fill="none" stroke="${TERRA}" stroke-width="2.2"/>`)
     : "";
-  const whiskers = cat ? `<path d="M70 120 L40 114 M70 126 L40 128 M130 120 L160 114 M130 126 L160 128" stroke="#3a2a2a" stroke-width="2" stroke-linecap="round" opacity=".55"/>` : "";
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="Illustration of ${p.name}">
-    <ellipse cx="100" cy="196" rx="70" ry="10" fill="rgba(0,0,0,.12)"/>
-    <path d="M40 200 Q42 140 100 138 Q158 140 160 200 Z" fill="${c}"/>
-    <path d="M62 152 Q100 168 138 152" stroke="${collar}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="100" cy="166" r="7" fill="#f4c542"/>
+  const whiskers = cat ? `<path d="M74 118 L46 112 M74 124 L46 126 M126 118 L154 112 M126 124 L154 126" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>` : "";
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Line illustration of ${p.name}, a ${cat ? "cat" : "dog"}">
+    <path d="M46 200 Q50 150 100 146 Q150 150 154 200" fill="${PAPER}" ${L}/>
+    <path d="M70 160 Q100 172 130 160" fill="none" stroke="${TERRA}" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="174" r="6" fill="${PAPER}" stroke="${TERRA}" stroke-width="2.5"/>
     ${ears}
-    <circle cx="100" cy="96" r="62" fill="${c}"/>
+    <ellipse cx="100" cy="96" rx="${cat ? 50 : 52}" ry="${cat ? 46 : 50}" fill="${dark ? "#E9E4D9" : PAPER}" ${L}/>
     ${marks}
-    <ellipse cx="100" cy="122" rx="${cat ? 26 : 32}" ry="${cat ? 18 : 24}" fill="#fff" opacity=".85"/>
-    <circle cx="78" cy="92" r="8" fill="${eye}"/><circle cx="122" cy="92" r="8" fill="${eye}"/>
-    <circle cx="80" cy="89" r="2.5" fill="#fff"/><circle cx="124" cy="89" r="2.5" fill="#fff"/>
-    <path d="M92 112 Q100 104 108 112 Q100 120 92 112 Z" fill="#3a2a2a"/>
-    ${tongue ? `<path d="M94 128 Q100 142 106 128 Z" fill="#e8708a"/>` : ""}
-    <path d="M100 118 Q100 128 90 130 M100 118 Q100 128 110 130" stroke="#3a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${flaps}
+    <circle cx="80" cy="92" r="5" fill="${INK}"/><circle cx="120" cy="92" r="5" fill="${INK}"/>
+    <path d="M93 110 Q100 104 107 110 Q100 117 93 110 Z" fill="${TERRA}"/>
+    <path d="M100 116 Q100 124 90 126 M100 116 Q100 124 110 126" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>
+    ${tongue ? `<path d="M95 127 Q100 138 105 127" fill="${TERRA}" opacity=".85"/>` : ""}
     ${whiskers}
   </svg>`;
 }
