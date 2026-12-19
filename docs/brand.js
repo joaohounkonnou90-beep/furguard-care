@@ -5,13 +5,14 @@
    (4) mirrors the bill into a donut; (5) lights the security layers from the Worker answers
    already printed in the console. */
 (function () {
+  const FG_V = "202612192353";
   const $ = (i) => document.getElementById(i);
   const S = window.FurGuardShared, MDL = window.FurGuardModel;
   const ringSvg = (pct, cls) => `<svg class="ring ${cls || ""}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="trk"/><circle cx="22" cy="22" r="18" pathLength="100" class="val" stroke-dasharray="${pct} 100"/></svg>`;
 
   /* 1 + 2: hero profile and measured inference time */
   if ($("heroPet") && S && MDL) {
-    Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f).then((r) => r.json())))
+    Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => r.json())))
       .then(([model, cal, spec, pets]) => {
         const list = pets.pets;
         window.__fgEngine = { model, cal, spec, pets: list };

@@ -2,11 +2,12 @@
    Fills [data-fg-time="score"] (one risk score) and [data-fg-time="explain"] (score + 12-factor
    explanation) with the median of 7 timed passes after a warm-up. Nothing is claimed in advance. */
 (function () {
+  const FG_V = "202612192353";
   const els = document.querySelectorAll("[data-fg-time]");
   if (!els.length || !window.FurGuardModel) return;
   const M = window.FurGuardModel;
   const fmt = (ms) => ms < 0.01 ? "<0.01 ms" : ms < 1 ? ms.toFixed(2) + " ms" : ms.toFixed(1) + " ms";
-  Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f).then((r) => r.json())))
+  Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => r.json())))
     .then(([model, cal, spec, pets]) => {
       const L = pets.pets, X = L.map((p) => M.makeFeatures(p, spec));
       const median = (fn, reps) => { fn(); const t = []; for (let i = 0; i < 7; i++) { const a = performance.now(); fn(); t.push((performance.now() - a) / reps); } return t.sort((a, b) => a - b)[3]; };

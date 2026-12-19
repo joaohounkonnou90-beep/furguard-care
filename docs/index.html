@@ -251,11 +251,12 @@ th{color:var(--soft);font-weight:700}
 </section>
 </main>
 
-<script src="furguard-model.js"></script>
-<script src="furguard-shared.js"></script>
+<script src="furguard-model.js?v=202612192353"></script>
+<script src="furguard-shared.js?v=202612192353"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 {
+const FG_V = "202612192353";
 const $ = (i) => document.getElementById(i);
 const { COLORS, needs, reason, portrait, petImage } = FurGuardShared;
 const MYR = new Intl.NumberFormat("en-MY", { style: "currency", currency: "MYR" });
@@ -501,7 +502,7 @@ $("share").addEventListener("click", async () => {
   catch { $("sharemsg").textContent = text; }
 });
 
-Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })))
+Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })))
   .then(([model, cal, spec, pets]) => {
     M = { model, cal, spec };
     PETS = pets.pets.map((p) => ({ ...p, _r: FurGuardModel.predict(model, cal, spec, p) }));
@@ -515,10 +516,10 @@ Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<link rel="stylesheet" href="elevate.css">
-<script src="motion.js" defer></script>
-<script src="brand.js" defer></script>
-<script src="timing.js" defer></script>
+<link rel="stylesheet" href="elevate.css?v=202612192353">
+<script src="motion.js?v=202612192353" defer></script>
+<script src="brand.js?v=202612192353" defer></script>
+<script src="timing.js?v=202612192353" defer></script>
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}

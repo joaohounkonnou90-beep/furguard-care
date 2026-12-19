@@ -18,7 +18,8 @@
   const load = (src) => new Promise((ok, ko) => {
     const s = document.createElement("script"); s.src = BASE + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.append(s);
   });
-  const json = (f) => fetch(BASE + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+  const FG_V = "202612192353";
+  const json = (f) => fetch(BASE + f + "?v=" + FG_V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 
   const CSS = `
     :host{all:initial;display:block;font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#101B2D;max-width:520px}
