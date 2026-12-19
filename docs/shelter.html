@@ -50,7 +50,7 @@ nav a[aria-current]{color:#fff;border-bottom:2px solid #ff9a87}
   <h1>Will this pet wait <em>more than 100 days?</em></h1>
   <p>Fill in a pet the way you would on its listing. You get its risk of a long wait, the reasons behind it, and the first thing to fix. Everything runs in your browser, free.</p>
   </div>
-  <div class="tiles"><div><b>0.748</b><span>ROC-AUC, validated by rescuer</span></div><div><b>&lt;1 ms</b><span>per prediction, in your browser</span></div><div><b>$0</b><span>server cost per prediction</span></div></div>
+  <div class="tiles"><div><b>0.748</b><span>ROC-AUC, validated by rescuer</span></div><div><b data-fg-time="explain">…</b><span>per prediction with its explanation, measured in your browser</span></div><div><b>$0</b><span>server cost per prediction</span></div></div>
   </div>
 </div></header>
 
@@ -211,7 +211,7 @@ footer b{display:block;color:var(--ink);font-size:22px}
 </style>
 <footer class="band"><div class="wrap">
   <div><b>0.748 ROC-AUC</b>LightGBM, 27 features a shelter can type in, 5-fold validation grouped by rescuer on 14,993 PetFinder.my listings.</div>
-  <div><b>$0 per prediction</b>About 450 small decision trees evaluated in your browser in under 1 ms. No data leaves this page.</div>
+  <div><b>$0 per prediction</b>About 450 small decision trees evaluated in your browser: <span data-fg-time="score">a fraction of a millisecond</span> per score on this device. No data leaves this page.</div>
   <div><b>Read with care</b>Trained on Malaysian listings from 2018–2019. A high risk shows a pattern, not a verdict on the pet, and not proof that a donation changes the outcome.</div>
 </div></footer>
 
@@ -378,6 +378,7 @@ drop.addEventListener("drop", (e) => handle(e.dataTransfer.files));
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <link rel="stylesheet" href="elevate.css">
 <script src="motion.js" defer></script>
+<script src="timing.js" defer></script>
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}

@@ -149,7 +149,7 @@ canvas{width:100%;height:auto;border-radius:12px}
     <div><b>LightGBM</b><span>450 trees, exported to JSON</span></div>
     <div><b>0.748</b><span>ROC-AUC, 5-fold, grouped by rescuer</span></div>
     <div><b>14,993</b><span>historical PetFinder.my listings</span></div>
-    <div><b id="infer">&lt;1 ms</b><span id="inferL">per prediction, in your browser</span></div>
+    <div><b id="infer" data-fg-time="score">…</b><span id="inferL" data-fg-time-note="to score one pet, measured just now in your browser (median of 7 runs); {explain} with the full 12-factor explanation">to score one pet, measured in your browser</span></div>
   </div>
   <div class="eng-grid">
     <div class="imp" role="group" aria-label="What drives the prediction">
@@ -244,7 +244,7 @@ th{color:var(--soft);font-weight:700}
 </style>
 <section class="how band" id="how">
 <div class="wrap">
-  <div><b>Ranked by a real model</b><p>LightGBM trained on 14,993 PetFinder.my listings, validated by rescuer: ROC-AUC 0.748. It runs in your browser in under 1 ms, so serving it costs nothing. <a href="https://github.com/joaohounkonnou90-beep/furguard-care">Code and notebook</a>.</p></div>
+  <div><b>Ranked by a real model</b><p>LightGBM trained on 14,993 PetFinder.my listings, validated by rescuer: ROC-AUC 0.748. It runs in your browser (<span data-fg-time="score">a fraction of a millisecond</span> per score on this device), so serving it costs nothing. <a href="https://github.com/joaohounkonnou90-beep/furguard-care">Code and notebook</a>.</p></div>
   <div><b>Needs are an estimate</b><p>The monthly budget comes from a public rule table (food by species and size, missing vaccines, sterilisation, treatment), not from AI. Shelters can correct it.</p></div>
   <div><b>Read with care</b><p>A high risk is a pattern seen in 2018–2019 Malaysian listings, not a verdict on a pet, and not proof that a gift changes the outcome.</p></div>
 </div>
@@ -518,6 +518,7 @@ Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"
 <link rel="stylesheet" href="elevate.css">
 <script src="motion.js" defer></script>
 <script src="brand.js" defer></script>
+<script src="timing.js" defer></script>
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}

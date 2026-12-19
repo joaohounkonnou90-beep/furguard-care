@@ -29,7 +29,7 @@ Browser-side machine learning that helps PetFinder.my shelters and donors find t
 
 ## How it runs for $0
 
-The LightGBM model (450 trees) is exported to `docs/furguard_risk_trees.json` and evaluated in plain JavaScript (`docs/furguard-model.js`): no server, no API call, under 1 ms per prediction. A test checks that the JavaScript output matches LightGBM to 1e-15. Probabilities are calibrated with isotonic regression (`docs/calibration.json`); the exact feature rules are in `docs/feature_spec.json`.
+The LightGBM model (450 trees) is exported to `docs/furguard_risk_trees.json` and evaluated in plain JavaScript (`docs/furguard-model.js`): no server, no API call. Scoring one pet takes a few hundredths of a millisecond on a laptop and the full 12-factor explanation well under a millisecond; the pages measure and show the time on the visitor's own device (`docs/timing.js`). A test checks that the JavaScript output matches LightGBM to 1e-15. Probabilities are calibrated with isotonic regression (`docs/calibration.json`); the exact feature rules are in `docs/feature_spec.json`.
 
 ## Repository layout
 

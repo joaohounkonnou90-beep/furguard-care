@@ -16,10 +16,7 @@
         const list = pets.pets;
         window.__fgEngine = { model, cal, spec, pets: list };
         document.dispatchEvent(new Event("fg-engine-ready"));
-        const t0 = performance.now();
         const scored = list.map((p) => ({ p, r: MDL.predict(model, cal, spec, p) }));
-        const per = (performance.now() - t0) / list.length;
-        if ($("infer")) { $("infer").textContent = per < 1 ? per.toFixed(2) + " ms" : per.toFixed(1) + " ms"; $("inferL").textContent = `per prediction, measured just now in your browser (${list.length} profiles)`; }
         const top = scored.sort((a, b) => b.r.risk - a.r.risk)[0];
         if (!top) return;
         const p = top.p, pct = Math.round(top.r.risk * 100);
