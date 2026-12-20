@@ -5,7 +5,7 @@
    (4) mirrors the bill into a donut; (5) lights the security layers from the Worker answers
    already printed in the console. */
 (function () {
-  const FG_V = "202612200009";
+  const FG_V = "202612200013";
   const $ = (i) => document.getElementById(i);
   const S = window.FurGuardShared, MDL = window.FurGuardModel;
   const ringSvg = (pct, cls) => `<svg class="ring ${cls || ""}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="trk"/><circle cx="22" cy="22" r="18" pathLength="100" class="val" stroke-dasharray="${pct} 100"/></svg>`;

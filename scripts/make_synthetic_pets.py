@@ -97,9 +97,10 @@ FEATURED = {
              "fur_length": 1, "vaccinated": 1, "dewormed": 1, "sterilized": 1, "health": 1, "quantity": 1, "fee": 100,
              "photo_amt": 3, "video_amt": 0, "state": 41327, "description": "Milo, adult cat, quiet.",
              "photo": "img/milo.jpg", "photo_credit": "Unsplash/Pexels", "photo_focus": "70% 52%"},
-    "Lola": {"age_months": 3, "gender": 2, "breed1": 307, "breed2": 0, "color1": 2, "color2": 7, "maturity_size": 2,
-             "fur_length": 2, "vaccinated": 2, "dewormed": 1, "sterilized": 3, "health": 2, "quantity": 1, "fee": 200,
-             "photo_amt": 1, "video_amt": 0, "state": 41401, "description": "Lola, 3 months, playful."},
+    "Lola": {"age_months": 3, "gender": 2, "breed1": 307, "breed2": 0, "color1": 6, "color2": 7, "maturity_size": 2,
+             "fur_length": 2, "vaccinated": 2, "dewormed": 2, "sterilized": 3, "health": 1, "quantity": 1, "fee": 200,
+             "photo_amt": 1, "video_amt": 0, "state": 41324, "description": "Lola is a 3-month-old puppy.",
+             "photo": "img/lola.jpg", "photo_credit": "Unsplash/Pexels", "photo_focus": "60% 34%"},
 }
 for p in pets:
     if p["name"] in FEATURED:
