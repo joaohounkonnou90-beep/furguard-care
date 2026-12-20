@@ -453,3 +453,258 @@ td.st::before{content:"";display:inline-block;width:7px;height:7px;border-radius
 .pic.has-photo::after,.hp-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,27,45,.25),transparent 30%,transparent 65%,rgba(16,27,45,.35));pointer-events:none}
 .credit{position:absolute;z-index:2;right:10px;bottom:8px;font:500 .62rem/1.3 var(--mono);letter-spacing:.04em;color:rgba(248,246,240,.85);text-shadow:0 1px 2px rgba(0,0,0,.6);max-width:70%;text-align:right}
 .hp-art .credit{top:12px;bottom:auto;right:14px}
+
+/* =====================================================================
+   Brand v3.1 "Light glass": Warm Ivory stays the dominant background.
+   White translucent glass (backdrop blur, hairline borders, soft shadows) is used
+   selectively: navigation, floating panels, AI metrics, financial dashboard, security.
+   Midnight Navy: headings and the security console. Orange: CTAs and risk. Mint: positive.
+   Pet cards stay solid white and bright: the photo is the focus.
+   Contrast: orange #FF7545 only as a fill (navy text, 6.5:1); large accent text #E85D2E
+   (3.2:1, >=40px bold only); small orange text #B8461F (4.9:1); mint text #2F7D62.
+   ===================================================================== */
+:root{
+  --glass:rgba(255,255,255,.62); --glass-strong:rgba(255,255,255,.78); --glass-line:rgba(255,255,255,.9);
+  --glass-edge:rgba(16,27,45,.07); --glass-blur:saturate(1.6) blur(18px);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(16,27,45,.04),0 12px 32px -8px rgba(16,27,45,.10);
+  --orange-display:#E85D2E;
+}
+/* soft ambient light behind the glass, on ivory */
+body{background:
+  radial-gradient(900px 600px at 85% -10%,rgba(255,117,69,.10),transparent 60%),
+  radial-gradient(800px 600px at -10% 30%,rgba(168,220,200,.18),transparent 60%),
+  var(--ivory)!important;background-attachment:fixed!important}
+.glass,.topbar,.hero-band .stat,.hero-pet figcaption,.kpis,.imp,.imp-detail,.bill,.tot,.scroll,.quiz .wrap,.caution{
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+
+/* navigation: frosted glass bar */
+.topbar{background:rgba(248,246,240,.72)!important;border-bottom:1px solid var(--glass-edge)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset}
+
+/* ---------- Hero: ivory, navy type, glass stat, photo card with glass caption ---------- */
+header.hero-band{background:
+  radial-gradient(55% 70% at 80% 40%,rgba(255,117,69,.16),transparent 62%),
+  radial-gradient(45% 60% at 5% 10%,rgba(168,220,200,.30),transparent 65%),
+  transparent!important;color:var(--navy)!important;border-bottom:1px solid var(--glass-edge)}
+.hero-band h1{color:var(--navy)!important}
+.hero-band h1 em{color:var(--orange-display)!important}
+.hero-band .kicker{color:var(--mint-ink)!important}
+.hero-band .lead{color:var(--ink-secondary)!important}
+.ctas a.go{box-shadow:0 10px 28px -6px rgba(255,117,69,.55)}
+.ctas a.go2{color:var(--navy)!important;border:1px solid rgba(16,27,45,.18)!important;background:var(--glass)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.ctas a.go2:hover{background:var(--glass-strong)!important;border-color:rgba(16,27,45,.32)!important}
+.ctas a:focus-visible{outline-color:var(--navy)!important}
+.hero-band .stat{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)!important;color:var(--navy)}
+.hero-band .stat .big{color:var(--orange-display)!important}
+.hero-band .stat p{color:var(--ink-secondary)!important}
+.hero-band .dots i{background:rgba(16,27,45,.08)}
+.hero-band .dots i.on{background:var(--orange)}
+.hero-pet{background:#fff;border:1px solid var(--glass-line);box-shadow:0 30px 70px -20px rgba(16,27,45,.35),0 0 0 1px var(--glass-edge)}
+.hero-pet::before{background:radial-gradient(closest-side,rgba(255,117,69,.22),transparent)}
+.hero-pet figcaption{background:rgba(255,255,255,.72)!important;border:1px solid var(--glass-line)!important;color:var(--navy);box-shadow:var(--glass-shadow)}
+.hp-row b#hpName{color:var(--navy)}
+.hp-row #hpMeta,.hp-score span,.hp-note{color:var(--slate)!important}
+.hp-score b{color:var(--orange-ink)!important}
+.hero-pet .ring .trk{stroke:rgba(16,27,45,.10)}
+.hero-band :focus-visible{outline-color:var(--navy)!important}
+
+/* quiz: one glass panel */
+.quiz .wrap{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)!important}
+.quiz .q{border-color:var(--glass-edge)!important}
+
+/* pet cards: solid, bright, readable */
+.pet{background:#fff!important;border:1px solid rgba(16,27,45,.06)!important;box-shadow:0 1px 2px rgba(16,27,45,.04),0 10px 30px -12px rgba(16,27,45,.16)!important}
+.pet:hover{box-shadow:0 2px 4px rgba(16,27,45,.05),0 24px 48px -16px rgba(16,27,45,.24)!important}
+.pic{background:#EDEAE2!important}
+.risk{background:#F6F3EC}
+
+/* ---------- Inside the AI Engine: light, navy headings, glass metrics and panels ---------- */
+section.engine{background:
+  radial-gradient(50% 60% at 95% 0%,rgba(168,220,200,.28),transparent 60%),
+  radial-gradient(40% 50% at 0% 100%,rgba(255,117,69,.08),transparent 60%),
+  transparent!important;color:var(--navy);border-top:1px solid var(--glass-edge)!important}
+.engine h2{color:var(--navy)!important}.engine h2 em{color:var(--mint-ink)!important}
+.engine .kicker{color:var(--mint-ink)!important}
+.engine .lead{color:var(--ink-secondary)!important}
+.kpis{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)}
+.kpis>div{border-color:var(--glass-edge)!important}
+.kpis b{color:var(--navy)!important}
+.kpis>div:nth-child(2) b{color:var(--orange-ink)!important}.kpis>div:nth-child(4) b{color:var(--mint-ink)!important}
+.kpis span{color:var(--slate)!important}
+@media(max-width:760px){.kpis>div:nth-child(n+3){border-top-color:var(--glass-edge)!important}}
+.imp,.imp-detail{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)}
+.imp h3,.imp-detail h3{color:var(--navy)!important}
+.imp .small,.imp-detail .small{color:var(--slate)!important}
+.imp-detail p{color:var(--ink-secondary)!important}
+.imp-detail .dv b{color:var(--orange-ink)!important}
+.seg{background:rgba(16,27,45,.05)!important;border:1px solid var(--glass-edge)!important}
+.engine .seg button{color:var(--slate)!important}
+.engine .seg button[aria-selected=true]{background:var(--navy)!important;color:var(--ivory)!important}
+.engine button.ib{color:var(--ink-secondary)!important}
+.engine button.ib:hover{background:rgba(16,27,45,.04)!important;color:var(--navy)!important}
+.engine button.ib[aria-pressed=true]{background:rgba(255,117,69,.10)!important;color:var(--navy)!important}
+.ib-t{background:rgba(16,27,45,.07)!important}
+.ib-t i{background:linear-gradient(90deg,#9AA9BD,var(--slate))!important}
+.ib[aria-pressed=true] .ib-t i{background:linear-gradient(90deg,#FF9C77,var(--orange))!important}
+.ib.neg .ib-t i,.ib.neg[aria-pressed=true] .ib-t i{background:linear-gradient(90deg,#8FD0B8,var(--mint-ink))!important}
+.ib-v{color:var(--navy)!important}
+.engine :focus-visible,.engine button.ib:focus-visible{outline-color:var(--navy)!important}
+.caution{background:rgba(227,243,236,.7)!important;border:1px solid rgba(47,125,98,.22)!important;color:var(--ink-secondary)!important}
+.caution b{color:var(--mint-ink)!important}
+
+/* ---------- Financial dashboard and ledger: glass ---------- */
+.bill{background:var(--glass-strong)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)!important}
+.bill .line{border-color:var(--glass-edge)!important}
+.d-bg{stroke:rgba(16,27,45,.07)}
+.amts button:not([aria-pressed=true]){background:rgba(255,255,255,.7)!important}
+.tot{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)}
+.tot>div{border-color:var(--glass-edge)!important}
+.scroll{background:var(--glass-strong)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)}
+th,td{border-color:var(--glass-edge)!important}
+#rej span{background:rgba(255,255,255,.6)!important;border-color:var(--glass-edge)!important}
+
+/* ---------- Security lab: a navy glass panel on ivory (the one technical dark surface) ---------- */
+.attack{background:
+  radial-gradient(60% 80% at 100% 0%,rgba(255,117,69,.16),transparent 60%),
+  linear-gradient(160deg,rgba(23,36,58,.96),rgba(16,27,45,.98))!important;
+  border:1px solid rgba(255,255,255,.08)!important;box-shadow:0 30px 60px -24px rgba(16,27,45,.55),0 1px 0 rgba(255,255,255,.06) inset}
+.console{background:rgba(11,20,34,.72)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.ctrl span{background:rgba(255,255,255,.04)!important}
+
+/* how it works cards and footer stay calm */
+.how{background:transparent!important}
+.how .wrap>div{background:var(--glass)!important;border:1px solid var(--glass-line)!important;border-top:3px solid var(--navy)!important;box-shadow:var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.how .wrap>div:nth-child(2){border-top-color:var(--mint-ink)!important}.how .wrap>div:nth-child(3){border-top-color:var(--orange)!important}
+
+/* shelter tester and widget pages: glass panels on ivory */
+.tiles,.result,.preview,.drop{background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.drop{border-style:dashed!important;border-color:rgba(16,27,45,.18)!important}
+
+/* no blur where it cannot render well, or for reduced transparency */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .topbar,.hero-band .stat,.hero-pet figcaption,.kpis,.imp,.imp-detail,.bill,.tot,.scroll,.quiz .wrap,.how .wrap>div,.tiles,.result,.preview{background:#fff!important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .topbar,.hero-band .stat,.hero-pet figcaption,.kpis,.imp,.imp-detail,.bill,.tot,.scroll,.quiz .wrap,.how .wrap>div,.tiles,.result,.preview{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* =====================================================================
+   v4 "Light glass" layer (overrides the navy sections above).
+   Warm Ivory stays the page. Glass = white translucent surface + backdrop blur,
+   used only on navigation, floating panels, AI metrics, money and security panels.
+   Midnight Navy is kept for headings, the security console and the footer.
+   Contrast on light: orange text uses #B8461F; orange strokes use #E5602E (>=3:1).
+   ===================================================================== */
+:root{
+  --glass:rgba(255,255,255,.60); --glass-strong:rgba(255,255,255,.80); --glass-edge:rgba(255,255,255,.85);
+  --glass-line:rgba(16,27,45,.08); --glass-line-2:rgba(16,27,45,.12);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(16,27,45,.04),0 12px 32px rgba(16,27,45,.07);
+  --glass-shadow-lift:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(16,27,45,.05),0 24px 56px rgba(16,27,45,.12);
+  --orange-strong:#E5602E; --blur:saturate(1.6) blur(18px);
+}
+/* soft ambient light behind the glass, fixed so the blur always has something to refract */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 32% at 88% 6%,rgba(255,117,69,.13),transparent 70%),
+             radial-gradient(36% 34% at 4% 34%,rgba(168,220,200,.30),transparent 70%),
+             radial-gradient(40% 30% at 70% 70%,rgba(255,117,69,.06),transparent 70%),
+             radial-gradient(50% 40% at 20% 100%,rgba(82,101,125,.08),transparent 70%)}
+.glass,.topbar,.hero-band .stat,.hero-pet figcaption,.kpis,.imp,.imp-detail,.bill,.tot,.ledger .scroll,.attack,.caution,.quiz .wrap{
+  background:var(--glass)!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--glass-edge)!important;box-shadow:var(--glass-shadow)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.topbar,.hero-band .stat,.hero-pet figcaption,.kpis,.imp,.imp-detail,.bill,.tot,.ledger .scroll,.attack,.caution,.quiz .wrap{background:var(--glass-strong)!important}
+}
+
+/* navigation: a floating glass bar */
+.topbar{border-width:0 0 1px!important;border-bottom-color:var(--glass-line)!important;box-shadow:0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(16,27,45,.04)!important;background:rgba(248,246,240,.62)!important}
+
+/* hero: ivory editorial stage */
+header.hero-band{background:transparent!important;color:var(--ink)!important;border-bottom:1px solid var(--glass-line);overflow:visible}
+.hero-band h1{color:var(--navy)!important}
+.hero-band h1 em{color:var(--orange-ink)!important}
+.hero-band .kicker{color:var(--mint-ink)!important}
+.hero-band .lead{color:var(--ink-secondary)!important}
+.ctas a.go{box-shadow:0 10px 26px rgba(229,96,46,.28)}
+.ctas a.go2{color:var(--navy);border:1px solid var(--glass-line-2);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.ctas a.go2:hover{background:var(--glass-strong);border-color:rgba(16,27,45,.22)}
+.hero-band :focus-visible{outline-color:var(--navy)!important}
+.hero-band .stat{color:var(--ink)}
+.hero-band .stat .big{color:var(--orange-ink)!important}
+.hero-band .stat p{color:var(--ink-secondary)!important}
+.hero-band .dots i{background:rgba(16,27,45,.08)}
+.hero-band .dots i.on{background:var(--orange-strong)}
+.hero-pet{background:#fff;border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow-lift),0 0 0 1px rgba(16,27,45,.04)}
+.hero-pet::before{background:radial-gradient(closest-side,rgba(255,117,69,.16),transparent);height:55%}
+.hero-pet figcaption{background:rgba(255,255,255,.72)!important;color:var(--ink)}
+.hp-row b#hpName{color:var(--navy)}
+.hp-row #hpMeta,.hp-note,.hp-score span{color:var(--slate)!important}
+.hp-score b{color:var(--orange-ink)}
+.hero-pet .ring .trk{stroke:rgba(16,27,45,.08)}
+.ring .val{stroke:var(--orange-strong)}
+.pic.has-photo::after,.hp-art::after{background:linear-gradient(180deg,rgba(16,27,45,.18),transparent 26%,transparent 72%,rgba(16,27,45,.22))}
+
+/* quiz: glass control panel */
+.quiz .wrap{border-radius:var(--radius-xl)!important}
+.quiz .q{border-color:var(--glass-line)!important}
+
+/* animal cards stay solid white, bright and photo-first */
+.pet{background:#fff!important;border:1px solid rgba(16,27,45,.06)!important;box-shadow:0 1px 2px rgba(16,27,45,.04),0 10px 28px rgba(16,27,45,.06)!important}
+.pet:hover{box-shadow:0 2px 6px rgba(16,27,45,.05),0 22px 48px rgba(16,27,45,.12)!important}
+.risk{background:#F6F3EC!important}
+
+/* Inside the AI Engine: light, with glass metrics */
+section.engine{background:transparent!important;color:var(--ink);border-top:1px solid var(--glass-line)!important}
+.engine h2{color:var(--navy)!important}.engine h2 em{color:var(--mint-ink)!important}
+.engine .kicker{color:var(--mint-ink)!important}
+.engine .lead{color:var(--ink-secondary)!important}
+.kpis{border-radius:var(--radius-lg)}
+.kpis>div{border-left-color:var(--glass-line)!important}
+.kpis>div:nth-child(n+3){border-top-color:var(--glass-line)!important}
+.kpis b{color:var(--navy)!important}
+.kpis>div:nth-child(2) b{color:var(--orange-ink)!important}
+.kpis>div:nth-child(4) b{color:var(--mint-ink)!important}
+.kpis span{color:var(--slate)!important}
+.imp h3,.imp-detail h3{color:var(--navy)!important}
+.imp .small,.imp-detail .small{color:var(--slate)!important}
+.engine button.ib{color:var(--ink-secondary)!important}
+.engine button.ib:hover{background:rgba(16,27,45,.04)!important;color:var(--navy)!important}
+.engine button.ib[aria-pressed=true]{background:rgba(255,117,69,.10)!important;color:var(--navy)!important}
+.engine button.ib:focus-visible,.engine :focus-visible{outline-color:var(--navy)!important}
+.ib-t{background:rgba(16,27,45,.07)!important}
+.ib-t i{background:linear-gradient(90deg,#A9B6C6,var(--slate))!important}
+.ib[aria-pressed=true] .ib-t i{background:linear-gradient(90deg,#F29A73,var(--orange-strong))!important}
+.ib.neg .ib-t i,.ib.neg[aria-pressed=true] .ib-t i{background:linear-gradient(90deg,#8FCBB4,var(--mint-ink))!important}
+.ib-v{color:var(--navy)!important}
+.seg{background:rgba(16,27,45,.05)!important;border:1px solid var(--glass-line)!important}
+.engine .seg button{color:var(--slate)!important}
+.engine .seg button[aria-selected=true]{background:var(--navy)!important;color:var(--ivory)!important;box-shadow:0 2px 6px rgba(16,27,45,.18)!important}
+.imp-detail p{color:var(--ink-secondary)!important}
+.imp-detail .dv b{color:var(--orange-ink)!important}
+.caution{background:rgba(227,243,236,.72)!important;border-color:rgba(47,125,98,.22)!important;color:var(--navy)!important}
+.caution b{color:var(--mint-ink)!important}
+
+/* financial dashboard */
+.bill{border-radius:var(--radius-xl)!important}
+.d-bg{stroke:rgba(16,27,45,.07)}.d-fee{stroke:var(--orange-strong)}
+.split i:last-child{background:var(--orange-strong)!important}
+.tot>div{border-left-color:var(--glass-line)!important}
+.tot>div:nth-child(n+3){border-top-color:var(--glass-line)}
+
+/* security lab: glass panel, navy console kept as the one technical dark surface */
+.attack{background:var(--glass)!important;color:var(--ink)!important}
+.attack h3{color:var(--navy)!important}.attack h3 em{color:var(--orange-ink)!important}
+.attack .small{color:var(--ink-secondary)!important}
+.attack .kicker{color:var(--mint-ink)!important}
+.attack .fine{color:var(--slate)!important}
+.attack :focus-visible{outline-color:var(--navy)!important}
+.console{box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 14px 34px rgba(16,27,45,.18)}
+.ctrl span{background:rgba(255,255,255,.66)!important;border:1px solid var(--glass-line-2)!important;color:var(--slate)!important}
+.ctrl span::before{background:#C9C4B6!important;box-shadow:none!important}
+.ctrl span.hit{color:var(--navy)!important;border-color:rgba(229,96,46,.45)!important;background:rgba(255,231,221,.75)!important}
+.ctrl span.hit::before{background:var(--orange-strong)!important;box-shadow:0 0 0 4px rgba(229,96,46,.16)!important}
+.ctrl span[data-n]::after{color:var(--orange-ink)!important}
+.ctrl span.idle::after{color:var(--slate)!important}
+#attackout span{border:1px solid var(--glass-line-2)!important;color:var(--navy)!important;background:rgba(255,255,255,.6)!important}
+
+/* tester and widget pages: glass on result and metric panels */
+.tiles,.result{background:var(--glass)!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge)!important;box-shadow:var(--glass-shadow)!important}
+.attack .console{background:var(--navy)!important;color:var(--terminal-ink)!important;border:1px solid #22324D!important}
