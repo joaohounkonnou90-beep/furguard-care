@@ -18,7 +18,7 @@
   const load = (src) => new Promise((ok, ko) => {
     const s = document.createElement("script"); s.src = BASE + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.append(s);
   });
-  const FG_V = "202612200044";
+  const FG_V = "202612200107";
   const json = (f) => fetch(BASE + f + "?v=" + FG_V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 
   const CSS = `

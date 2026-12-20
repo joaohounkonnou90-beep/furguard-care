@@ -5,13 +5,25 @@
    (4) mirrors the bill into a donut; (5) lights the security layers from the Worker answers
    already printed in the console. */
 (function () {
-  const FG_V = "202612200044";
+  const FG_V = "202612200107";
   const $ = (i) => document.getElementById(i);
   const S = window.FurGuardShared, MDL = window.FurGuardModel;
   const ringSvg = (pct, cls) => `<svg class="ring ${cls || ""}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="trk"/><circle cx="22" cy="22" r="18" pathLength="100" class="val" stroke-dasharray="${pct} 100"/></svg>`;
 
   /* 1 + 2: hero profile and measured inference time */
   if ($("heroPet") && S && MDL) {
+    // Early paint: show the first featured profile's photo as soon as the small pets file arrives
+    // (the risk ring waits for the model, so no score is shown before it is computed).
+    let painted = null;
+    const paint = (p) => {
+      const age = p.age_months < 24 ? `${p.age_months} months` : `${Math.floor(p.age_months / 12)} years`;
+      $("hpArt").innerHTML = S.petImage(p) + (p.photo_credit ? `<span class="credit">Stock photo · ${p.photo_credit}</span>` : "");
+      const img = $("hpArt").querySelector("img"); if (img) { img.loading = "eager"; img.fetchPriority = "high"; }
+      $("hpName").textContent = p.name;
+      $("hpMeta").textContent = `${p.type === 1 ? "Dog" : "Cat"} · ${age}`;
+      $("heroPet").classList.add("ready"); painted = p.id;
+    };
+    fetch("pets.json?v=" + FG_V).then((r) => r.json()).then((d) => { if (!painted && d.pets[0]) { paint(d.pets[0]); $("hpRing").innerHTML = '<span class="hp-wait">scoring…</span>'; } }).catch(() => {});
     Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => r.json())))
       .then(([model, cal, spec, pets]) => {
         const list = pets.pets;
@@ -21,14 +33,10 @@
         const top = scored.sort((a, b) => b.r.risk - a.r.risk)[0];
         if (!top) return;
         const p = top.p, pct = Math.round(top.r.risk * 100);
-        const age = p.age_months < 24 ? `${p.age_months} months` : `${Math.floor(p.age_months / 12)} years`;
-        $("hpArt").innerHTML = S.petImage(p) + (p.photo_credit ? `<span class="credit">Stock photo · ${p.photo_credit}</span>` : "");
-        $("hpName").textContent = p.name;
-        $("hpMeta").textContent = `${p.type === 1 ? "Dog" : "Cat"} · ${age}`;
+        if (painted !== p.id) paint(p);
         $("hpRing").innerHTML = ringSvg(pct, "lg") + `<b>${pct}%</b><span>risk</span>`;
         $("heroPet").setAttribute("aria-label", `Demo profile: ${p.name}, historical risk of waiting more than 100 days ${pct}%`);
-        $("heroPet").classList.add("ready");
-      }).catch(() => { $("heroPet").hidden = true; });
+      }).catch(() => { if (!painted) $("heroPet").hidden = true; else $("hpRing").innerHTML = '<span class="hp-wait">score unavailable</span>'; });
   }
 
   /* 3: what drives the prediction (mean |SHAP|, read from notebook section 6) */
@@ -55,7 +63,7 @@
   };
   const drawBars = () => {
     const max = Math.max(...rows.map((r) => Math.abs(r.v))) || 1;
-    bars.innerHTML = rows.map((r, i) => `<button class="ib${r.v < 0 ? " neg" : ""}" aria-pressed="${i === 0}" data-i="${i}"><span class="ib-n">${r.n}</span><span class="ib-t"><i style="--w:${(100 * Math.abs(r.v) / max).toFixed(1)}%"></i></span><span class="ib-v">${view === "model" ? r.v.toFixed(2) : (r.v > 0 ? "+" : "−") + Math.abs(r.v * 100).toFixed(0)}</span></button>`).join("");
+    bars.innerHTML = rows.map((r, i) => `<button title="${view === "model" ? r.n + ": mean |SHAP| " + r.v.toFixed(2) + " (approx.)" : r.n + ": " + (r.v > 0 ? "raises" : "lowers") + " the risk by " + Math.abs(r.v * 100).toFixed(1) + " points"}" class="ib${r.v < 0 ? " neg" : ""}" aria-pressed="${i === 0}" data-i="${i}"><span class="ib-n">${r.n}</span><span class="ib-t"><i style="--w:${(100 * Math.abs(r.v) / max).toFixed(1)}%"></i></span><span class="ib-v">${view === "model" ? r.v.toFixed(2) : (r.v > 0 ? "+" : "−") + Math.abs(r.v * 100).toFixed(0)}</span></button>`).join("");
     showDetail(0);
   };
   const modelRows = () => IMP.map(([n, v, t]) => ({ n, v, t }));
@@ -123,5 +131,34 @@
     });
     $("attack") && $("attack").addEventListener("click", () => ctrl.querySelectorAll("span").forEach((el) => el.classList.remove("idle")));
     ctrl.removeAttribute("aria-hidden");
+  }
+
+  /* 6: payment feedback states (reads the page's own message; changes no logic) */
+  const pm = $("paymsg");
+  if (pm) new MutationObserver(() => {
+    const t = pm.textContent || "";
+    pm.dataset.state = /^Recorded|^Already recorded/.test(t) ? "ok" : /^Checking/.test(t) ? "busy" : /^Not recorded|^Please wait|could not/.test(t) ? "err" : "";
+    pm.setAttribute("role", pm.dataset.state === "err" ? "alert" : "status");
+  }).observe(pm, { childList: true, characterData: true, subtree: true });
+
+  /* 7: journey rail: highlight the section in view; back-to-top button */
+  const rail = document.querySelector(".journey");
+  if (rail && "IntersectionObserver" in window) {
+    const links = [...rail.querySelectorAll("a")], map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const seen = new Map();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+      let best = null, max = 0; seen.forEach((v, k) => { if (v > max) { max = v; best = k; } });
+      links.forEach((a) => a.removeAttribute("aria-current"));
+      if (best && map.get(best)) { const a = map.get(best), ol = a.closest("ol"); a.setAttribute("aria-current", "step");
+        if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: a.parentElement.offsetLeft - 12, behavior: "smooth" }); }
+    }, { threshold: [0, 0.15, 0.3, 0.5, 0.75], rootMargin: "-20% 0px -40% 0px" });
+    map.forEach((_, id) => { const el = $(id); if (el) io.observe(el); });
+  }
+  const top = document.querySelector(".totop");
+  if (top) {
+    const onScroll = () => top.classList.toggle("on", scrollY > innerHeight * 1.2);
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    top.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); const m = $("main"); if (m) m.focus({ preventScroll: true }); });
   }
 })();
