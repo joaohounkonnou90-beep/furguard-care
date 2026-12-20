@@ -140,7 +140,7 @@ function petImage(p, size = 140, sw = 1.8) {
   const url = photoUrl(p);
   if (!url) return portrait(p, sw);
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  return `<span class="ph"><img src="${esc(url)}" alt="${p.photo_credit ? `Stock photo used for the demo profile ${esc(p.name || "")}; not a real shelter animal` : `Photo of ${esc(p.name || "the pet")} from the shelter's listing`}" width="${size}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fail')">${portrait(p, sw)}</span>`;
+  return `<span class="ph"><img src="${esc(url)}" alt="${p.photo_credit ? `Stock photo used for the demo profile ${esc(p.name || "")}; not a real shelter animal` : `Photo of ${esc(p.name || "the pet")} from the shelter's listing`}" width="${size}" height="${size}" ${p.photo_focus && /^[0-9. %]+$/.test(p.photo_focus) ? `style="object-position:${p.photo_focus}" ` : ""}loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fail')">${portrait(p, sw)}</span>`;
 }
 
 root.FurGuardShared = { COLORS, needs, reason, portrait, petImage, photoUrl };

@@ -23,7 +23,10 @@
    "video_amt": 0,
    "state": 41336,
    "description": "Bella, 3 years old, gentle golden girl.",
-   "raised_demo": 83
+   "raised_demo": 83,
+   "photo": "img/bella.jpg",
+   "photo_credit": "Unsplash/Pexels",
+   "photo_focus": "62% 34%"
   },
   {
    "id": "pet-32",
@@ -46,7 +49,10 @@
    "photo_amt": 3,
    "video_amt": 0,
    "state": 41327,
-   "description": "Milo, adult cat, quiet."
+   "description": "Milo, adult cat, quiet.",
+   "photo": "img/milo.jpg",
+   "photo_credit": "Unsplash/Pexels",
+   "photo_focus": "70% 52%"
   },
   {
    "id": "pet-09",
