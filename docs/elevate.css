@@ -267,7 +267,7 @@ footer.band b{display:block;font:800 1.25rem/1.25 var(--display);color:var(--ink
 .site-foot a:hover{color:#fff!important;border-bottom-color:var(--orange)}
 .site-foot .in{max-width:1200px!important;margin:0 auto;display:grid!important;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:28px 32px!important;align-items:start!important}
 .site-foot .in>div{display:grid;gap:8px;align-content:start}
-.site-foot h4{font:600 .72rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 4px}
+.site-foot h4,.site-foot h2.fh{font:600 .72rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 4px}
 .site-foot .f-brand p{margin:0;max-width:36ch;line-height:1.55}
 .site-foot .f-fine{font-size:.78rem;color:var(--slate-light)}
 .site-foot .logo{background:radial-gradient(circle at 70% 30%,var(--orange) 0 26%,transparent 27%),var(--navy-3)}
@@ -852,3 +852,4 @@ main p a:not(.btnlink):not(.go):not(.go2):hover,.how a:hover,.doc a:hover{text-d
 @media(max-width:600px){.journey a,.journey a:hover{padding:0 var(--s-3)!important;font-size:.82rem!important}.journey a i{width:20px;height:20px}}
 .journey li{flex:none}
 @media(max-width:600px){.journey ol{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:var(--s-6)}}
+.site-foot h2.fh{font:600 .72rem/1.4 var(--mono)!important;letter-spacing:.12em!important;text-transform:uppercase;color:var(--mint)!important;margin:0 0 4px!important}

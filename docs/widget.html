@@ -23,7 +23,8 @@
 <meta name="claude:search" content="Demo of the FurGuard & Care embeddable widget: one script tag placed under any shelter's pet listing shows the pet's risk of waiting more than 100 days, the main reason, its monthly needs and a Sponsor button. The page shows an example listing from an invented shelter, the copyable embed code, and a box to edit the pet and watch the widget update. Also called a sponsorship badge or listing plugin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
 <style>
 :root{color-scheme:light;--bg:#F8F6F0;--ink:#101B2D;--soft:#52657D;--line:#E3E0D6;--card:#FFFFFF;--deep:#101B2D;--coral:#B8461F;--calm:#2F7D62}
 *{box-sizing:border-box;min-width:0}
@@ -141,9 +142,9 @@ $("copy").addEventListener("click", async () => {
 });
 }
 </script>
-<script src="widget.js?v=202612200107"></script>
-<link rel="stylesheet" href="elevate.css?v=202612200107">
-<script src="motion.js?v=202612200107" defer></script>
+<script src="widget.js?v=202612200931"></script>
+<link rel="stylesheet" href="elevate.css?v=202612200931">
+<script src="motion.js?v=202612200931" defer></script>
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
@@ -152,10 +153,10 @@ $("copy").addEventListener("click", async () => {
 </style>
 <footer class="site-foot"><div class="in">
   <div class="f-brand"><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><p>AI-assisted monthly sponsorship for the pets who wait longest. Built for the PetFinder.my AI Fur Good hackathon on Kaggle.</p><p class="f-fine">Demo pets are invented; photos are credited stock images of other animals · test mode, no real payments.</p></div>
-  <div><h4>About FurGuard</h4><a href="./#engine">How the AI works</a><a href="./#give">Where the money goes</a><a href="./#ledger">Public ledger</a></div>
-  <div><h4>For shelters</h4><a href="shelter.html">Shelter tester &amp; photo coach</a><a href="widget.html">Listing widget</a></div>
-  <div><h4>Technology &amp; AI</h4><a href="https://www.kaggle.com/code/joaohounkonnou/furguard-care-model-1-long-stay-risk">Kaggle notebook</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care#readme">Methodology</a></div>
-  <div><h4>Open source</h4><a href="https://github.com/joaohounkonnou90-beep/furguard-care">GitHub repository</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care/blob/main/LICENSE">MIT License</a><a href="privacy.html">Privacy policy</a></div>
+  <div><h2 class="fh">About FurGuard</h2><a href="./#engine">How the AI works</a><a href="./#give">Where the money goes</a><a href="./#ledger">Public ledger</a></div>
+  <div><h2 class="fh">For shelters</h2><a href="shelter.html">Shelter tester &amp; photo coach</a><a href="widget.html">Listing widget</a></div>
+  <div><h2 class="fh">Technology &amp; AI</h2><a href="https://www.kaggle.com/code/joaohounkonnou/furguard-care-model-1-long-stay-risk">Kaggle notebook</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care#readme">Methodology</a></div>
+  <div><h2 class="fh">Open source</h2><a href="https://github.com/joaohounkonnou90-beep/furguard-care">GitHub repository</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care/blob/main/LICENSE">MIT License</a><a href="privacy.html">Privacy policy</a></div>
 </div></footer>
 </body>
 </html>

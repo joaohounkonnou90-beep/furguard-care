@@ -5,7 +5,7 @@
    (4) mirrors the bill into a donut; (5) lights the security layers from the Worker answers
    already printed in the console. */
 (function () {
-  const FG_V = "202612200107";
+  const FG_V = "202612200931";
   const $ = (i) => document.getElementById(i);
   const S = window.FurGuardShared, MDL = window.FurGuardModel;
   const ringSvg = (pct, cls) => `<svg class="ring ${cls || ""}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="trk"/><circle cx="22" cy="22" r="18" pathLength="100" class="val" stroke-dasharray="${pct} 100"/></svg>`;
@@ -24,15 +24,16 @@
       $("heroPet").classList.add("ready"); painted = p.id;
     };
     fetch("pets.json?v=" + FG_V).then((r) => r.json()).then((d) => { if (!painted && d.pets[0]) { paint(d.pets[0]); $("hpRing").innerHTML = '<span class="hp-wait">scoring…</span>'; } }).catch(() => {});
-    Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => r.json())))
+    new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))).then(() => Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => r.json()))))
       .then(([model, cal, spec, pets]) => {
         const list = pets.pets;
         window.__fgEngine = { model, cal, spec, pets: list };
         document.dispatchEvent(new Event("fg-engine-ready"));
-        const scored = list.map((p) => ({ p, r: MDL.predict(model, cal, spec, p) }));
-        const top = scored.sort((a, b) => b.r.risk - a.r.risk)[0];
-        if (!top) return;
-        const p = top.p, pct = Math.round(top.r.risk * 100);
+        // Rank with the score alone (one pass per pet; identical risk to predict()), explain nothing here.
+        let best = null, bestRisk = -1;
+        list.forEach((q) => { const r = MDL.calibrate(cal, MDL.rawProba(model, MDL.makeFeatures(q, spec))); if (r > bestRisk) { bestRisk = r; best = q; } });
+        if (!best) return;
+        const p = best, pct = Math.round(bestRisk * 100);
         if (painted !== p.id) paint(p);
         $("hpRing").innerHTML = ringSvg(pct, "lg") + `<b>${pct}%</b><span>risk</span>`;
         $("heroPet").setAttribute("aria-label", `Demo profile: ${p.name}, historical risk of waiting more than 100 days ${pct}%`);

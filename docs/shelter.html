@@ -23,7 +23,8 @@
 <meta name="claude:search" content="A shelter tool from FurGuard & Care that estimates how likely a pet listing is to wait more than 100 days before adoption. A person fills in a pet's age, breed, health and description, and sees a calibrated risk with the three factors that drive it. It looks like a friendly two-column form with a large percentage dial, in coral and deep blue. Also called an adoption-speed predictor or long-stay risk calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
 <style>
 :root{color-scheme:light;--bg:#F8F6F0;--ink:#101B2D;--soft:#52657D;--line:#E3E0D6;--card:#FFFFFF;--deep:#101B2D;--coral:#B8461F;--calm:#2F7D62}
 *{box-sizing:border-box;min-width:0}
@@ -229,9 +230,9 @@ footer b{display:block;color:var(--ink);font-size:22px}
   <div><b>Read with care</b>Trained on Malaysian listings from 2018–2019. A high risk shows a pattern, not a verdict on the pet, and not proof that a donation changes the outcome.</div>
 </div></footer>
 
-<script src="furguard-model.js?v=202612200107"></script>
-<script src="photo-coach.js?v=202612200107"></script>
-<script src="widget.js?v=202612200107" async></script>
+<script src="furguard-model.js?v=202612200931"></script>
+<script src="photo-coach.js?v=202612200931"></script>
+<script src="widget.js?v=202612200931" async></script>
 <script>
 {
 const $ = (i) => document.getElementById(i);
@@ -319,7 +320,7 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => { formIn = e.isIntersecting; upd(); }).observe($("pet"));
 }
 fill(EXAMPLES[1]);
-const FG_V = "202612200107";
+const FG_V = "202612200931";
 Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })))
   .then(([model, cal, spec]) => {
     M = { model, cal, spec };
@@ -391,9 +392,9 @@ drop.addEventListener("drop", (e) => handle(e.dataTransfer.files));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<link rel="stylesheet" href="elevate.css?v=202612200107">
-<script src="motion.js?v=202612200107" defer></script>
-<script src="timing.js?v=202612200107" defer></script>
+<link rel="stylesheet" href="elevate.css?v=202612200931">
+<script src="motion.js?v=202612200931" defer></script>
+<script src="timing.js?v=202612200931" defer></script>
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
@@ -402,10 +403,10 @@ drop.addEventListener("drop", (e) => handle(e.dataTransfer.files));
 </style>
 <footer class="site-foot"><div class="in">
   <div class="f-brand"><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><p>AI-assisted monthly sponsorship for the pets who wait longest. Built for the PetFinder.my AI Fur Good hackathon on Kaggle.</p><p class="f-fine">Demo pets are invented; photos are credited stock images of other animals · test mode, no real payments.</p></div>
-  <div><h4>About FurGuard</h4><a href="./#engine">How the AI works</a><a href="./#give">Where the money goes</a><a href="./#ledger">Public ledger</a></div>
-  <div><h4>For shelters</h4><a href="shelter.html">Shelter tester &amp; photo coach</a><a href="widget.html">Listing widget</a></div>
-  <div><h4>Technology &amp; AI</h4><a href="https://www.kaggle.com/code/joaohounkonnou/furguard-care-model-1-long-stay-risk">Kaggle notebook</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care#readme">Methodology</a></div>
-  <div><h4>Open source</h4><a href="https://github.com/joaohounkonnou90-beep/furguard-care">GitHub repository</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care/blob/main/LICENSE">MIT License</a><a href="privacy.html">Privacy policy</a></div>
+  <div><h2 class="fh">About FurGuard</h2><a href="./#engine">How the AI works</a><a href="./#give">Where the money goes</a><a href="./#ledger">Public ledger</a></div>
+  <div><h2 class="fh">For shelters</h2><a href="shelter.html">Shelter tester &amp; photo coach</a><a href="widget.html">Listing widget</a></div>
+  <div><h2 class="fh">Technology &amp; AI</h2><a href="https://www.kaggle.com/code/joaohounkonnou/furguard-care-model-1-long-stay-risk">Kaggle notebook</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care#readme">Methodology</a></div>
+  <div><h2 class="fh">Open source</h2><a href="https://github.com/joaohounkonnou90-beep/furguard-care">GitHub repository</a><a href="https://github.com/joaohounkonnou90-beep/furguard-care/blob/main/LICENSE">MIT License</a><a href="privacy.html">Privacy policy</a></div>
 </div></footer>
 </body>
 </html>
