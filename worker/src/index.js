@@ -12,7 +12,7 @@
  * Secrets: TURNSTILE_SECRET is set in the dashboard (Settings > Variables and Secrets), never in code.
  */
 
-const ALLOWED_ORIGINS = ["https://joaohounkonnou90-beep.github.io", "http://localhost:8766"];
+const ALLOWED_ORIGINS = ["https://joaohounkonnou90-beep.github.io", "https://furguard-care.vercel.app", "http://localhost:8766"];
 const LIMIT_PER_HOUR = 5;          // accepted or attempted sponsorships per visitor per hour
 const MIN_FILL_MS = 1500;          // a human needs more than 1.5 s to pick a pet and an amount
 const MAX_ENTRIES = 100;           // entries kept in the public ledger
