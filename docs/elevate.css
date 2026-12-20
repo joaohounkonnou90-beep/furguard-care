@@ -199,7 +199,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .amts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(54px,auto);gap:.65rem!important;align-items:stretch;max-width:420px}
 .amts button{display:grid;justify-items:center;align-content:center;line-height:1.15;min-height:54px;height:100%;width:100%}
 .amts button small{font:500 .68rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.amts input{grid-column:1/-1;width:100%!important;min-height:46px;border-radius:var(--radius-md)!important;border:1px solid var(--border-strong)!important;background:var(--surface)!important}
+.amts input{grid-column:1/-1;width:100%!important;min-height:46px;border-radius:var(--radius-md)!important;border:1px solid rgba(16,27,45,.14)!important;background:rgba(255,255,255,.86)!important}
 #ts{max-width:420px}
 #pay{width:100%;max-width:420px}
 .bill{background:var(--surface)!important;border:1px solid var(--border)!important;border-radius:var(--radius-lg)!important;box-shadow:var(--shadow-subtle)!important;padding:22px 24px!important}
@@ -946,7 +946,7 @@ header.hero-band{padding-block:clamp(56px,7vw,112px) clamp(72px,8vw,120px)!impor
 .kpis>div{min-height:112px;padding:var(--s-5)!important;align-content:start}
 .eng-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;gap:var(--s-5)!important;align-items:stretch!important}
 .eng-side{display:flex;flex-direction:column;gap:var(--s-4);min-width:0}
-.eng-side .imp-detail{flex:1;position:sticky;top:96px}
+.eng-side .imp-detail{flex:1}
 .eng-side .caution{margin:0!important;max-width:none!important}
 .imp,.imp-detail{padding:clamp(20px,2.4vw,28px)!important}
 /* bars: rank · name · bar · value, with the chosen row clearly marked */
@@ -995,3 +995,11 @@ header.hero-band{padding-block:clamp(56px,7vw,112px) clamp(72px,8vw,120px)!impor
 @media (hover:none) and (pointer:coarse){.kbhint{display:none}.imp:has(.ib:focus-visible) .kbhint{display:block}}
 .dfacts dd.partly{color:var(--navy)}
 .ib-inline .ib-note{display:block;margin-top:6px;font-size:.82rem;color:var(--slate)}
+
+/* v4.6 accessibility and finish fixes */
+/* 2. Shelter mobile result bar: when it slides away it also leaves the tab order (it was focusable while invisible) */
+.mbar[data-off]{visibility:hidden;transition:transform .2s,opacity .2s,visibility 0s linear .2s}
+/* 3. Numbers that change keep a fixed width, so they do not jump */
+[data-fg-time],.tiles b,.hp-score,#dPct,.kpis b,.tot b,.hero-band .stat .big,#pct,#mpct,.risk b,.ib-v,.dv b{font-variant-numeric:tabular-nums!important}
+/* 5. Footer links: 44 px touch targets on phones and touch screens */
+@media (max-width:860px),(pointer:coarse){.site-foot a{display:flex;align-items:center;min-height:44px}}
