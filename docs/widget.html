@@ -90,12 +90,12 @@ textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
   <div>
     <div class="listing">
       <div class="site">Example listing on an invented shelter site</div>
-      <h2 id="lname">Bruno</h2>
+      <h2 id="lname">Lola</h2>
       <div class="facts" id="lfacts"></div>
       <p id="ldesc"></p>
-      <div class="furguard-pet" id="w" data-sponsor-url="./#pet-02"></div>
+      <div class="furguard-pet" id="w" data-sponsor-url="./#pet-09"></div>
     </div>
-    <p class="small">The shelter and the pet are invented for this demo. The widget above is the real one, loaded from the same file a shelter would use.</p>
+    <p class="small">The shelter and the listing are invented for this demo; the photo is a credited stock photo of another animal. The widget above is the real one, loaded from the same file a shelter would use.</p>
   </div>
   <div class="side">
     <h2>Embed code</h2>
@@ -113,7 +113,7 @@ textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
 {
 const $ = (i) => document.getElementById(i);
 const SRC = new URL("widget.js", location.href).href;
-const start = { name: "Bruno", type: 1, age_months: 96, breed1: 307, color1: 1, color2: 2, maturity_size: 3, vaccinated: 1, dewormed: 1, sterilized: 1, health: 1, photo_amt: 2, fee: 100, state: 41336, description: "Bruno is an 8-year-old gentle boy. Calm, house trained and good on a leash. His owner moved away." };
+const start = { name: "Lola", type: 1, age_months: 3, breed1: 307, color1: 6, color2: 7, maturity_size: 2, fur_length: 2, vaccinated: 2, dewormed: 2, sterilized: 3, health: 1, quantity: 1, photo_amt: 1, fee: 200, state: 41324, description: "Lola is a 3-month-old puppy, curious and gentle. Not yet vaccinated.", photo: new URL("img/lola.jpg", location.href).href, photo_credit: "Unsplash/Pexels", photo_focus: "60% 34%" };
 
 function showListing(p) {
   $("lname").textContent = p.name || "";
@@ -142,9 +142,9 @@ $("copy").addEventListener("click", async () => {
 });
 }
 </script>
-<script src="widget.js?v=202612200931"></script>
-<link rel="stylesheet" href="elevate.css?v=202612200931">
-<script src="motion.js?v=202612200931" defer></script>
+<script src="widget.js?v=202612201405"></script>
+<link rel="stylesheet" href="elevate.css?v=202612201405">
+<script src="motion.js?v=202612201405" defer></script>
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}

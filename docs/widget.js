@@ -4,7 +4,7 @@
  *   <div class="furguard-pet"
  *        data-pet='{"name":"Bruno","type":1,"age_months":96,"breed1":307,"color1":1,"vaccinated":1,"dewormed":1,
  *                   "sterilized":1,"health":1,"photo_amt":2,"fee":100,"state":41336,"description":"...",
- *                   "photo":"https://shelter.example/bruno.jpg"}'   (photo is optional; without it an illustration is shown)
+ *                   "photo":"https://shelter.example/bruno.jpg"}'   (photo is optional; without it the card shows no picture, the listing already has one)
  *        data-sponsor-url="https://your-shelter.example/sponsor/bruno"></div>
  *   <script src="https://joaohounkonnou90-beep.github.io/furguard-care/widget.js" async></script>
  *
@@ -18,7 +18,7 @@
   const load = (src) => new Promise((ok, ko) => {
     const s = document.createElement("script"); s.src = BASE + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.append(s);
   });
-  const FG_V = "202612200931";
+  const FG_V = "202612201405";
   const json = (f) => fetch(BASE + f + "?v=" + FG_V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 
   const CSS = `
@@ -41,7 +41,7 @@
     .ph img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block;background:#101B2D}
     .ph svg{display:none}
     .ph.fail img{display:none}
-    .ph.fail svg{display:block}
+    .ph.fail{display:none}
   `;
 
   function render(host, M, S) {
@@ -63,12 +63,12 @@
     const name = esc(full.name);
     root.innerHTML = `<style>${CSS}</style>
       <div class="card ${pct < 25 ? "low" : ""}" role="group" aria-label="Sponsor ${name}">
-        <div class="top">${S.petImage ? S.petImage(full, 76, 2.8) : S.portrait(full, 2.8)}
+        <div class="top">${full.photo && S.petImage ? S.petImage(full, 76, 2.8) : ""}
           <div><div class="risk">${pct}%</div><div class="lbl">risk that ${name} waits more than 100 days</div>
           <div class="why">${top ? esc(S.reason(full, top)) : "Close to a typical listing"}</div></div></div>
         <div class="bot"><span class="need">${name} needs about <b>RM ${need}/month</b> while waiting.</span>
           <a href="${esc(url)}" target="_blank" rel="noopener">Sponsor ${name}</a></div>
-        <div class="foot">Estimated in your browser by FurGuard &amp; Care · model trained on 2018–2019 listings</div>
+        <div class="foot">Estimated in your browser by FurGuard &amp; Care · model trained on 2018–2019 listings${full.photo_credit ? " · photo: " + esc(full.photo_credit) : ""}</div>
       </div>`;
   }
 

@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="FurGuard &amp; Care: Every animal deserves to be seen. Demo profile Bella, 77% historical waiting risk.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="FurGuard & Care donor page: a three-question quiz matches a visitor with shelter pets that are likely to wait more than 100 days for adoption, ranked by a browser-side machine-learning model. Each card shows the pet's risk, the main reason, and a monthly care budget; the visitor sponsors in test mode, sees the exact payment fees, gets a shareable certificate, and can watch a public ledger and a simulated bot attack being blocked. Also called a pet sponsorship matcher or adoption fundraising page.">
-<link rel="preload" as="style" href="elevate.css?v=202612200931">
+<link rel="preload" as="style" href="elevate.css?v=202612201405">
 <link rel="preload" as="image" href="img/bella.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,7 +139,7 @@ header p{margin:12px 0 0;max-width:60ch;color:#d6dcf0}
 <div class="wrap">
   <div class="head"><h2 id="mtitle">Three pets for you</h2><button id="more">Show three others</button></div>
   <div class="grid" id="grid"></div>
-  <p class="small">Demo profiles: every pet, name and listing here is invented. Featured profiles use credited stock photos of other animals, the others are illustrated. In production each card shows the photo the shelter published with the listing. Risks are computed live by the same model shelters use.</p>
+  <p class="small">Demo profiles: every pet, name and listing here is invented. Each profile uses a credited stock photo of another animal (Unsplash/Pexels). In production each card shows the photo the shelter published with the listing. Risks are computed live by the same model shelters use.</p>
 </div>
 </section>
 
@@ -194,6 +194,7 @@ canvas{width:100%;height:auto;border-radius:12px}
     <p id="gsub" class="small">Pick a pet above to see its monthly needs.</p>
     <div id="needs"></div>
     <div class="amts" id="amts"></div>
+      <p class="amthint" id="amthint" role="status" aria-live="polite"></p>
     <div id="ts" style="min-height:66px;margin:6px 0 10px"></div>
     <button class="cta" id="pay">Sponsor in test mode</button>
     <p class="small" id="paymsg" role="status" style="min-height:1.4em"></p>
@@ -273,12 +274,12 @@ th{color:var(--soft);font-weight:700}
 </section>
 </main>
 
-<script src="furguard-model.js?v=202612200931" defer></script>
-<script src="furguard-shared.js?v=202612200931" defer></script>
+<script src="furguard-model.js?v=202612201405" defer></script>
+<script src="furguard-shared.js?v=202612201405" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 addEventListener("DOMContentLoaded", () => {
-const FG_V = "202612200931";
+const FG_V = "202612201405";
 const $ = (i) => document.getElementById(i);
 const { COLORS, needs, reason, portrait, petImage } = FurGuardShared;
 const MYR = new Intl.NumberFormat("en-MY", { style: "currency", currency: "MYR" });
@@ -322,7 +323,9 @@ function renderGrid() {
   const list = ranked();
   const start = (state.page * 3) % Math.max(3, Math.min(list.length, 12));
   const show = list.slice(start, start + 3);
-  $("mtitle").textContent = state.page === 0 ? "Three pets for you" : "Three more who are waiting";
+  const words = ["No pet", "One pet", "Two pets", "Three pets"];
+  $("mtitle").textContent = state.page === 0 ? `${words[Math.min(3, show.length)]} for you` : "Three more who are waiting";
+  $("more").hidden = list.length <= 3;
   $("grid").innerHTML = show.map((p) => {
     const top = p._r.factors.find((f) => f.effect > 0.005) || p._r.factors[0];
     const nd = needs(p), raised = raisedDemo(p, nd.total);
@@ -382,7 +385,12 @@ function renderBill() {
   $("s-net").style.width = g ? (100 * f.net) / g + "%" : "0";
   $("s-fee").style.width = g ? (100 * (f.card + f.rec)) / g + "%" : "0";
   $("b-tip").textContent = g && g < 20 ? "Small gifts lose a lot to the fixed RM 1 card fee: a monthly gift of RM 20 or more keeps fees under 9%." : "The fixed RM 1 fee is why we suggest monthly gifts over many small ones.";
-  $("pay").disabled = !(g >= 5);
+  // Same limits as the Worker (RM 5 to RM 5,000), explained instead of a silently disabled button.
+  const inRange = g >= 5 && g <= 5000;
+  $("pay").disabled = !inRange;
+  const hint = $("amthint");
+  if (hint) hint.textContent = state.custom && g && !inRange ? (g < 5 ? "The minimum gift is RM 5." : "The maximum gift is RM 5,000.") : "";
+  $("custom")?.setAttribute("aria-invalid", String(!!(state.custom && g && !inRange)));
 }
 
 function pick(id, scroll = true) {
@@ -391,7 +399,8 @@ function pick(id, scroll = true) {
   document.querySelectorAll(".pet").forEach((el) => {
     const on = el.id === id; el.classList.toggle("sel", on);
     const b = el.querySelector("button"); const p = PETS.find((x) => x.id === el.id);
-    b.className = ""; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Selected ↓ choose an amount" : "Sponsor " + p.name;
+    b.className = ""; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Selected ↓ choose an amount" : "Sponsor this pet";
+    const sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = ` (${p.name})`; b.append(sr);
     const tag = el.querySelector(".file .tag"); if (tag) tag.textContent = on ? "✓ Selected" : p.type === 1 ? "Dog" : "Cat";
   });
   renderGive();
@@ -487,7 +496,7 @@ $("amts").addEventListener("click", (e) => { const b = e.target.closest("[data-a
 $("amts").addEventListener("input", (e) => { if (e.target.id !== "custom") return; state.amount = +e.target.value || 0; state.custom = true; $("amts").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false")); renderBill(); });
 $("pay").addEventListener("click", async () => {
   const p = PETS.find((x) => x.id === state.sel); const g = +state.amount;
-  if (!p || !(g >= 5)) return;
+  if (!p || !(g >= 5 && g <= 5000)) return;
   if (!tsToken) { $("paymsg").textContent = "Please wait for the human check above to finish, then try again."; return; }
   $("pay").disabled = true; $("paymsg").textContent = "Checking…";
   let res;
@@ -545,8 +554,9 @@ const loadData = () => Promise.all(["furguard_risk_trees.json", "calibration.jso
     renderLedger();   // independent of the model: start it now
     // Same predictions as before, computed in small batches so the page stays responsive.
     const out = [];
-    for (let i = 0; i < pets.pets.length; i += 6) {
-      for (const p of pets.pets.slice(i, i + 6)) out.push({ ...p, _r: FurGuardModel.predict(model, cal, spec, p) });
+    const pool = pets.pets.filter((p) => p.photo);   // donor catalogue: only profiles with a real, credited photo
+    for (let i = 0; i < pool.length; i += 6) {
+      for (const p of pool.slice(i, i + 6)) out.push({ ...p, _r: FurGuardModel.predict(model, cal, spec, p) });
       await new Promise((r) => setTimeout(r, 0));
     }
     PETS = out;
@@ -560,10 +570,10 @@ requestAnimationFrame(() => setTimeout(loadData, 0));
 });
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<link rel="stylesheet" href="elevate.css?v=202612200931">
-<script src="motion.js?v=202612200931" defer></script>
-<script src="brand.js?v=202612200931" defer></script>
-<script src="timing.js?v=202612200931" defer></script>
+<link rel="stylesheet" href="elevate.css?v=202612201405">
+<script src="motion.js?v=202612201405" defer></script>
+<script src="brand.js?v=202612201405" defer></script>
+<script src="timing.js?v=202612201405" defer></script>
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
