@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="FurGuard &amp; Care: Every animal deserves to be seen. Demo profile Bella, 77% historical waiting risk.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="FurGuard & Care donor page: a three-question quiz matches a visitor with shelter pets that are likely to wait more than 100 days for adoption, ranked by a browser-side machine-learning model. Each card shows the pet's risk, the main reason, and a monthly care budget; the visitor sponsors in test mode, sees the exact payment fees, gets a shareable certificate, and can watch a public ledger and a simulated bot attack being blocked. Also called a pet sponsorship matcher or adoption fundraising page.">
-<link rel="preload" as="style" href="elevate.css?v=202612201405">
+<link rel="preload" as="style" href="elevate.css?v=202612201507">
 <link rel="preload" as="image" href="img/bella.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,10 +179,13 @@ canvas{width:100%;height:auto;border-radius:12px}
       <div class="seg" role="tablist" aria-label="Explanation view"><button role="tab" id="tabModel" aria-selected="true" aria-controls="impBars">Whole model</button><button role="tab" id="tabPet" aria-selected="false" aria-controls="impBars">Selected pet · live</button></div>
       <p class="small" id="impNote">Mean contribution to the score (mean |SHAP|, log-odds), read from the SHAP chart in section 6 of the Kaggle notebook. Select a factor.</p>
       <div id="impBars"></div>
+      <p class="kbhint" id="kbHint">Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> move between factors</p>
     </div>
-    <div class="imp-detail" id="impDetail" aria-live="polite"></div>
+    <div class="eng-side">
+      <div class="imp-detail" id="impDetail" aria-live="polite"></div>
+      <p class="caution"><b>Read with care.</b> The score is a statistical association learned from 2018–2019 Malaysian listings. It is not a certainty about an individual animal, and it is not proof that a gift shortens the wait.</p>
+    </div>
   </div>
-  <p class="caution"><b>Read with care.</b> The score is a statistical association learned from 2018–2019 Malaysian listings. It is not a certainty about an individual animal, and it is not proof that a gift shortens the wait.</p>
 </div>
 </section>
 
@@ -274,12 +277,12 @@ th{color:var(--soft);font-weight:700}
 </section>
 </main>
 
-<script src="furguard-model.js?v=202612201405" defer></script>
-<script src="furguard-shared.js?v=202612201405" defer></script>
+<script src="furguard-model.js?v=202612201507" defer></script>
+<script src="furguard-shared.js?v=202612201507" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 addEventListener("DOMContentLoaded", () => {
-const FG_V = "202612201405";
+const FG_V = "202612201507";
 const $ = (i) => document.getElementById(i);
 const { COLORS, needs, reason, portrait, petImage } = FurGuardShared;
 const MYR = new Intl.NumberFormat("en-MY", { style: "currency", currency: "MYR" });
@@ -570,10 +573,10 @@ requestAnimationFrame(() => setTimeout(loadData, 0));
 });
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<link rel="stylesheet" href="elevate.css?v=202612201405">
-<script src="motion.js?v=202612201405" defer></script>
-<script src="brand.js?v=202612201405" defer></script>
-<script src="timing.js?v=202612201405" defer></script>
+<link rel="stylesheet" href="elevate.css?v=202612201507">
+<script src="motion.js?v=202612201507" defer></script>
+<script src="brand.js?v=202612201507" defer></script>
+<script src="timing.js?v=202612201507" defer></script>
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}

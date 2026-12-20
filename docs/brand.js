@@ -5,7 +5,7 @@
    (4) mirrors the bill into a donut; (5) lights the security layers from the Worker answers
    already printed in the console. */
 (function () {
-  const FG_V = "202612201405";
+  const FG_V = "202612201507";
   const $ = (i) => document.getElementById(i);
   const S = window.FurGuardShared, MDL = window.FurGuardModel;
   const ringSvg = (pct, cls) => `<svg class="ring ${cls || ""}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="trk"/><circle cx="22" cy="22" r="18" pathLength="100" class="val" stroke-dasharray="${pct} 100"/></svg>`;
@@ -45,7 +45,7 @@
     ["Age", 0.63, "Older animals waited longer in the historical listings. Age is by far the strongest signal."],
     ["Primary breed", 0.315, "Some breeds were adopted faster than others; generic or mixed labels carried less information."],
     ["Description length", 0.26, "Listings with short or missing descriptions tended to wait longer. This is something a shelter can change."],
-    ["Animals in listing", 0.22, "Listings that offered several animals at once waited longer than single-animal listings."],
+    ["Animals in listing", 0.22, "Listings that offered several animals together, such as a litter, waited longer than listings of a single animal."],
     ["Number of photos", 0.215, "Listings with few photos waited longer. Also something a shelter can change, and the shelter tester shows by how much."],
     ["Sterilised", 0.19, "Sterilisation status was associated with time on the platform, in both directions depending on age."],
     ["Description words", 0.145, "Word count adds to description length: richer text went with shorter waits."],
@@ -55,16 +55,51 @@
   ];
   const bars = $("impBars"), detail = $("impDetail");
   let view = "model", rows = [];
-  const showDetail = (i) => {
-    bars.querySelectorAll(".ib").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
-    const r = rows[i]; if (!r) return;
-    detail.innerHTML = view === "model"
-      ? `<span class="kicker">Whole model · factor ${i + 1} of ${rows.length}</span><h3>${r.n}</h3><p class="dv"><b>${r.v.toFixed(2)}</b> mean |SHAP|, log-odds (approx.)</p><p>${r.t}</p><p class="small">Read from the SHAP chart in section 6 of the notebook and rounded. It describes the whole model over 14,993 listings, not one animal.</p>`
-      : `<span class="kicker">${r.pet} · live, exact</span><h3>${r.n}</h3><p class="dv"><b>${r.v > 0 ? "+" : "−"}${Math.abs(r.v * 100).toFixed(1)}</b> points of risk</p><p>${r.v > 0 ? "Raises" : "Lowers"} ${r.pet}’s score: if this factor were replaced by the value of a typical listing, the risk would move by this much, other things equal.</p><p class="small">Computed now by the same model in your browser. It is a statistical association from 2018–2019 listings: it does not say that ${r.pet} will wait a given time, or that a gift shortens the wait.</p>`;
+  // Whether a shelter can act on a factor: a property of the listing field, not a statistic.
+  const EDIT = {
+    "Description length": ["yes", "A shelter can change this on the listing."],
+    "Description words": ["yes", "A shelter can change this on the listing."],
+    "Number of photos": ["yes", "A shelter can change this on the listing."],
+    "Adoption fee": ["yes", "A shelter can change this on the listing."],
+    "Sterilised": ["yes", "A shelter can change this, through veterinary care."],
+    // A shelter decides how a group is listed, not how many animals arrive together; the model does not show that splitting a listing shortens the wait.
+    "Animals in listing": ["partly", "A shelter decides whether animals that arrive together are listed as a group or one by one, but not how many arrive. The model only shows an association: it does not show that splitting a listing shortens the wait."]
   };
+  const EDIT_LABEL = { yes: "Yes", partly: "Partly", no: "No" };
+  const EDIT_SHORT = { yes: "a shelter can act on it", partly: "a shelter has partial control", no: "not editable by a shelter" };
+  let cur = 0;
+  const showDetail = (i, focus) => {
+    const r = rows[i]; if (!r) return; cur = i;
+    bars.querySelectorAll(".ib").forEach((b) => { const on = +b.dataset.i === i; b.setAttribute("aria-pressed", String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    const max = Math.max(...rows.map((x) => Math.abs(x.v))) || 1, sum = rows.reduce((a, x) => a + Math.abs(x.v), 0) || 1;
+    const rel = Math.abs(r.v) / max, share = Math.abs(r.v) / sum;
+    const edit = view === "model" ? (EDIT[r.n] || ["no", "It describes the animal or its location: a shelter cannot change it."]) : null;
+    const nav = `<div class="dnav"><button type="button" data-step="-1" ${i === 0 ? "disabled" : ""} aria-label="Previous factor">← Previous</button><span>${i + 1} / ${rows.length}</span><button type="button" data-step="1" ${i === rows.length - 1 ? "disabled" : ""} aria-label="Next factor">Next →</button></div>`;
+    const body = view === "model"
+      ? `<span class="kicker">Whole model · rank ${i + 1} of ${rows.length}</span><h3>${r.n}</h3>
+         <p class="dv"><b>${r.v.toFixed(2)}</b><span>mean |SHAP|, log-odds (approx.)</span></p>
+         <div class="dmeter" aria-hidden="true"><i style="--w:${(rel * 100).toFixed(1)}%"></i></div>
+         <dl class="dfacts"><div><dt>Share of these 10 factors</dt><dd>≈ ${Math.round(share * 100)}%</dd></div><div><dt>Versus the strongest</dt><dd>${Math.round(rel * 100)}%</dd></div><div><dt>Shelter can act on it</dt><dd class="${edit[0]}">${EDIT_LABEL[edit[0]]}</dd></div></dl>
+         <p>${r.t}</p><p class="small">${edit[1]} Values are read from the SHAP chart in section 6 of the notebook and rounded; they describe the whole model over 14,993 listings, not one animal.</p>`
+      : `<span class="kicker">${r.pet} · live, exact · rank ${i + 1} of ${rows.length}</span><h3>${r.n}</h3>
+         <p class="dv"><b class="${r.v > 0 ? "up" : "down"}">${r.v > 0 ? "+" : "−"}${Math.abs(r.v * 100).toFixed(1)}</b><span>points of risk</span></p>
+         <div class="dmeter ${r.v > 0 ? "" : "neg"}" aria-hidden="true"><i style="--w:${(rel * 100).toFixed(1)}%"></i></div>
+         <p>${r.v > 0 ? "Raises" : "Lowers"} ${r.pet}’s score: if this factor were replaced by the value of a typical listing, the risk would move by this much, other things equal.</p>
+         <p class="small">Computed now by the same model in your browser. It is a statistical association from 2018–2019 listings: it does not say that ${r.pet} will wait a given time, or that a gift shortens the wait.</p>`;
+    detail.innerHTML = body + nav;
+    // small screens: the same explanation opens right under the chosen factor
+    let inl = $("ibInline"); if (!inl) { inl = document.createElement("div"); inl.id = "ibInline"; inl.className = "ib-inline"; inl.setAttribute("aria-live", "polite"); }
+    inl.innerHTML = view === "model" ? `<b>${r.v.toFixed(2)}</b> · rank ${i + 1} of ${rows.length} · ${EDIT_SHORT[edit[0]]}<br>${r.t}${edit[0] === "partly" ? `<span class="ib-note">${edit[1]}</span>` : ""}` : `<b>${r.v > 0 ? "+" : "−"}${Math.abs(r.v * 100).toFixed(1)} pts</b> · ${r.v > 0 ? "raises" : "lowers"} ${r.pet}’s risk versus a typical listing (association, not cause).`;
+    const btn = bars.querySelector(`.ib[data-i="${i}"]`); if (btn) btn.after(inl);
+  };
+  detail && detail.addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) showDetail(Math.max(0, Math.min(rows.length - 1, cur + +b.dataset.step))); });
+  bars && bars.addEventListener("keydown", (e) => {
+    const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (!k) return;
+    e.preventDefault(); showDetail(Math.max(0, Math.min(rows.length - 1, k === -99 ? 0 : k === 99 ? rows.length - 1 : cur + k)), true);
+  });
   const drawBars = () => {
     const max = Math.max(...rows.map((r) => Math.abs(r.v))) || 1;
-    bars.innerHTML = rows.map((r, i) => `<button title="${view === "model" ? r.n + ": mean |SHAP| " + r.v.toFixed(2) + " (approx.)" : r.n + ": " + (r.v > 0 ? "raises" : "lowers") + " the risk by " + Math.abs(r.v * 100).toFixed(1) + " points"}" class="ib${r.v < 0 ? " neg" : ""}" aria-pressed="${i === 0}" data-i="${i}"><span class="ib-n">${r.n}</span><span class="ib-t"><i style="--w:${(100 * Math.abs(r.v) / max).toFixed(1)}%"></i></span><span class="ib-v">${view === "model" ? r.v.toFixed(2) : (r.v > 0 ? "+" : "−") + Math.abs(r.v * 100).toFixed(0)}</span></button>`).join("");
+    bars.innerHTML = rows.map((r, i) => `<button aria-describedby="kbHint" tabindex="${i === 0 ? 0 : -1}" title="${view === "model" ? r.n + ": mean |SHAP| " + r.v.toFixed(2) + " (approx.)" : r.n + ": " + (r.v > 0 ? "raises" : "lowers") + " the risk by " + Math.abs(r.v * 100).toFixed(1) + " points"}" class="ib${r.v < 0 ? " neg" : ""}" aria-pressed="${i === 0}" data-i="${i}"><span class="ib-r" aria-hidden="true">${i + 1}</span><span class="ib-n">${r.n}</span><span class="ib-t"><i style="--w:${(100 * Math.abs(r.v) / max).toFixed(1)}%"></i></span><span class="ib-v">${view === "model" ? r.v.toFixed(2) : (r.v > 0 ? "+" : "−") + Math.abs(r.v * 100).toFixed(0)}</span></button>`).join("");
     showDetail(0);
   };
   const modelRows = () => IMP.map(([n, v, t]) => ({ n, v, t }));
