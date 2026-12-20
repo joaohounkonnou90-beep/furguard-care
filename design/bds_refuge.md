@@ -1,6 +1,15 @@
-# FurGuard & Care — brand and design system v3 "Night shelter"
+# FurGuard & Care — brand and design system v4 "Light glass"
 
 Source of truth: `docs/elevate.css` (tokens at the top). Previous editorial system: `bds_refuge_v2_montserrat.md`.
+
+## v4: light glass (current)
+Warm Ivory is the page everywhere. Glass = white at 60% opacity + `backdrop-filter: saturate(1.6) blur(18px)`, a white
+1px edge and soft navy-tinted shadows, over a fixed ambient light (faint orange and mint radial glows). It is used only on
+the navigation bar, the hero statistic, the hero photo caption, the quiz panel, AI metrics and factor panels, the
+financial dashboard, the ledger and the security lab. Animal cards stay solid white and photo-first.
+Midnight Navy remains for headings, the security console (the one technical dark surface) and the footer.
+Orange strokes on light use #E5602E (>= 3:1); orange text on light uses #B8461F. Without backdrop-filter support the
+glass falls back to 80% white. Implementation: the "v4 Light glass layer" at the end of `docs/elevate.css`.
 
 ## Palette
 | Token | Hex | Use |
