@@ -708,3 +708,67 @@ section.engine{background:transparent!important;color:var(--ink);border-top:1px 
 /* tester and widget pages: glass on result and metric panels */
 .tiles,.result{background:var(--glass)!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge)!important;box-shadow:var(--glass-shadow)!important}
 .attack .console{background:var(--navy)!important;color:var(--terminal-ink)!important;border:1px solid #22324D!important}
+
+/* =====================================================================
+   v4.1 Premium polish (refinement only: same layout, palette and logic)
+   ===================================================================== */
+:root{
+  --blur:saturate(1.7) blur(24px);
+  --glass:rgba(255,255,255,.56);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.35),0 1px 2px rgba(16,27,45,.04),0 8px 22px rgba(16,27,45,.05),0 22px 48px rgba(16,27,45,.05);
+  --glass-shadow-lift:inset 0 1px 0 rgba(255,255,255,.95),0 2px 6px rgba(16,27,45,.05),0 18px 40px rgba(16,27,45,.09),0 40px 80px rgba(16,27,45,.07);
+  --peach:#FFE7DD; --ease-out:cubic-bezier(.2,.8,.2,1); --ease-spring:cubic-bezier(.34,1.4,.64,1);
+}
+/* glass: a faint top sheen and a hairline outer edge give the surface depth without weight */
+.topbar,.hero-band .stat,.hero-pet figcaption,.kpis,.imp,.imp-detail,.bill,.tot,.ledger .scroll,.attack,.caution,.quiz .wrap,.tiles,.result{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%)!important;
+  outline:1px solid rgba(16,27,45,.05);outline-offset:-1px}
+.topbar{background-image:none!important;outline:0}
+.hero-pet figcaption{background-color:rgba(255,255,255,.70)!important}
+
+/* buttons: smooth press, soft lift, orange glow on the primary action */
+button,.btnlink,.ctas a{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .25s var(--ease-out),transform .25s var(--ease-out)!important}
+button:not(:disabled):hover,.ctas a:hover{transform:translateY(-1px)}
+button:not(:disabled):active,.ctas a:active{transform:translateY(0) scale(.97)!important;transition-duration:.08s!important}
+.cta:not(:disabled):hover,#pay:not(:disabled):hover,#attack:not(:disabled):hover,.ctas a.go:hover{box-shadow:0 10px 24px rgba(229,96,46,.30),0 2px 6px rgba(229,96,46,.18)!important}
+.chips button:not([aria-pressed=true]):hover,#amts button:not([aria-pressed=true]):hover{border-color:rgba(16,27,45,.28)!important;background:#fff!important;box-shadow:0 6px 16px rgba(16,27,45,.07)!important}
+.chips button[aria-pressed=true],#amts button[aria-pressed=true]{box-shadow:0 8px 20px rgba(16,27,45,.18),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.chips button[aria-pressed=true]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:2px;box-shadow:0 0 0 3px rgba(255,117,69,.25)}
+#amts input:focus{box-shadow:0 0 0 4px var(--peach)!important;border-color:var(--orange-strong)!important}
+
+/* animal cards: photo-first, a gentle lift, warm hairline and a slow photo zoom */
+.pet{transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out),border-color .3s ease!important}
+.pet:hover,.pet:focus-within{transform:translateY(-6px)!important;border-color:rgba(229,96,46,.22)!important;
+  box-shadow:0 2px 6px rgba(16,27,45,.05),0 18px 38px rgba(16,27,45,.10),0 34px 70px rgba(229,96,46,.08)!important}
+.pet .pic svg,.pet .pic img{transition:transform .9s var(--ease-out)!important}
+.pet:hover .pic svg,.pet:hover .pic img{transform:scale(1.045)}
+.pet .ring{transition:transform .5s var(--ease-spring)}
+.pet:hover .ring{transform:rotate(-90deg) scale(1.06)}
+.pet:hover h3{color:var(--navy)}
+.pet .file>span{transition:transform .4s var(--ease-out)}
+.pet:hover .file>span:first-child{transform:translateY(-1px)}
+.pet.sel{border-color:rgba(16,27,45,.55)!important}
+
+/* factor rows and tabs: same palette, softer states */
+.engine button.ib{transition:background-color .2s ease,color .2s ease,transform .25s var(--ease-out)!important}
+.engine button.ib:hover{transform:translateX(2px)}
+.engine button.ib:active{transform:scale(.99)!important}
+
+/* selection feedback (added by motion.js on click) */
+@media (prefers-reduced-motion:no-preference){
+  .fg-pop{animation:fg-pop .42s var(--ease-spring)}
+  @keyframes fg-pop{0%{transform:scale(.96)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+  /* sections below the fold rise in gently once (motion.js adds .fg-rv / .fg-in) */
+  .fg-rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease-out),transform .9s var(--ease-out)}
+  .fg-rv.fg-in{opacity:1;transform:none}
+  html{scroll-behavior:smooth}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pet:hover,.pet:focus-within{transform:none!important}}
+
+/* soft divider glow between sections instead of hard rules */
+section.band+section.band,main+section.band,section.engine{border-top:0!important;position:relative}
+section.band+section.band::before,section.engine::before{content:"";position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(16,27,45,.10) 20%,rgba(16,27,45,.10) 80%,transparent)}
+
+/* touch screens: no hover lift that sticks after a tap */
+@media (hover:none){.pet:hover{transform:none!important}.pet:hover .pic img,.pet:hover .pic svg{transform:none}button:not(:disabled):hover,.ctas a:hover{transform:none}}

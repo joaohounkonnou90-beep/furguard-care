@@ -84,8 +84,32 @@
     }
   }
 
+
+  /* ---------- 4. Section reveal and selection feedback ---------- */
+  function reveal() {
+    if (!("IntersectionObserver" in window)) return;
+    const vh = window.innerHeight;
+    const els = [...document.querySelectorAll("section.band, .how, .site-foot .in")]
+      .filter((el) => el.getBoundingClientRect().top > vh * 0.9);   // only what starts below the fold: no flash
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("fg-in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    els.forEach((el) => { el.classList.add("fg-rv"); io.observe(el); });
+    const all = () => els.forEach((el) => el.classList.add("fg-in"));
+    addEventListener("beforeprint", all);
+    if (location.hash) setTimeout(all, 50);                            // deep links land on visible content
+  }
+  function pressFeedback() {
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".chips button, #amts button, [data-pick], .seg button, .ib");
+      if (!b) return;
+      b.classList.remove("fg-pop"); void b.offsetWidth; b.classList.add("fg-pop");
+      setTimeout(() => b.classList.remove("fg-pop"), 450);
+    }, true);
+  }
+
   function start() {
-    titles(); loading(); scan(document.body);
+    titles(); loading(); reveal(); pressFeedback(); scan(document.body);
     new MutationObserver((ms) => ms.forEach((m) => {
       if (m.type === "characterData") { const el = m.target.parentElement; if (el && el.matches(COUNT_SEL)) count(el, el.matches(quickSel)); return; }
       m.addedNodes.forEach((n) => { if (n.nodeType === 1) scan(n); });
