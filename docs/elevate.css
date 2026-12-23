@@ -1018,3 +1018,28 @@ header.hero-band{padding-block:clamp(56px,7vw,112px) clamp(72px,8vw,120px)!impor
   @view-transition{navigation:auto}
   .topbar{view-transition-name:topbar}
 }
+
+/* =====================================================================
+   v4.8 Quieter details, readable small text (same identity, CSS only)
+   ===================================================================== */
+/* no text under 12 px */
+.demo-tag,.file,.file .tag,.sim,.amts button small,.dfacts dt,.hp-score span,.hp-note,.ib-r,.kbhint kbd,.credit,.d-mid span{font-size:.75rem!important}
+.demo-tag,.file,.sim{letter-spacing:.04em!important;text-transform:none!important}
+.hp-score span,.amts button small{letter-spacing:0!important;text-transform:none!important}
+.credit{letter-spacing:0;line-height:1.3}
+th,.stack td::before{font-size:.8rem!important;letter-spacing:0!important;text-transform:none!important}
+.site-foot h2.fh{font:600 .875rem/1.4 var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+/* section labels: sentence case, one calm voice */
+.kicker,.eyebrow{font:600 .9rem/1.4 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;margin-bottom:10px!important}
+.q h2{font:600 .95rem/1.4 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important}
+/* sponsor block: one main title, then the form title */
+h2.sec{max-width:none!important}
+#gtitle{font-size:clamp(1.4rem,2.2vw,1.75rem)!important;letter-spacing:-.02em!important;margin-bottom:10px}
+/* the donut already shows the split */
+.bill .split{display:none!important}
+/* cards: no decorative coloured edge */
+.how .wrap>div:nth-child(n),.facts-band .wrap>div:nth-child(n){border-top:var(--hair)!important}
+.engine button.ib[aria-pressed=true]{background:#FFE7DD!important;box-shadow:none!important}
+/* comfortable line length, tighter gaps between sections */
+.matches .small,.ledger .wrap>.small,.coach .small{max-width:75ch}
+section.band:not(.quiz):not(.matches){padding-block:clamp(40px,5vw,68px)}

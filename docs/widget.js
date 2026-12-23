@@ -18,7 +18,7 @@
   const load = (src) => new Promise((ok, ko) => {
     const s = document.createElement("script"); s.src = BASE + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.append(s);
   });
-  const FG_V = "202612231651";
+  const FG_V = "202612231701";
   // Share the page's copy when the model script offers it (an older cached script may not).
   const json = (f) => window.FurGuardModel.loadJson ? window.FurGuardModel.loadJson(BASE + f + "?v=" + FG_V) : fetch(BASE + f + "?v=" + FG_V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 
