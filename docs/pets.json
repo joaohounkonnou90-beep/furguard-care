@@ -104,7 +104,12 @@
    "photo_amt": 8,
    "video_amt": 0,
    "state": 41401,
-   "description": "Hitam is a 4-year-old black dog, gentle and loyal."
+   "description": "Hitam is a 4-year-old black dog, gentle and loyal.",
+   "photo": "img/hitam.jpg",
+   "photo_srcset": "img/hitam-480.webp 480w, img/hitam-1024.webp 1024w",
+   "photo_credit": "rawpixel (CC0)",
+   "photo_source": "https://www.rawpixel.com/image/3283283/free-photo-image-dog-retriever-labrador-animal",
+   "photo_focus": "64% 40%"
   },
   {
    "id": "pet-02",
@@ -150,7 +155,12 @@
    "photo_amt": 5,
    "video_amt": 0,
    "state": 41401,
-   "description": "Max is a 9-year-old black dog, curious and used to other pets. Vaccinated and dewormed. A senior who just wants a quiet sofa and someone to come home to."
+   "description": "Max is a 9-year-old black dog, curious and used to other pets. Vaccinated and dewormed. A senior who just wants a quiet sofa and someone to come home to.",
+   "photo": "img/max.jpg",
+   "photo_srcset": "img/max-480.webp 480w, img/max-1024.webp 1024w",
+   "photo_credit": "rawpixel (CC0)",
+   "photo_source": "https://www.rawpixel.com/image/5918163/image-background-public-domain-green",
+   "photo_focus": "62% 45%"
   },
   {
    "id": "pet-04",
@@ -495,7 +505,12 @@
    "photo_amt": 2,
    "video_amt": 0,
    "state": 41336,
-   "description": "Honey is a 3-month-old brown puppy, good with children and calm."
+   "description": "Honey is a 3-month-old brown puppy, good with children and calm.",
+   "photo": "img/honey.jpg",
+   "photo_srcset": "img/honey-480.webp 480w, img/honey-1024.webp 1024w",
+   "photo_credit": "rawpixel (CC0)",
+   "photo_source": "https://www.rawpixel.com/image/3285614/free-photo-image-dog-animal-cute",
+   "photo_focus": "50% 45%"
   },
   {
    "id": "pet-20",
@@ -541,7 +556,12 @@
    "photo_amt": 5,
    "video_amt": 0,
    "state": 41326,
-   "description": "Coklat is a 3-month-old golden puppy, used to other pets and shy at first. Vaccinated and dewormed."
+   "description": "Coklat is a 3-month-old golden puppy, used to other pets and shy at first. Vaccinated and dewormed.",
+   "photo": "img/coklat.jpg",
+   "photo_srcset": "img/coklat-480.webp 480w, img/coklat-960.webp 960w",
+   "photo_credit": "StockSnap (CC0)",
+   "photo_source": "https://stocksnap.io/photo/brown-puppy-7DWDQY7PEW",
+   "photo_focus": "55% 60%"
   },
   {
    "id": "pet-22",
@@ -736,7 +756,7 @@
    "breed1": 266,
    "breed2": 0,
    "color1": 3,
-   "color2": 1,
+   "color2": 7,
    "maturity_size": 2,
    "fur_length": 1,
    "vaccinated": 1,
@@ -748,7 +768,12 @@
    "photo_amt": 8,
    "video_amt": 0,
    "state": 41326,
-   "description": "Luna is a 6-year-old golden cat, good with children and chatty. Vaccinated and dewormed."
+   "description": "Luna is a 6-year-old golden cat, good with children and chatty. Vaccinated and dewormed.",
+   "photo": "img/luna.jpg",
+   "photo_srcset": "img/luna-480.webp 480w, img/luna-683.webp 683w",
+   "photo_credit": "Flickr (CC0)",
+   "photo_source": "https://www.flickr.com/photos/197021411@N02/52526139054",
+   "photo_focus": "50% 28%"
   },
   {
    "id": "pet-33",
@@ -840,7 +865,12 @@
    "photo_amt": 2,
    "video_amt": 1,
    "state": 41401,
-   "description": "Pepper is a 11-month-old black kitten, calm and curious. Vaccinated and dewormed."
+   "description": "Pepper is a 11-month-old black kitten, calm and curious. Vaccinated and dewormed.",
+   "photo": "img/pepper.jpg",
+   "photo_srcset": "img/pepper-480.webp 480w, img/pepper-1024.webp 1024w",
+   "photo_credit": "rawpixel (CC0)",
+   "photo_source": "https://www.rawpixel.com/image/6067693/free-public-domain-cc0-photo",
+   "photo_focus": "66% 45%"
   },
   {
    "id": "pet-37",

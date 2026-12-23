@@ -102,6 +102,19 @@ FEATURED = {
              "photo_amt": 1, "video_amt": 0, "state": 41324, "description": "Lola is a 3-month-old puppy.",
              "photo": "img/lola.jpg", "photo_srcset": "img/lola-480.webp 480w, img/lola-933.webp 933w", "photo_credit": "Unsplash/Pexels", "photo_focus": "60% 34%"},
 }
+# Other generated profiles that also have a photo (all CC0), chosen to match the profile's species, age and
+# colour. Luna's second colour follows her photo; every other field is as generated.
+def photo(name, width, credit, source, focus):
+    return {"photo": f"img/{name}.jpg", "photo_srcset": f"img/{name}-480.webp 480w, img/{name}-{width}.webp {width}w",
+            "photo_credit": f"{credit} (CC0)", "photo_source": source, "photo_focus": focus}
+FEATURED.update({
+    "Hitam": photo("hitam", 1024, "rawpixel", "https://www.rawpixel.com/image/3283283/free-photo-image-dog-retriever-labrador-animal", "64% 40%"),
+    "Max": photo("max", 1024, "rawpixel", "https://www.rawpixel.com/image/5918163/image-background-public-domain-green", "62% 45%"),
+    "Pepper": photo("pepper", 1024, "rawpixel", "https://www.rawpixel.com/image/6067693/free-public-domain-cc0-photo", "66% 45%"),
+    "Luna": {"color2": 7, **photo("luna", 683, "Flickr", "https://www.flickr.com/photos/197021411@N02/52526139054", "50% 28%")},
+    "Honey": photo("honey", 1024, "rawpixel", "https://www.rawpixel.com/image/3285614/free-photo-image-dog-animal-cute", "50% 45%"),
+    "Coklat": photo("coklat", 960, "StockSnap", "https://stocksnap.io/photo/brown-puppy-7DWDQY7PEW", "55% 60%"),
+})
 for p in pets:
     if p["name"] in FEATURED:
         p.update(FEATURED[p["name"]])
