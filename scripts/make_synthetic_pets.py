@@ -10,6 +10,7 @@ Usage: python scripts/make_synthetic_pets.py  ->  docs/pets.json
 """
 import json
 import random
+import re
 from pathlib import Path
 
 SEED = 7
@@ -93,7 +94,7 @@ FEATURED = {
               "fur_length": 2, "vaccinated": 1, "dewormed": 1, "sterilized": 1, "health": 1, "quantity": 1, "fee": 200,
               "photo_amt": 1, "video_amt": 0, "state": 41336, "description": "Bella, 3 years old, gentle golden girl.",
               "raised_demo": 83, "photo": "img/bella.jpg", "photo_srcset": "img/bella-480.webp 480w, img/bella-933.webp 933w", "photo_credit": "Unsplash/Pexels", "photo_focus": "62% 34%"},
-    "Milo": {"age_months": 72, "gender": 1, "breed1": 265, "breed2": 0, "color1": 1, "color2": 7, "maturity_size": 2,
+    "Milo": {"age_months": 72, "gender": 1, "breed1": 265, "breed2": 0, "color1": 1, "color2": 3, "color3": 7, "maturity_size": 2,
              "fur_length": 1, "vaccinated": 1, "dewormed": 1, "sterilized": 1, "health": 1, "quantity": 1, "fee": 100,
              "photo_amt": 3, "video_amt": 0, "state": 41327, "description": "Milo, adult cat, quiet.",
              "photo": "img/milo.jpg", "photo_srcset": "img/milo-720.webp 720w, img/milo-1400.webp 1400w", "photo_credit": "Unsplash/Pexels", "photo_focus": "70% 52%"},
@@ -118,6 +119,14 @@ FEATURED.update({
 for p in pets:
     if p["name"] in FEATURED:
         p.update(FEATURED[p["name"]])
+
+# Keep each invented profile believable. Done after the draws, so the seed still gives the same pets.
+for p in pets:
+    p["description"] = re.sub(r"\ba (8|11|18)-", r"an \1-", p["description"])
+    if p["age_months"] < 4:  # too young to be sterilised, or to have waited long
+        if p["sterilized"] == 1:
+            p["sterilized"] = 2
+        p["description"] = p["description"].replace("Has been at the shelter for a while now.", "Arrived at the shelter with the litter.")
 
 # Equal risks are shown in file order: list the featured profiles first, in the brief's order.
 order = ["Bella", "Milo", "Lola"]

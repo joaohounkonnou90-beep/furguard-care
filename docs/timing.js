@@ -2,7 +2,7 @@
    Fills [data-fg-time="score"] (one risk score) and [data-fg-time="explain"] (score + 12-factor
    explanation) with the median of 5 timed passes after a warm-up. Nothing is claimed in advance. */
 (function () {
-  const FG_V = "202612231715";
+  const FG_V = "202612232049";
   const els = document.querySelectorAll("[data-fg-time]");
   if (!els.length || !window.FurGuardModel) return;
   const M = window.FurGuardModel;

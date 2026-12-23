@@ -65,7 +65,7 @@ The demo simulates payment, as the competition requires. In production the payme
 
 ## Fees shown to donors
 
-Card fee: Stripe Malaysia, 3% + RM 1.00 per transaction; recurring billing adds 0.7%. The fixed RM 1 makes small one-off gifts expensive (13% on RM 10), so the page encourages monthly sponsorships. Monthly care budgets come from a transparent rule table in `docs/index.html`, not from the model, and must be validated with a partner shelter.
+Card fee: Stripe Malaysia, 3% + RM 1.00 per transaction; recurring billing adds 0.7%. The fixed RM 1 makes small one-off gifts expensive (13% on RM 10), so the page encourages monthly sponsorships. Monthly care budgets come from a transparent rule table in `docs/furguard-shared.js`, not from the model, and must be validated with a partner shelter.
 
 ## Limitations
 

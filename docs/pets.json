@@ -38,7 +38,7 @@
    "breed1": 265,
    "breed2": 0,
    "color1": 1,
-   "color2": 7,
+   "color2": 3,
    "maturity_size": 2,
    "fur_length": 1,
    "vaccinated": 1,
@@ -51,6 +51,7 @@
    "video_amt": 0,
    "state": 41327,
    "description": "Milo, adult cat, quiet.",
+   "color3": 7,
    "photo": "img/milo.jpg",
    "photo_srcset": "img/milo-720.webp 720w, img/milo-1400.webp 1400w",
    "photo_credit": "Unsplash/Pexels",
@@ -132,7 +133,7 @@
    "photo_amt": 3,
    "video_amt": 0,
    "state": 41401,
-   "description": "Kaya is a 8-month-old white kitten, chatty and curious. Surrendered when the family moved abroad."
+   "description": "Kaya is an 8-month-old white kitten, chatty and curious. Surrendered when the family moved abroad."
   },
   {
    "id": "pet-03",
@@ -245,14 +246,14 @@
    "fur_length": 1,
    "vaccinated": 1,
    "dewormed": 1,
-   "sterilized": 1,
+   "sterilized": 2,
    "health": 1,
    "quantity": 1,
    "fee": 0,
    "photo_amt": 5,
    "video_amt": 1,
    "state": 41401,
-   "description": "Teddy is a 1-month-old white puppy, chatty and playful. Vaccinated and dewormed. Has been at the shelter for a while now."
+   "description": "Teddy is a 1-month-old white puppy, chatty and playful. Vaccinated and dewormed. Arrived at the shelter with the litter."
   },
   {
    "id": "pet-08",
@@ -268,7 +269,7 @@
    "fur_length": 1,
    "vaccinated": 2,
    "dewormed": 2,
-   "sterilized": 1,
+   "sterilized": 2,
    "health": 1,
    "quantity": 1,
    "fee": 0,
@@ -452,7 +453,7 @@
    "fur_length": 1,
    "vaccinated": 1,
    "dewormed": 1,
-   "sterilized": 1,
+   "sterilized": 2,
    "health": 1,
    "quantity": 1,
    "fee": 200,
@@ -526,7 +527,7 @@
    "fur_length": 1,
    "vaccinated": 3,
    "dewormed": 1,
-   "sterilized": 1,
+   "sterilized": 2,
    "health": 1,
    "quantity": 1,
    "fee": 0,
@@ -584,7 +585,7 @@
    "photo_amt": 1,
    "video_amt": 1,
    "state": 41330,
-   "description": "Oreo is a 3-month-old black kitten, playful and good with children. Vaccinated and dewormed. Has been at the shelter for a while now."
+   "description": "Oreo is a 3-month-old black kitten, playful and good with children. Vaccinated and dewormed. Arrived at the shelter with the litter."
   },
   {
    "id": "pet-23",
@@ -865,7 +866,7 @@
    "photo_amt": 2,
    "video_amt": 1,
    "state": 41401,
-   "description": "Pepper is a 11-month-old black kitten, calm and curious. Vaccinated and dewormed.",
+   "description": "Pepper is an 11-month-old black kitten, calm and curious. Vaccinated and dewormed.",
    "photo": "img/pepper.jpg",
    "photo_srcset": "img/pepper-480.webp 480w, img/pepper-1024.webp 1024w",
    "photo_credit": "rawpixel (CC0)",
@@ -886,7 +887,7 @@
    "fur_length": 1,
    "vaccinated": 2,
    "dewormed": 2,
-   "sterilized": 1,
+   "sterilized": 2,
    "health": 1,
    "quantity": 1,
    "fee": 200,

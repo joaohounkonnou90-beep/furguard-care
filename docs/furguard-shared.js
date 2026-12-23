@@ -14,24 +14,30 @@ function needs(p) {
   return { items, total: items.reduce((s, i) => s + i[1], 0) };
 }
 
-// --- One plain-language reason from the model's top positive factor ---
+// --- One plain-language reason from one of the model's positive factors ---
+// Only states what the listing says and what the model or the notebook shows. It never guesses why adopters
+// choose a pet, and never contradicts the listing (a vaccinated pet is not called "not yet vaccinated").
 function reason(p, f) {
-  const yrs = Math.floor(p.age_months / 12);
+  const age = p.age_months < 24 ? `${p.age_months} month${p.age_months === 1 ? "" : "s"}` : `${Math.floor(p.age_months / 12)} years`;
+  const words = String(p.description || "").trim().split(/\s+/).filter(Boolean).length;
+  const care = [["vaccinated", "vaccinated"], ["dewormed", "dewormed"], ["sterilized", "sterilised"]];
+  const missing = care.filter(([k]) => +p[k] === 2).map((c) => c[1]), unsure = care.filter(([k]) => +p[k] === 3).map((c) => c[1]);
+  const or = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " or " + l[l.length - 1] : l[0]);
+  const coat = (COLORS[p.color1] || ["This"])[0], photos = +p.photo_amt || 0;
   const m = {
-    age: p.age_months >= 84 ? `A senior at ${yrs} years: older pets wait the longest`
-      : p.age_months >= 24 ? `An adult at ${yrs} years: most adopters want a ${p.type === 2 ? "kitten" : "puppy"}`
-      : `At ${p.age_months} months, past the age most adopters look for`,
-    colour: `${COLORS[p.color1][0][0].toUpperCase() + COLORS[p.color1][0].slice(1)} coats are often overlooked`,
-    condition: "Has a health condition that worries adopters",
-    health: "Not yet vaccinated or sterilised",
-    photos: `Only ${p.photo_amt} photo${p.photo_amt === 1 ? "" : "s"} on the listing`,
-    description: "A short listing that says little about them",
-    breed: "Mixed breed, the least searched-for",
-    fee: `Adoption fee of RM ${p.fee}`,
-    size: "Larger size, harder to place in flats",
-    group: "Listed with siblings",
+    // Notebook, section 2: pets of 0-3 months have the lowest long-stay rate, every older group a higher one.
+    age: p.age_months > 3 ? `Aged ${age}: pets over 3 months waited longer in past listings` : `Aged ${age}`,
+    colour: `${coat[0].toUpperCase() + coat.slice(1)} coat: linked to a higher score`,
+    condition: +p.health > 1 ? "Has a health condition" : "Health status on the listing",
+    health: missing.length ? `Listed as not yet ${or(missing)}` : unsure.length ? `Not confirmed as ${or(unsure)}` : "Vaccination and sterilisation status",
+    photos: photos === 0 ? "No photo on the listing" : photos < 3 ? `Only ${photos} photo${photos === 1 ? "" : "s"} on the listing` : "Number of photos and videos",
+    description: words === 0 ? "No description on the listing" : words < 44 ? `Short description (${words} word${words === 1 ? "" : "s"})` : "Length and wording of the description",
+    breed: "Breed: linked to a higher score",
+    fee: +p.fee > 0 ? `Adoption fee of RM ${p.fee}` : "Listed without an adoption fee",
+    size: "Size and coat length: linked to a higher score",
+    group: +p.quantity > 1 ? `${p.quantity} pets in one listing` : "Listed alone",
     name: "Listed without a name",
-    state: "Listed in a state with fewer adopters",
+    state: "Location: linked to a higher score",
   };
   return m[f.key] || f.label;
 }
@@ -144,5 +150,11 @@ function petImage(p, size = 140, sw = 1.8) {
   return `<span class="ph"><img src="${esc(url)}" ${set} alt="${p.photo_credit ? `Stock photo used for the demo profile ${esc(p.name || "")}; not a real shelter animal` : `Photo of ${esc(p.name || "the pet")} from the shelter's listing`}" width="${size}" height="${size}" ${p.photo_focus && /^[0-9. %]+$/.test(p.photo_focus) ? `style="object-position:${p.photo_focus}" ` : ""}loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.ph').classList.add('fail')">${portrait(p, sw)}</span>`;
 }
 
-root.FurGuardShared = { COLORS, needs, reason, portrait, petImage, photoUrl };
+// Coat colours as text, each named once: "black, golden & white"
+function coatText(p) {
+  const l = [...new Set([p.color1, p.color2, p.color3].map(Number))].filter((c) => COLORS[c]).map((c) => COLORS[c][0]);
+  return l.length > 1 ? l.slice(0, -1).join(", ") + " & " + l[l.length - 1] : l[0] || "";
+}
+
+root.FurGuardShared = { coatText, COLORS, needs, reason, portrait, petImage, photoUrl };
 })(typeof window !== "undefined" ? window : globalThis);

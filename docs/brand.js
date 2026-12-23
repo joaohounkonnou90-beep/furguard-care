@@ -5,7 +5,7 @@
    (4) mirrors the bill into a donut; (5) lights the security layers from the Worker answers
    already printed in the console. */
 (function () {
-  const FG_V = "202612231715";
+  const FG_V = "202612232049";
   const $ = (i) => document.getElementById(i);
   const S = window.FurGuardShared, MDL = window.FurGuardModel;
   const ringSvg = (pct, cls) => `<svg class="ring ${cls || ""}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="trk"/><circle cx="22" cy="22" r="18" pathLength="100" class="val" stroke-dasharray="${pct} 100"/></svg>`;
@@ -41,13 +41,13 @@
 
   /* 3: what drives the prediction (mean |SHAP|, read from notebook section 6) */
   const IMP = [
-    ["Age", 0.63, "Older animals waited longer in the historical listings. Age is by far the strongest signal."],
-    ["Primary breed", 0.315, "Some breeds were adopted faster than others; generic or mixed labels carried less information."],
-    ["Description length", 0.26, "Listings with short or missing descriptions tended to wait longer. This is something a shelter can change."],
-    ["Animals in listing", 0.22, "Listings that offered several animals together, such as a litter, waited longer than listings of a single animal."],
+    ["Age", 0.63, "Pets up to 3 months old had the shortest waits in the historical listings; the long-stay rate peaks between 7 and 36 months. Age is by far the strongest signal."],
+    ["Primary breed", 0.315, "The main breed chosen on the listing. The effect differs from one breed to another."],
+    ["Description length", 0.26, "How long the description is, read together with its word count. The effect is not a straight line. This is something a shelter can change."],
+    ["Animals in listing", 0.22, "How many animals share the listing, such as a litter. The model tends to give a higher risk to listings with several animals."],
     ["Number of photos", 0.215, "Listings with few photos waited longer. Also something a shelter can change, and the shelter tester shows by how much."],
-    ["Sterilised", 0.19, "Sterilisation status was associated with time on the platform, in both directions depending on age."],
-    ["Description words", 0.145, "Word count adds to description length: richer text went with shorter waits."],
+    ["Sterilised", 0.19, "Whether the animal is sterilised, not sterilised or not confirmed. This is an association: it does not show that sterilising a pet changes its wait."],
+    ["Description words", 0.145, "The number of words, read together with description length. More words do not always mean a lower risk."],
     ["Mixed breed", 0.13, "Whether the animal was labelled as a mixed breed."],
     ["State", 0.128, "Where in Malaysia the listing was posted."],
     ["Adoption fee", 0.105, "Whether an adoption fee was asked, and how much."],
