@@ -18,8 +18,9 @@
   const load = (src) => new Promise((ok, ko) => {
     const s = document.createElement("script"); s.src = BASE + src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.append(s);
   });
-  const FG_V = "202612201746";
-  const json = (f) => fetch(BASE + f + "?v=" + FG_V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+  const FG_V = "202612231651";
+  // Share the page's copy when the model script offers it (an older cached script may not).
+  const json = (f) => window.FurGuardModel.loadJson ? window.FurGuardModel.loadJson(BASE + f + "?v=" + FG_V) : fetch(BASE + f + "?v=" + FG_V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 
   const CSS = `
     :host{all:initial;display:block;font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#101B2D;max-width:520px}

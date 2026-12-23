@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style id="fg-hold">body{opacity:0;background:#F8F6F0;animation:fg-show 0s 2s forwards}@keyframes fg-show{to{opacity:1}}</style>
 <meta name="theme-color" content="#F8F6F0">
 <title>Shelter tester · FurGuard &amp; Care</title>
 <meta name="description" content="Free for shelters: see a listing’s risk of waiting more than 100 days, the reasons behind it and the first thing to fix. Runs in your browser.">
@@ -35,12 +34,6 @@ h1,h2,h3{line-height:1.05;margin:0}
 .band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to main content</a>
-
-<style>
 header{background:var(--deep);color:#fff}
 header h1{font-size:clamp(32px,5vw,48px);font-weight:800}
 header p{margin:10px 0 0;max-width:62ch;color:#d6dcf0}
@@ -56,20 +49,6 @@ nav a[aria-current]{color:#fff;border-bottom:2px solid #ff9a87}
 .tiles div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 14px 12px}
 .tiles b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;color:#ff9a87;line-height:1.1}
 .tiles span{font-size:13px;color:#d6dcf0;line-height:1.3;display:block;margin-top:4px}
-</style>
-<div class="topbar"><div class="wrap"><nav><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><span class="nav-links"><a href="./">Sponsor a pet</a><a href="shelter.html" aria-current="page">Shelter tester</a><a href="widget.html">Listing widget</a><a href="./#how">How it works</a></span></nav></div></div>
-<header class="band"><div class="wrap">
-  <div class="hero">
-  <div>
-  <p class="kicker">For shelters · free risk check</p>
-  <h1>Will this pet wait <em>more than 100 days?</em></h1>
-  <p>Fill in a pet the way you would on its listing. You get its risk of a long wait, the reasons behind it, and the first thing to fix. Everything runs in your browser, free.</p>
-  </div>
-  <div class="tiles"><div><b>0.748</b><span>ROC-AUC, validated by rescuer</span></div><div><b data-fg-time="explain">…</b><span>per prediction with its explanation, measured in your browser</span></div><div><b>$0</b><span>server cost per prediction</span></div></div>
-  </div>
-</div></header>
-
-<style>
 main .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 @media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
@@ -87,7 +66,86 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) button{border-color:var(--deep)}}
 .err{grid-column:1/-1;color:var(--coral);font-weight:700;min-height:1.5em;margin:0}
 @media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+.result{position:sticky;top:16px;background:var(--card);border-radius:20px;padding:clamp(20px,3vw,32px)}
+@media(max-width:860px){.result{position:static}}
+.result h2{font-size:18px;color:var(--soft);font-weight:800}
+.dial{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
+.dial b{font-size:clamp(56px,9vw,88px);font-weight:800;line-height:1}
+.dial span{font-weight:800;font-size:18px}
+.meter{height:14px;border-radius:99px;background:linear-gradient(90deg,var(--calm),#e9b949 50%,var(--coral));position:relative;margin:14px 0 6px}
+.meter i{position:absolute;top:-6px;width:6px;height:26px;border-radius:4px;background:var(--ink);transform:translateX(-50%);transition:left .3s}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.base{font-size:14px;color:var(--soft);margin:12px 0 22px}
+.result h3{font-size:18px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:12px}
+.f .bar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.f .bar i{display:block;height:100%;border-radius:99px}
+.f em{font-style:normal;font-weight:800;white-space:nowrap}
+.up em{color:var(--coral)}.up .bar i{background:var(--coral)}
+.down em{color:var(--calm)}.down .bar i{background:var(--calm)}
+.note{font-size:14px;color:var(--soft);margin:18px 0 0}
+.mbar{display:none}
+@media(max-width:860px){
+  .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s,opacity .2s}
+  .mbar[data-off]{transform:translateY(140%);opacity:0;pointer-events:none}
+  .mbar b{font-size:26px;font-weight:800;color:#ff9a87}
+  .mbar span{flex:1;font-weight:700;font-size:15px}
+  .mbar a{color:#fff;font-weight:800;text-decoration:none;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px}
+  body{padding-bottom:84px}
+}
+.coach{background:var(--card)}
+.coach h2{font-size:clamp(26px,3.5vw,36px)}
+.coach .lead{max-width:62ch;color:var(--soft);margin:8px 0 18px}
+.drop{color:var(--ink);font-weight:500;position:relative;display:grid;justify-items:center;gap:8px;text-align:center;border:2px dashed light-dark(#c9cede,#3a4360);border-radius:18px;padding:clamp(22px,4vw,40px) 18px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--coral);background:light-dark(#fff6f4,#2a2026)}
+.drop svg{width:44px;height:44px;color:var(--coral)}
+.drop strong{font-size:18px}
+.drop .pick{display:inline-block;background:var(--coral);color:#fff;font-weight:800;border-radius:999px;padding:10px 20px;margin-top:4px}
+.drop small{color:var(--soft);font-size:13px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
+.shot{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.shot.best{border-color:var(--calm);box-shadow:0 0 0 2px var(--calm)}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.shot .in{padding:14px 16px;display:grid;gap:8px}
+.shot b{font-size:28px}
+.shot .badge{font-weight:800;color:var(--calm)}
+.shot ul{margin:0;padding-left:18px}
+.shot .nums{font-size:13px;color:var(--soft)}
+.check{margin-top:22px;background:var(--bg);border-radius:16px;padding:16px 18px}
+.check table{width:100%;border-collapse:collapse;font-size:14px}
+.check th,.check td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.facts-band{background:var(--card);font-size:14px;color:var(--soft)}
+.facts-band .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.facts-band b{display:block;color:var(--ink);font-size:22px}
+@media(max-width:700px){.facts-band .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="elevate.css?v=202612231651">
+<style>
+.site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
+.site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.site-foot b{color:#fff;margin-right:auto}
+.site-foot a{color:#e6eaf7;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="topbar"><div class="wrap"><nav><b class="brand"><a class="home" href="./"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</a></b><span class="nav-links"><a href="./">Sponsor a pet</a><a href="shelter.html" aria-current="page">Shelter tester</a><a href="widget.html">Listing widget</a><a href="./#how">How it works</a></span></nav></div></div>
+<header class="band"><div class="wrap">
+  <div class="hero">
+  <div>
+  <p class="kicker">For shelters · free risk check</p>
+  <h1>Will this pet wait <em>more than 100 days?</em></h1>
+  <p>Fill in a pet the way you would on its listing. You get its risk of a long wait, the reasons behind it, and the first thing to fix. Everything runs in your browser, free.</p>
+  </div>
+  <div class="tiles"><div><b>0.748</b><span>ROC-AUC, validated by rescuer</span></div><div><b data-fg-time="explain">…</b><span>per prediction with its explanation, measured in your browser</span></div><div><b>$0</b><span>server cost per prediction</span></div></div>
+  </div>
+</div></header>
+
 <main id="main" tabindex="-1" class="band"><div class="wrap">
 <form id="pet" novalidate>
   <div class="examples"><span>Try an example listing:</span>
@@ -125,35 +183,6 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
   <p class="err" id="err" role="alert"></p>
 </form>
 
-<style>
-.result{position:sticky;top:16px;background:var(--card);border-radius:20px;padding:clamp(20px,3vw,32px)}
-@media(max-width:860px){.result{position:static}}
-.result h2{font-size:18px;color:var(--soft);font-weight:800}
-.dial{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
-.dial b{font-size:clamp(56px,9vw,88px);font-weight:800;line-height:1}
-.dial span{font-weight:800;font-size:18px}
-.meter{height:14px;border-radius:99px;background:linear-gradient(90deg,var(--calm),#e9b949 50%,var(--coral));position:relative;margin:14px 0 6px}
-.meter i{position:absolute;top:-6px;width:6px;height:26px;border-radius:4px;background:var(--ink);transform:translateX(-50%);transition:left .3s}
-.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
-.base{font-size:14px;color:var(--soft);margin:12px 0 22px}
-.result h3{font-size:18px;margin-bottom:12px}
-.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:12px}
-.f .bar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.f .bar i{display:block;height:100%;border-radius:99px}
-.f em{font-style:normal;font-weight:800;white-space:nowrap}
-.up em{color:var(--coral)}.up .bar i{background:var(--coral)}
-.down em{color:var(--calm)}.down .bar i{background:var(--calm)}
-.note{font-size:14px;color:var(--soft);margin:18px 0 0}
-.mbar{display:none}
-@media(max-width:860px){
-  .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s,opacity .2s}
-  .mbar[data-off]{transform:translateY(140%);opacity:0;pointer-events:none}
-  .mbar b{font-size:26px;font-weight:800;color:#ff9a87}
-  .mbar span{flex:1;font-weight:700;font-size:15px}
-  .mbar a{color:#fff;font-weight:800;text-decoration:none;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px}
-  body{padding-bottom:84px}
-}
-</style>
 <aside class="result" id="result" aria-live="polite">
   <h2>Risk of waiting more than 100 days</h2>
   <div class="dial"><b id="pct">…</b><span id="verdict">loading the model</span></div>
@@ -165,37 +194,10 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
   <p class="note" id="hint"></p>
 </aside>
 </div></main>
-<div class="mbar" id="mbar" data-off aria-hidden="true"><b id="mpct">…</b><span id="mverdict">risk of a long wait</span><a href="#result">Why?</a></div>
+<div class="mbar" id="mbar" role="region" aria-label="Current risk" data-off aria-hidden="true"><b id="mpct">…</b><span id="mverdict">risk of a long wait</span><a href="#result">Why?</a></div>
 
-<style>
-.coach{background:var(--card)}
-.coach h2{font-size:clamp(26px,3.5vw,36px)}
-.coach .lead{max-width:62ch;color:var(--soft);margin:8px 0 18px}
-.drop{color:var(--ink);font-weight:500;position:relative;display:grid;justify-items:center;gap:8px;text-align:center;border:2px dashed light-dark(#c9cede,#3a4360);border-radius:18px;padding:clamp(22px,4vw,40px) 18px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
-.drop:hover,.drop.over{border-color:var(--coral);background:light-dark(#fff6f4,#2a2026)}
-.drop svg{width:44px;height:44px;color:var(--coral)}
-.drop strong{font-size:18px}
-.drop .pick{display:inline-block;background:var(--coral);color:#fff;font-weight:800;border-radius:999px;padding:10px 20px;margin-top:4px}
-.drop small{color:var(--soft);font-size:13px}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.drop:focus-within{outline:3px solid var(--coral);outline-offset:2px}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
-@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
-.shot{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
-.shot.best{border-color:var(--calm);box-shadow:0 0 0 2px var(--calm)}
-.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
-.shot .in{padding:14px 16px;display:grid;gap:8px}
-.shot b{font-size:28px}
-.shot .badge{font-weight:800;color:var(--calm)}
-.shot ul{margin:0;padding-left:18px}
-.shot .nums{font-size:13px;color:var(--soft)}
-.check{margin-top:22px;background:var(--bg);border-radius:16px;padding:16px 18px}
-.check table{width:100%;border-collapse:collapse;font-size:14px}
-.check th,.check td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
-.scroll{overflow-x:auto}
-</style>
-<section class="coach band" id="photos"><div class="wrap">
-  <h2>Photo coach</h2>
+<section class="coach band" id="photos" aria-labelledby="photosTitle"><div class="wrap">
+  <h2 id="photosTitle">Photo coach</h2>
   <p class="lead">Add up to three photos of the pet. Your browser measures sharpness, light, contrast and framing, picks the best cover photo and says what to fix. Photos never leave this page.</p>
   <label class="drop" id="drop">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>
@@ -218,21 +220,15 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
   <p class="small" style="color:var(--soft);margin-top:16px">These scores measure image quality, not clicks. PetFinder’s photo data predicts popularity poorly, so we promise no uplift, only clearer photos.</p>
 </div></section>
 
-<style>
-footer{background:var(--card);font-size:14px;color:var(--soft)}
-footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-footer b{display:block;color:var(--ink);font-size:22px}
-@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<footer class="band"><div class="wrap">
+<section class="facts-band band" aria-label="About this estimate"><div class="wrap">
   <div><b>0.748 ROC-AUC</b>LightGBM, 27 features a shelter can type in, 5-fold validation grouped by rescuer on 14,993 PetFinder.my listings.</div>
   <div><b>$0 per prediction</b>About 450 small decision trees evaluated in your browser: <span data-fg-time="score">a fraction of a millisecond</span> per score on this device. No data leaves this page.</div>
   <div><b>Read with care</b>Trained on Malaysian listings from 2018–2019. A high risk shows a pattern, not a verdict on the pet, and not proof that a donation changes the outcome.</div>
-</div></footer>
+</div></section>
 
-<script src="furguard-model.js?v=202612201746"></script>
-<script src="photo-coach.js?v=202612201746"></script>
-<script src="widget.js?v=202612201746" async></script>
+<script src="furguard-model.js?v=202612231651"></script>
+<script src="photo-coach.js?v=202612231651"></script>
+<script src="widget.js?v=202612231651" async></script>
 <script>
 {
 const $ = (i) => document.getElementById(i);
@@ -269,20 +265,28 @@ function readPet() {
 }
 function check(p) {
   const n = (v) => (v === "" ? NaN : +v);
-  if (!(n(p.age_months) >= 0 && n(p.age_months) <= 255)) return "Enter an age between 0 and 255 months.";
-  if (!(n(p.breed1) >= 1 && n(p.breed1) <= 307)) return "Enter a breed ID between 1 and 307, or choose a breed from the list.";
-  if (!(n(p.quantity) >= 1)) return "A listing has at least 1 pet.";
-  for (const k of ["fee", "photo_amt", "video_amt"]) if (!(n(p[k]) >= 0)) return "Fee, photos and videos cannot be negative or empty.";
-  return "";
+  if (!(n(p.age_months) >= 0 && n(p.age_months) <= 255)) return ["age_months", "Enter an age between 0 and 255 months."];
+  if (!(n(p.breed1) >= 1 && n(p.breed1) <= 307)) return ["breed_other", "Enter a breed ID between 1 and 307, or choose a breed from the list."];
+  if (!(n(p.quantity) >= 1)) return ["quantity", "A listing has at least 1 pet."];
+  for (const k of ["fee", "photo_amt", "video_amt"]) if (!(n(p[k]) >= 0)) return [k, "Fee, photos and videos cannot be negative or empty."];
+  return null;
 }
 
 let M = null;
 const pct = (x) => Math.round(x * 100);
 function render() {
   if (!M) return;
-  const p = readPet(), msg = check(p);
-  $("err").textContent = msg;
-  if (msg) return;
+  const p = readPet(), bad = check(p);
+  document.querySelectorAll("#pet [aria-invalid]").forEach((el) => { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); });
+  $("err").textContent = bad ? bad[1] : "";
+  $("result").classList.toggle("stale", !!bad);
+  if (bad) {
+    const el = $(bad[0]); el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", "err");
+    el.closest("label").after($("err"));   // the message sits next to its field
+    $("pct").textContent = $("mpct").textContent = "–";
+    $("verdict").textContent = $("mverdict").textContent = "check the form";
+    return;
+  }
   const r = FurGuardModel.predict(M.model, M.cal, M.spec, p);
   const v = pct(r.risk);
   $("pct").textContent = v + "%";
@@ -320,8 +324,8 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => { formIn = e.isIntersecting; upd(); }).observe($("pet"));
 }
 fill(EXAMPLES[1]);
-const FG_V = "202612201746";
-Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })))
+const FG_V = "202612231651";
+Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"].map((f) => FurGuardModel.loadJson(f + "?v=" + FG_V)))
   .then(([model, cal, spec]) => {
     M = { model, cal, spec };
     const typical = FurGuardModel.calibrate(cal, FurGuardModel.rawProba(model, spec.features.map((k) => Math.fround(spec.typical_values_for_what_if[k]))));
@@ -391,16 +395,8 @@ const drop = $("drop");
 drop.addEventListener("drop", (e) => handle(e.dataTransfer.files));
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<link rel="stylesheet" href="elevate.css?v=202612201746">
-<script src="motion.js?v=202612201746" defer></script>
-<script src="timing.js?v=202612201746" defer></script>
-<style>
-.site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
-.site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
-.site-foot b{color:#fff;margin-right:auto}
-.site-foot a{color:#e6eaf7;text-decoration:underline;text-underline-offset:3px}
-</style>
+<script src="motion.js?v=202612231651" defer></script>
+<script src="timing.js?v=202612231651" defer></script>
 <footer class="site-foot"><div class="in">
   <div class="f-brand"><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><p>AI-assisted monthly sponsorship for the pets who wait longest. Built for the PetFinder.my AI Fur Good hackathon on Kaggle.</p><p class="f-fine">Demo pets are invented; photos are credited stock images of other animals · test mode, no real payments.</p></div>
   <div><h2 class="fh">About FurGuard</h2><a href="./#engine">How the AI works</a><a href="./#give">Where the money goes</a><a href="./#ledger">Public ledger</a></div>

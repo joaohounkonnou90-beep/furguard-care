@@ -9,7 +9,9 @@ const grab = (file, sig) => {
 };
 const pageSrc = grab("docs/index.html", "function fees(gift)");
 const workerSrc = grab("worker/src/index.js", "function fees(gift, mode)");
-const page = (gift, mode) => new Function("state", pageSrc + "; return fees(" + gift + ");")({ mode });
+// Compiled once: rebuilding the function for each of the 999,002 cases took many minutes.
+const pageFees = new Function("state", "gift", pageSrc + "; return fees(gift);");
+const page = (gift, mode) => pageFees({ mode }, gift);
 const worker = new Function(workerSrc + "; return fees;")();
 const cents = (x) => Math.round(x * 100);
 let n = 0, fail = 0;

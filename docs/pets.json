@@ -25,6 +25,7 @@
    "description": "Bella, 3 years old, gentle golden girl.",
    "raised_demo": 83,
    "photo": "img/bella.jpg",
+   "photo_srcset": "img/bella-480.webp 480w, img/bella-933.webp 933w",
    "photo_credit": "Unsplash/Pexels",
    "photo_focus": "62% 34%"
   },
@@ -51,6 +52,7 @@
    "state": 41327,
    "description": "Milo, adult cat, quiet.",
    "photo": "img/milo.jpg",
+   "photo_srcset": "img/milo-720.webp 720w, img/milo-1400.webp 1400w",
    "photo_credit": "Unsplash/Pexels",
    "photo_focus": "70% 52%"
   },
@@ -77,6 +79,7 @@
    "state": 41324,
    "description": "Lola is a 3-month-old puppy.",
    "photo": "img/lola.jpg",
+   "photo_srcset": "img/lola-480.webp 480w, img/lola-933.webp 933w",
    "photo_credit": "Unsplash/Pexels",
    "photo_focus": "60% 34%"
   },

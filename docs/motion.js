@@ -66,7 +66,7 @@
     if (e.isIntersecting) { e.target.classList.add("fg-in"); titleIO.unobserve(e.target); }
   }), { threshold: 0.4 });
   function titles() {
-    document.querySelectorAll("main h1, header h1, section > .wrap > h2:not([id]), section h2.reveal").forEach((h) => {
+    document.querySelectorAll("section > .wrap > h2:not([id]), section h2.reveal").forEach((h) => {
       if (h.closest(".q, .bill, .attack")) return;
       words(h); h.classList.add("fg-words"); titleIO.observe(h);
     });

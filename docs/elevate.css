@@ -254,13 +254,13 @@ tbody tr:last-child td{border-bottom:0!important}
 .how b{display:block;font:800 1.25rem/1.25 var(--display)!important;letter-spacing:-.015em;color:var(--ink)!important;margin-bottom:8px}
 .how p{font-size:.92rem;line-height:1.55;color:var(--ink-secondary)!important;margin:0}
 .how a{color:var(--navy)!important;text-decoration:underline;text-underline-offset:3px}
-footer.band{background:var(--surface-muted)!important;color:var(--ink-secondary)!important;border-top:1px solid var(--border)}
-footer.band .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-@media(max-width:820px){footer.band .wrap{grid-template-columns:minmax(0,1fr)}}
-footer.band .wrap>div{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:var(--radius-md);padding:1.5rem;font-size:.92rem;color:var(--ink-secondary)}
-footer.band .wrap>div:nth-child(2){border-top-color:var(--mint-ink)}
-footer.band .wrap>div:nth-child(3){border-top-color:var(--orange)}
-footer.band b{display:block;font:800 1.25rem/1.25 var(--display);color:var(--ink);margin-bottom:8px}
+.facts-band{background:var(--surface-muted)!important;color:var(--ink-secondary)!important;border-top:1px solid var(--border)}
+.facts-band .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+@media(max-width:820px){.facts-band .wrap{grid-template-columns:minmax(0,1fr)}}
+.facts-band .wrap>div{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:var(--radius-md);padding:1.5rem;font-size:.92rem;color:var(--ink-secondary)}
+.facts-band .wrap>div:nth-child(2){border-top-color:var(--mint-ink)}
+.facts-band .wrap>div:nth-child(3){border-top-color:var(--orange)}
+.facts-band b{display:block;font:800 1.25rem/1.25 var(--display);color:var(--ink);margin-bottom:8px}
 .site-foot{background:var(--navy)!important;color:var(--slate-light)!important;border-top:0;font-size:.88rem!important;padding:clamp(40px,5vw,64px) max(5vw,16px) 28px!important}
 .site-foot b{color:var(--ivory)!important;font-family:var(--display);font-weight:800}
 .site-foot a{color:#DDE4EE!important;text-decoration:none!important;border-bottom:1px solid transparent;transition:border-color .18s ease,color .18s ease}
@@ -883,10 +883,10 @@ main p a:not(.btnlink):not(.go):not(.go2):hover,.how a:hover,.doc a:hover{text-d
 :root{--r-ctl:12px;--r-panel:20px;--r-card:24px;--hair:1px solid rgba(16,27,45,.07)}
 
 /* ---------- design system harmonisation (all pages) ---------- */
-.kpis,.imp,.imp-detail,.bill,.tot,.ledger .scroll,.attack,.quiz .wrap,.tiles,.result,.hero-band .stat,.caution,.listing,.side>div,.how .wrap>div,footer.band .wrap>div{border-radius:var(--r-panel)!important}
+.kpis,.imp,.imp-detail,.bill,.tot,.ledger .scroll,.attack,.quiz .wrap,.tiles,.result,.hero-band .stat,.caution,.listing,.side>div,.how .wrap>div,.facts-band .wrap>div{border-radius:var(--r-panel)!important}
 .pet,.hero-pet{border-radius:var(--r-card)!important}
 input,select,textarea,#amts button,.chips button{border-radius:var(--r-ctl)!important}
-.how .wrap>div,footer.band .wrap>div,.listing{box-shadow:var(--elev-1)!important;border:var(--hair)!important}
+.how .wrap>div,.facts-band .wrap>div,.listing{box-shadow:var(--elev-1)!important;border:var(--hair)!important}
 .how .wrap>div{border-top:3px solid var(--navy)!important}
 .how .wrap>div:nth-child(2){border-top-color:var(--mint-ink)!important}.how .wrap>div:nth-child(3){border-top-color:var(--orange-strong)!important}
 input,select,textarea{border:1px solid rgba(16,27,45,.14)!important;background:rgba(255,255,255,.86)!important;transition:border-color .2s ease,box-shadow .2s ease!important}
@@ -1003,3 +1003,18 @@ header.hero-band{padding-block:clamp(56px,7vw,112px) clamp(72px,8vw,120px)!impor
 [data-fg-time],.tiles b,.hp-score,#dPct,.kpis b,.tot b,.hero-band .stat .big,#pct,#mpct,.risk b,.ib-v,.dv b{font-variant-numeric:tabular-nums!important}
 /* 5. Footer links: 44 px touch targets on phones and touch screens */
 @media (max-width:860px),(pointer:coarse){.site-foot a{display:flex;align-items:center;min-height:44px}}
+
+/* v4.7 navigation, stability and form states */
+/* the brand name links home, without the menu-link look */
+.topbar nav a.home,.topbar nav a.home:hover{display:inline-flex!important;align-items:center;gap:10px;min-height:44px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--ink)!important;font:inherit!important}
+/* room is kept for the pet cards while the model loads, so nothing below jumps */
+#grid:empty{min-height:660px}
+@media(max-width:900px){#grid:empty{min-height:2000px}}
+#gtitle:focus{outline:none}
+#pet [aria-invalid=true]{border-color:var(--orange-strong)!important;box-shadow:0 0 0 4px var(--peach)!important}
+.result.stale .meter,.result.stale .scale,.result.stale .base,.result.stale h3,.result.stale #factors,.result.stale #hint{opacity:.35}
+/* pages cross-fade where the browser supports it; the top bar stays in place */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .topbar{view-transition-name:topbar}
+}

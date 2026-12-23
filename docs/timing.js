@@ -2,12 +2,12 @@
    Fills [data-fg-time="score"] (one risk score) and [data-fg-time="explain"] (score + 12-factor
    explanation) with the median of 5 timed passes after a warm-up. Nothing is claimed in advance. */
 (function () {
-  const FG_V = "202612201746";
+  const FG_V = "202612231651";
   const els = document.querySelectorAll("[data-fg-time]");
   if (!els.length || !window.FurGuardModel) return;
   const M = window.FurGuardModel;
   const fmt = (ms) => ms < 0.01 ? "<0.01 ms" : ms < 1 ? ms.toFixed(2) + " ms" : ms.toFixed(1) + " ms";
-  Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => r.json())))
+  Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => M.loadJson(f + "?v=" + FG_V)))
     .then(([model, cal, spec, pets]) => new Promise((ok) => {
       // Measure only once the page is idle, so the measurement never competes with the first render.
       const go = () => ok([model, cal, spec, pets]);

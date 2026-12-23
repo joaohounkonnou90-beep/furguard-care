@@ -92,15 +92,15 @@ FEATURED = {
     "Bella": {"age_months": 36, "gender": 2, "breed1": 307, "breed2": 0, "color1": 3, "color2": 0, "maturity_size": 2,
               "fur_length": 2, "vaccinated": 1, "dewormed": 1, "sterilized": 1, "health": 1, "quantity": 1, "fee": 200,
               "photo_amt": 1, "video_amt": 0, "state": 41336, "description": "Bella, 3 years old, gentle golden girl.",
-              "raised_demo": 83, "photo": "img/bella.jpg", "photo_credit": "Unsplash/Pexels", "photo_focus": "62% 34%"},
+              "raised_demo": 83, "photo": "img/bella.jpg", "photo_srcset": "img/bella-480.webp 480w, img/bella-933.webp 933w", "photo_credit": "Unsplash/Pexels", "photo_focus": "62% 34%"},
     "Milo": {"age_months": 72, "gender": 1, "breed1": 265, "breed2": 0, "color1": 1, "color2": 7, "maturity_size": 2,
              "fur_length": 1, "vaccinated": 1, "dewormed": 1, "sterilized": 1, "health": 1, "quantity": 1, "fee": 100,
              "photo_amt": 3, "video_amt": 0, "state": 41327, "description": "Milo, adult cat, quiet.",
-             "photo": "img/milo.jpg", "photo_credit": "Unsplash/Pexels", "photo_focus": "70% 52%"},
+             "photo": "img/milo.jpg", "photo_srcset": "img/milo-720.webp 720w, img/milo-1400.webp 1400w", "photo_credit": "Unsplash/Pexels", "photo_focus": "70% 52%"},
     "Lola": {"age_months": 3, "gender": 2, "breed1": 307, "breed2": 0, "color1": 6, "color2": 7, "maturity_size": 2,
              "fur_length": 2, "vaccinated": 2, "dewormed": 2, "sterilized": 3, "health": 1, "quantity": 1, "fee": 200,
              "photo_amt": 1, "video_amt": 0, "state": 41324, "description": "Lola is a 3-month-old puppy.",
-             "photo": "img/lola.jpg", "photo_credit": "Unsplash/Pexels", "photo_focus": "60% 34%"},
+             "photo": "img/lola.jpg", "photo_srcset": "img/lola-480.webp 480w, img/lola-933.webp 933w", "photo_credit": "Unsplash/Pexels", "photo_focus": "60% 34%"},
 }
 for p in pets:
     if p["name"] in FEATURED:

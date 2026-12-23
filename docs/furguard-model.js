@@ -107,7 +107,19 @@
     return { features: x, raw: raw, risk: calibrate(cal, raw), factors: explain(model, cal, spec, x) };
   }
 
-  const api = { makeFeatures, rawProba, calibrate, explain, predict, GROUPS };
+  // Each JSON file is fetched and parsed once per page, however many scripts ask for it.
+  const files = new Map();
+  function loadJson(url) {
+    const key = new URL(url, root.location ? root.location.href : undefined).href;
+    if (!files.has(key)) {
+      const p = fetch(key).then((r) => { if (!r.ok) throw new Error(key.split("/").pop().split("?")[0]); return r.json(); });
+      files.set(key, p);
+      p.catch(() => files.delete(key)); // a failed download can be tried again
+    }
+    return files.get(key);
+  }
+
+  const api = { loadJson, makeFeatures, rawProba, calibrate, explain, predict, GROUPS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FurGuardModel = api;
 })(typeof window !== "undefined" ? window : globalThis);

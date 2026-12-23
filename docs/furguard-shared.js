@@ -140,7 +140,8 @@ function petImage(p, size = 140, sw = 1.8) {
   const url = photoUrl(p);
   if (!url) return portrait(p, sw);
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  return `<span class="ph"><img src="${esc(url)}" alt="${p.photo_credit ? `Stock photo used for the demo profile ${esc(p.name || "")}; not a real shelter animal` : `Photo of ${esc(p.name || "the pet")} from the shelter's listing`}" width="${size}" height="${size}" ${p.photo_focus && /^[0-9. %]+$/.test(p.photo_focus) ? `style="object-position:${p.photo_focus}" ` : ""}loading="${p.photo_credit ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fail')">${portrait(p, sw)}</span>`;
+  const set = /^[\w./-]+ \d+w(, [\w./-]+ \d+w)*$/.test(p.photo_srcset || "") ? `srcset="${p.photo_srcset}" sizes="(max-width: 860px) 92vw, 460px" ` : "";
+  return `<span class="ph"><img src="${esc(url)}" ${set} alt="${p.photo_credit ? `Stock photo used for the demo profile ${esc(p.name || "")}; not a real shelter animal` : `Photo of ${esc(p.name || "the pet")} from the shelter's listing`}" width="${size}" height="${size}" ${p.photo_focus && /^[0-9. %]+$/.test(p.photo_focus) ? `style="object-position:${p.photo_focus}" ` : ""}loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.ph').classList.add('fail')">${portrait(p, sw)}</span>`;
 }
 
 root.FurGuardShared = { COLORS, needs, reason, portrait, petImage, photoUrl };

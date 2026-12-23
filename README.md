@@ -10,10 +10,11 @@ Browser-side machine learning that helps PetFinder.my shelters and donors find t
 | --- | --- |
 | Model 1 — long-stay risk (P(not adopted within 100 days)) | Trained and validated in a public Kaggle notebook |
 | Shelter tester — type a new pet, get a calibrated risk and its 3 main drivers | Live, runs 100 % in the browser |
-| Donor page — 3-question quiz, pets ranked by risk, monthly needs, exact fees, test-mode sponsorship, certificate, share link, ledger | Live (test mode, ledger kept in the browser) |
+| Donor page — 3-question quiz, pets ranked by risk, monthly needs, exact fees, test-mode sponsorship, certificate, share link, ledger | Live (test mode, shared public ledger) |
 | Photo coach — measures sharpness, light, contrast and framing in the browser, picks the best cover photo, and proves itself by re-scoring a blurred and a darkened copy | Live, on the shelter page |
 | Embeddable listing widget — one script tag under any listing, Shadow DOM, risk computed by the visitor's browser | Live |
-| Bot protection (Turnstile + Worker), public ledger, Stripe test checkout | In progress |
+| Bot protection (Turnstile + Worker) and public ledger | Live (test mode) |
+| Stripe test checkout | In progress |
 
 ## Model 1 results (5-fold CV grouped by `RescuerID`, 14,993 listings)
 

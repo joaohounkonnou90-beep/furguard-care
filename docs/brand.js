@@ -5,16 +5,16 @@
    (4) mirrors the bill into a donut; (5) lights the security layers from the Worker answers
    already printed in the console. */
 (function () {
-  const FG_V = "202612201746";
+  const FG_V = "202612231651";
   const $ = (i) => document.getElementById(i);
   const S = window.FurGuardShared, MDL = window.FurGuardModel;
   const ringSvg = (pct, cls) => `<svg class="ring ${cls || ""}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="trk"/><circle cx="22" cy="22" r="18" pathLength="100" class="val" stroke-dasharray="${pct} 100"/></svg>`;
 
   /* 1 + 2: hero profile and measured inference time */
   if ($("heroPet") && S && MDL) {
-    // Early paint: show the first featured profile's photo as soon as the small pets file arrives
-    // (the risk ring waits for the model, so no score is shown before it is computed).
-    let painted = null;
+    // The first profile's photo is already in the HTML, so the browser can fetch it at once;
+    // it is repainted only if the model ranks another pet first.
+    let painted = $("heroPet").dataset.pet || null;
     const paint = (p) => {
       const age = p.age_months < 24 ? `${p.age_months} months` : `${Math.floor(p.age_months / 12)} years`;
       $("hpArt").innerHTML = S.petImage(p) + (p.photo_credit ? `<span class="credit">Stock photo · ${p.photo_credit}</span>` : "");
@@ -23,8 +23,7 @@
       $("hpMeta").textContent = `${p.type === 1 ? "Dog" : "Cat"} · ${age}`;
       $("heroPet").classList.add("ready"); painted = p.id;
     };
-    fetch("pets.json?v=" + FG_V).then((r) => r.json()).then((d) => { if (!painted && d.pets[0]) { paint(d.pets[0]); $("hpRing").innerHTML = '<span class="hp-wait">scoring…</span>'; } }).catch(() => {});
-    new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))).then(() => Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => fetch(f + "?v=" + FG_V).then((r) => r.json()))))
+    new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0))).then(() => Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json", "pets.json"].map((f) => MDL.loadJson(f + "?v=" + FG_V))))
       .then(([model, cal, spec, pets]) => {
         const list = pets.pets;
         window.__fgEngine = { model, cal, spec, pets: list };
@@ -114,6 +113,8 @@
     if (v === "pet" && !pr) { $("impNote").textContent = "Pick a pet above first: its factors are then computed live."; return; }
     view = v; rows = v === "pet" ? pr : modelRows();
     $("tabModel").setAttribute("aria-selected", String(v === "model")); $("tabPet").setAttribute("aria-selected", String(v === "pet"));
+    $("tabModel").tabIndex = v === "model" ? 0 : -1; $("tabPet").tabIndex = v === "pet" ? 0 : -1;
+    bars.setAttribute("aria-labelledby", v === "model" ? "tabModel" : "tabPet");
     $("impNote").textContent = v === "model"
       ? "Mean contribution to the score (mean |SHAP|, log-odds), read from the SHAP chart in section 6 of the Kaggle notebook. Select a factor."
       : `Exact what-if effects for ${rows[0]?.pet || "this pet"}, in points of risk, computed now by the model. Orange raises the risk, mint lowers it.`;
@@ -124,6 +125,11 @@
     bars.addEventListener("click", (e) => { const b = e.target.closest(".ib"); if (b) showDetail(+b.dataset.i); });
     $("tabModel").addEventListener("click", () => setView("model"));
     $("tabPet").addEventListener("click", () => setView("pet"));
+    $("tabModel").parentElement.addEventListener("keydown", (e) => {
+      const v = { ArrowRight: view === "model" ? "pet" : "model", ArrowLeft: view === "model" ? "pet" : "model", Home: "model", End: "pet" }[e.key];
+      if (!v) return;
+      e.preventDefault(); setView(v); $(view === "model" ? "tabModel" : "tabPet").focus();
+    });
     $("grid") && new MutationObserver(() => { if (view === "pet") setView("pet"); }).observe($("grid"), { subtree: true, attributes: true, attributeFilter: ["class"] });
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { bars.classList.add("in"); io.disconnect(); } }), { threshold: 0.3 });
@@ -173,7 +179,7 @@
   const pm = $("paymsg");
   if (pm) new MutationObserver(() => {
     const t = pm.textContent || "";
-    pm.dataset.state = /^Recorded|^Already recorded/.test(t) ? "ok" : /^Checking/.test(t) ? "busy" : /^Not recorded|^Please wait|could not/.test(t) ? "err" : "";
+    pm.dataset.state = /^Recorded|^Already recorded/.test(t) ? "ok" : /^Checking/.test(t) ? "busy" : /^Not recorded|^Please wait|could not|did not load/.test(t) ? "err" : "";
     pm.setAttribute("role", pm.dataset.state === "err" ? "alert" : "status");
   }).observe(pm, { childList: true, characterData: true, subtree: true });
 

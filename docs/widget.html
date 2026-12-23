@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style id="fg-hold">body{opacity:0;background:#F8F6F0;animation:fg-show 0s 2s forwards}@keyframes fg-show{to{opacity:1}}</style>
 <meta name="theme-color" content="#F8F6F0">
 <title>Listing widget · FurGuard &amp; Care</title>
 <meta name="description" content="Two lines of code add a waiting-risk score and a Sponsor button under any pet listing. No server, no account.">
@@ -36,12 +35,6 @@ h1,h2,h3{line-height:1.05;margin:0}
 button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to main content</a>
-
-<style>
 header{background:var(--deep);color:#fff}
 nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-bottom:clamp(20px,3vw,36px)}
 nav b{font-size:18px;margin-right:auto}
@@ -57,20 +50,6 @@ nav a[aria-current]{color:#fff;border-bottom:2px solid #ff9a87}
 .tiles span{font-size:13px;color:#d6dcf0;line-height:1.3;display:block;margin-top:4px}
 header h1{font-size:clamp(32px,5vw,48px);font-weight:800;max-width:20ch}
 header p{margin:12px 0 0;max-width:62ch;color:#d6dcf0}
-</style>
-<div class="topbar"><div class="wrap"><nav><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><span class="nav-links"><a href="./">Sponsor a pet</a><a href="shelter.html">Shelter tester</a><a href="widget.html" aria-current="page">Listing widget</a><a href="./#how">How it works</a></span></nav></div></div>
-<header class="band"><div class="wrap">
-  <div class="hero">
-  <div>
-  <p class="kicker">For PetFinder.my and shelter sites</p>
-  <h1>Two lines of code under <em>any</em> pet listing</h1>
-  <p>Paste two lines under a listing, on PetFinder.my or a shelter’s own site. Every visitor then sees the pet’s risk of a long wait and a Sponsor button, computed in their own browser: no server, no account, nothing to pay per view.</p>
-  </div>
-  <div class="tiles"><div><b>2</b><span>lines of code to embed</span></div><div><b>0</b><span>servers or accounts</span></div><div><b>RM 0</b><span>cost per page view</span></div></div>
-  </div>
-</div></header>
-
-<style>
 .demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 @media(max-width:860px){.demo .wrap{grid-template-columns:minmax(0,1fr)}}
 .listing{border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--card)}
@@ -86,6 +65,29 @@ textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
 .err{color:var(--coral);font-weight:700;min-height:1.4em;margin:6px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 </style>
+<link rel="stylesheet" href="elevate.css?v=202612231651">
+<style>
+.site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
+.site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.site-foot b{color:#fff;margin-right:auto}
+.site-foot a{color:#e6eaf7;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="topbar"><div class="wrap"><nav><b class="brand"><a class="home" href="./"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</a></b><span class="nav-links"><a href="./">Sponsor a pet</a><a href="shelter.html">Shelter tester</a><a href="widget.html" aria-current="page">Listing widget</a><a href="./#how">How it works</a></span></nav></div></div>
+<header class="band"><div class="wrap">
+  <div class="hero">
+  <div>
+  <p class="kicker">For PetFinder.my and shelter sites</p>
+  <h1>Two lines of code under <em>any</em> pet listing</h1>
+  <p>Paste two lines under a listing, on PetFinder.my or a shelter’s own site. Every visitor then sees the pet’s risk of a long wait and a Sponsor button, computed in their own browser: no server, no account, nothing to pay per view.</p>
+  </div>
+  <div class="tiles"><div><b>2</b><span>lines of code to embed</span></div><div><b>0</b><span>servers or accounts</span></div><div><b>RM 0</b><span>cost per page view</span></div></div>
+  </div>
+</div></header>
+
 <main id="main" tabindex="-1" class="demo band"><div class="wrap">
   <div>
     <div class="listing">
@@ -142,15 +144,8 @@ $("copy").addEventListener("click", async () => {
 });
 }
 </script>
-<script src="widget.js?v=202612201746"></script>
-<link rel="stylesheet" href="elevate.css?v=202612201746">
-<script src="motion.js?v=202612201746" defer></script>
-<style>
-.site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
-.site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
-.site-foot b{color:#fff;margin-right:auto}
-.site-foot a{color:#e6eaf7;text-decoration:underline;text-underline-offset:3px}
-</style>
+<script src="widget.js?v=202612231651"></script>
+<script src="motion.js?v=202612231651" defer></script>
 <footer class="site-foot"><div class="in">
   <div class="f-brand"><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><p>AI-assisted monthly sponsorship for the pets who wait longest. Built for the PetFinder.my AI Fur Good hackathon on Kaggle.</p><p class="f-fine">Demo pets are invented; photos are credited stock images of other animals · test mode, no real payments.</p></div>
   <div><h2 class="fh">About FurGuard</h2><a href="./#engine">How the AI works</a><a href="./#give">Where the money goes</a><a href="./#ledger">Public ledger</a></div>
