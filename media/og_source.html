@@ -1,33 +1,32 @@
-<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:Inter;color:#101B2D;background:#F8F6F0}
-.bg{position:absolute;inset:0;background:radial-gradient(40% 50% at 86% 20%,rgba(255,117,69,.22),transparent 70%),radial-gradient(40% 60% at 0% 40%,rgba(168,220,200,.45),transparent 70%),radial-gradient(40% 40% at 60% 100%,rgba(255,117,69,.10),transparent 70%)}
-.l{position:absolute;left:64px;top:62px;width:640px}
-.k{display:flex;align-items:center;gap:12px;font:600 15px "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;color:#2F7D62}
-.logo{width:30px;height:30px;border-radius:9px;background:radial-gradient(circle at 70% 30%,#FF7545 0 26%,transparent 27%),#101B2D}
-h1{font:800 76px/1.02 Manrope;letter-spacing:-.045em;margin:22px 0 20px}h1 em{font-style:normal;color:#B8461F}
-p{font-size:22px;line-height:1.45;color:#33425A;max-width:600px}
-.s{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-radius:20px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 12px 32px rgba(16,27,45,.08);backdrop-filter:blur(20px);width:600px}
-.s div{padding:18px 22px;border-left:1px solid rgba(16,27,45,.08)}.s div:first-child{border:0}
-.s b{display:block;font:700 34px/1 "Space Grotesk";letter-spacing:-.03em}.s div:nth-child(1) b{color:#B8461F}.s div:nth-child(3) b{color:#2F7D62}
-.s span{display:block;margin-top:8px;font-size:14px;color:#52657D;line-height:1.35}
-.c{position:absolute;right:64px;top:54px;width:380px;height:520px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:inset 0 1px 0 #fff,0 24px 60px rgba(16,27,45,.16);border:1px solid rgba(255,255,255,.9)}
-.c img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
-.cr{position:absolute;top:14px;right:16px;font:500 11px "Space Grotesk";color:rgba(255,255,255,.9);text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.cap{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.74);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:space-between}
-.tag{font:600 11px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;background:#A8DCC8;color:#101B2D;padding:5px 9px;border-radius:99px;display:inline-block;margin-bottom:6px}
-.cap b{display:block;font:800 26px Manrope}.cap i{font-style:normal;font-size:14px;color:#52657D}
-.sc{display:flex;align-items:center;gap:10px}.sc svg{width:48px;height:48px;transform:rotate(-90deg)}.sc circle{fill:none;stroke-width:4.5}.sc .t{stroke:rgba(16,27,45,.08)}.sc .v{stroke:#E5602E;stroke-linecap:round}
-.sc strong{font:700 28px "Space Grotesk";color:#B8461F}
-.f{position:absolute;left:64px;bottom:30px;font:500 13px "Space Grotesk";color:#52657D;letter-spacing:.04em}
-</style></head><body><div class="bg"></div>
-<div class="l"><div class="k"><span class="logo"></span>FurGuard &amp; Care · PetFinder.my AI Fur Good</div>
-<h1>Every animal deserves to be <em>seen.</em></h1>
-<p>AI finds the pets most likely to wait longest, and turns visits into monthly care for them.</p>
-<div class="s"><div><b>0.748</b><span>ROC-AUC, grouped by rescuer</span></div><div><b>$0</b><span>hosting + inference, model in the browser</span></div><div><b>93%</b><span>of a RM 30 monthly gift reaches the shelter</span></div></div></div>
-<div class="c"><img src="bella_photo.jpg"><span class="cr">Stock photo · Unsplash/Pexels</span>
-<div class="cap"><div><span class="tag">Demo profile</span><b>Bella</b><i>Dog · 3 years</i></div><div class="sc"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" pathLength="100" class="t"/><circle cx="22" cy="22" r="18" pathLength="100" class="v" stroke-dasharray="77 100"/></svg><strong>77%</strong></div></div></div>
-<div class="f">Demo profiles are invented · stock photos of other animals · test-mode payments</div>
+<!doctype html><html lang="en"><meta charset="utf-8"><style>
+@font-face{font-family:Manrope;src:url(fonts/Manrope.woff2);font-weight:800}
+@font-face{font-family:Inter;src:url(fonts/Inter.woff2);font-weight:500}
+@font-face{font-family:Space;src:url(fonts/SpaceGrotesk.woff2);font-weight:600}
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#101B2D;color:#F8F6F0;font:500 34px/1.45 Inter}
+.l{position:absolute;left:112px;top:92px;bottom:88px;width:1010px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:20px;font:800 44px/1 Manrope;letter-spacing:-.03em}
+.brand svg{width:64px;height:64px}
+.k{font:600 29px/1.3 Space;color:#A8DCC8;margin-top:auto}
+h1{font:800 134px/1.03 Manrope;letter-spacing:-.045em;margin:20px 0 30px;white-space:nowrap}h1 em{font-style:normal;color:#FF7545}
+.lead{color:#C3CDD9;font-size:36px;max-width:24em}
+.s{display:flex;gap:64px;margin-top:auto}
+.s b{display:block;font:600 66px/1 Space;letter-spacing:-.04em}.s span{display:block;color:#C3CDD9;font-size:26px;line-height:1.35;margin-top:12px;white-space:nowrap}
+.s div:nth-child(1) b{color:#FF7545}.s div:nth-child(3) b{color:#A8DCC8}
+.r{position:absolute;right:92px;top:104px;width:680px}
+.por{width:680px;height:680px;border-radius:50%;padding:30px;background:conic-gradient(#FF7545 77%,#2A3C5A 0)}
+.por img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:60% 34%;border:16px solid #101B2D}
+.cap{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:24px}
+.cap b{font:600 124px/1 Space;letter-spacing:-.015em;color:#FF7545}
+.cap p{font-size:32px;line-height:1.3}.cap small{display:block;font-size:24px;color:#AEBBCB}
+body.card{height:960px}body.og{height:1008px}body.og .l{top:92px;bottom:96px}body.og .r{top:78px}
+.card .l{top:76px;bottom:80px}.card h1{font-size:146px;margin:16px 0 0}.card .lead{display:none}
+.card .r{top:56px;width:660px;right:100px}.card .por{width:640px;height:640px;margin:auto}.card .cap{margin-top:20px}
+</style><body class="card og">
+<div class="l"><div class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#F8F6F0"/><circle cx="43" cy="21" r="10" fill="#FF7545"/></svg>FurGuard &amp; Care</div>
+<p class="k">AI for animal welfare · PetFinder.my AI Fur Good</p>
+<h1>Every animal<br>deserves<br>to be <em>seen.</em></h1>
+<p class="lead">AI finds the pets most likely to wait longest, and turns visits into monthly care for them.</p>
+<div class="s"><div><b>0.748</b><span>ROC-AUC, grouped<br>by rescuer</span></div><div><b>$0</b><span>hosting + inference,<br>model in the browser</span></div><div><b>93%</b><span>of a RM 30 monthly gift<br>reaches the shelter</span></div></div></div>
+<div class="r"><div class="por"><img src="bella_photo.jpg" alt=""></div><div class="cap"><b>77%</b><p>Bella’s risk of waiting<br>more than 100 days<small>Invented demo pet · stock photo</small></p></div></div>
 </body></html>
