@@ -5,16 +5,17 @@
    (4) mirrors the bill into a donut; (5) lights the security layers from the Worker answers
    already printed in the console. */
 (function () {
-  const FG_V = "202612232049";
+  const FG_V = "202612240750";
   const $ = (i) => document.getElementById(i);
   const S = window.FurGuardShared, MDL = window.FurGuardModel;
   const ringSvg = (pct, cls) => `<svg class="ring ${cls || ""}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="trk"/><circle cx="22" cy="22" r="18" pathLength="100" class="val" stroke-dasharray="${pct} 100"/></svg>`;
 
   /* 1 + 2: hero profile and measured inference time */
-  if ($("heroPet") && S && MDL) {
+  if (S && MDL) {
     // The first profile's photo is already in the HTML, so the browser can fetch it at once;
     // it is repainted only if the model ranks another pet first.
-    let painted = $("heroPet").dataset.pet || null;
+    const hero = $("heroPet");
+    let painted = hero ? hero.dataset.pet || null : null;
     const paint = (p) => {
       const age = p.age_months < 24 ? `${p.age_months} months` : `${Math.floor(p.age_months / 12)} years`;
       $("hpArt").innerHTML = S.petImage(p) + (p.photo_credit ? `<span class="credit">Stock photo · ${p.photo_credit}</span>` : "");
@@ -28,6 +29,7 @@
         const list = pets.pets;
         window.__fgEngine = { model, cal, spec, pets: list };
         document.dispatchEvent(new Event("fg-engine-ready"));
+        if (!hero) return;
         // Rank with the score alone (one pass per pet; identical risk to predict()), explain nothing here.
         let best = null, bestRisk = -1;
         list.forEach((q) => { const r = MDL.calibrate(cal, MDL.rawProba(model, MDL.makeFeatures(q, spec))); if (r > bestRisk) { bestRisk = r; best = q; } });
@@ -36,7 +38,7 @@
         if (painted !== p.id) paint(p);
         $("hpRing").innerHTML = ringSvg(pct, "lg") + `<b>${pct}%</b><span>risk</span>`;
         $("heroPet").setAttribute("aria-label", `Demo profile: ${p.name}, historical risk of waiting more than 100 days ${pct}%`);
-      }).catch(() => { if (!painted) $("heroPet").hidden = true; else $("hpRing").innerHTML = '<span class="hp-wait">score unavailable</span>'; });
+      }).catch(() => { if (!hero) return; if (!painted) $("heroPet").hidden = true; else $("hpRing").innerHTML = '<span class="hp-wait">score unavailable</span>'; });
   }
 
   /* 3: what drives the prediction (mean |SHAP|, read from notebook section 6) */

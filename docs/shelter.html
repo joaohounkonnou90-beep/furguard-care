@@ -123,7 +123,8 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
 .facts-band b{display:block;color:var(--ink);font-size:22px}
 @media(max-width:700px){.facts-band .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="elevate.css?v=202612232049">
+<link rel="stylesheet" href="elevate.css?v=202612240750">
+<link rel="stylesheet" href="film.css?v=202612240750">
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
@@ -131,7 +132,7 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
 .site-foot a{color:#e6eaf7;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
-<body>
+<body class="f-shelter">
 <a class="skip" href="#main">Skip to main content</a>
 
 <div class="topbar"><div class="wrap"><nav><b class="brand"><a class="home" href="./"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</a></b><span class="nav-links"><a href="./">Sponsor a pet</a><a href="shelter.html" aria-current="page">Shelter tester</a><a href="widget.html">Listing widget</a><a href="./#how">How it works</a></span></nav></div></div>
@@ -139,7 +140,7 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
   <div class="hero">
   <div>
   <p class="kicker">For shelters · free risk check</p>
-  <h1>Will this pet wait <em>more than 100 days?</em></h1>
+  <h1>Check a listing <em>before</em> it goes live.</h1>
   <p>Fill in a pet the way you would on its listing. You get its risk of a long wait, the reasons behind it, and the first thing to fix. Everything runs in your browser, free.</p>
   </div>
   <div class="tiles"><div><b>0.748</b><span>ROC-AUC, validated by rescuer</span></div><div><b data-fg-time="explain">…</b><span>per prediction with its explanation, measured in your browser</span></div><div><b>$0</b><span>server cost per prediction</span></div></div>
@@ -196,7 +197,7 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
 </div></main>
 <div class="mbar" id="mbar" role="region" aria-label="Current risk" data-off aria-hidden="true"><b id="mpct">…</b><span id="mverdict">risk of a long wait</span><a href="#result">Why?</a></div>
 
-<section class="coach band" id="photos" aria-labelledby="photosTitle"><div class="wrap">
+<section class="coach band navy" id="photos" aria-labelledby="photosTitle"><div class="wrap">
   <h2 id="photosTitle">Photo coach</h2>
   <p class="lead">Add up to three photos of the pet. Your browser measures sharpness, light, contrast and framing, picks the best cover photo and says what to fix. Photos never leave this page.</p>
   <label class="drop" id="drop">
@@ -206,6 +207,7 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
     <small>JPG or PNG · checked in your browser, never uploaded</small>
     <input id="files" type="file" accept="image/*" multiple aria-label="Choose up to three photos of the pet">
   </label>
+  <p class="demo-shot"><button type="button" id="demoShot">Try it with a demo photo</button> <span class="pill">Photos stay in the browser</span></p>
   <div class="shots" id="shots"></div>
   <div class="check" id="check" hidden>
     <h3 style="font-size:18px;margin-bottom:6px">Does the coach really measure something?</h3>
@@ -226,9 +228,9 @@ button{font:inherit;font-weight:800;min-height:44px;padding:8px 16px;border-radi
   <div><b>Read with care</b>Trained on Malaysian listings from 2018–2019. A high risk shows a pattern, not a verdict on the pet, and not proof that a donation changes the outcome.</div>
 </div></section>
 
-<script src="furguard-model.js?v=202612232049"></script>
-<script src="photo-coach.js?v=202612232049"></script>
-<script src="widget.js?v=202612232049" async></script>
+<script src="furguard-model.js?v=202612240750"></script>
+<script src="photo-coach.js?v=202612240750"></script>
+<script src="widget.js?v=202612240750" async></script>
 <script>
 {
 const $ = (i) => document.getElementById(i);
@@ -324,7 +326,7 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => { formIn = e.isIntersecting; upd(); }).observe($("pet"));
 }
 fill(EXAMPLES[1]);
-const FG_V = "202612232049";
+const FG_V = "202612240750";
 Promise.all(["furguard_risk_trees.json", "calibration.json", "feature_spec.json"].map((f) => FurGuardModel.loadJson(f + "?v=" + FG_V)))
   .then(([model, cal, spec]) => {
     M = { model, cal, spec };
@@ -395,8 +397,9 @@ const drop = $("drop");
 drop.addEventListener("drop", (e) => handle(e.dataTransfer.files));
 }
 </script>
-<script src="motion.js?v=202612232049" defer></script>
-<script src="timing.js?v=202612232049" defer></script>
+<script src="motion.js?v=202612240750" defer></script>
+<script src="film.js?v=202612240750" defer></script>
+<script src="timing.js?v=202612240750" defer></script>
 <footer class="site-foot"><div class="in">
   <div class="f-brand"><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><p>AI-assisted monthly sponsorship for the pets who wait longest. Built for the PetFinder.my AI Fur Good hackathon on Kaggle.</p><p class="f-fine">Demo pets are invented; photos are credited stock images of other animals · test mode, no real payments.</p></div>
   <div><h2 class="fh">About FurGuard</h2><a href="./#engine">How the AI works</a><a href="./#give">Where the money goes</a><a href="./#ledger">Public ledger</a></div>

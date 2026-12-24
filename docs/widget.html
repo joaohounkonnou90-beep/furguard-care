@@ -65,7 +65,8 @@ textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
 .err{color:var(--coral);font-weight:700;min-height:1.4em;margin:6px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 </style>
-<link rel="stylesheet" href="elevate.css?v=202612232049">
+<link rel="stylesheet" href="elevate.css?v=202612240750">
+<link rel="stylesheet" href="film.css?v=202612240750">
 <style>
 .site-foot{background:#141c33;color:#aeb7d6;font-size:14px;padding:22px max(5vw,16px)}
 .site-foot .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
@@ -73,7 +74,7 @@ textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
 .site-foot a{color:#e6eaf7;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
-<body>
+<body class="f-widget">
 <a class="skip" href="#main">Skip to main content</a>
 
 <div class="topbar"><div class="wrap"><nav><b class="brand"><a class="home" href="./"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</a></b><span class="nav-links"><a href="./">Sponsor a pet</a><a href="shelter.html">Shelter tester</a><a href="widget.html" aria-current="page">Listing widget</a><a href="./#how">How it works</a></span></nav></div></div>
@@ -81,14 +82,12 @@ textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
   <div class="hero">
   <div>
   <p class="kicker">For PetFinder.my and shelter sites</p>
-  <h1>Two lines of code under <em>any</em> pet listing</h1>
+  <h1><em>Two</em> lines of code.</h1>
   <p>Paste two lines under a listing, on PetFinder.my or a shelter’s own site. Every visitor then sees the pet’s risk of a long wait and a Sponsor button, computed in their own browser: no server, no account, nothing to pay per view.</p>
+  <pre class="two" aria-label="The two lines, shortened"><span>&lt;div class="furguard-pet" data-pet='{…}'&gt;&lt;/div&gt;</span>
+<span class="m">&lt;script src="…/widget.js?v=202612240750" async&gt;&lt;/script&gt;</span></pre>
+  <p class="chips3"><span class="pill">No server</span><span class="pill">No account</span><span class="pill">RM 0 per view</span></p>
   </div>
-  <div class="tiles"><div><b>2</b><span>lines of code to embed</span></div><div><b>0</b><span>servers or accounts</span></div><div><b>RM 0</b><span>cost per page view</span></div></div>
-  </div>
-</div></header>
-
-<main id="main" tabindex="-1" class="demo band"><div class="wrap">
   <div>
     <div class="listing">
       <div class="site">Example listing on an invented shelter site</div>
@@ -99,15 +98,23 @@ textarea{width:100%;min-height:210px;font:13px/1.5 ui-monospace,Menlo,Consolas,m
     </div>
     <p class="small">The shelter and the listing are invented for this demo; the photo is a credited stock photo of another animal. The widget above is the real one, loaded from the same file a shelter would use.</p>
   </div>
+  </div>
+</div></header>
+
+<main id="main" tabindex="-1" class="demo band"><div class="wrap">
   <div class="side">
+    <div>
     <h2>Embed code</h2>
     <p class="small">Fill <code>data-pet</code> with the listing's fields (the same ones a shelter types on PetFinder.my) and point <code>data-sponsor-url</code> at the shelter's sponsorship page.</p>
     <pre id="code"></pre>
     <div class="row"><button id="copy">Copy the code</button><span class="small" id="copied" role="status"></span></div>
-    <h2 style="margin-top:24px">Try another pet</h2>
+    </div>
+    <div>
+    <h2>Try another pet</h2>
     <p class="small">Edit the fields and the widget updates. Type: 1 dog, 2 cat. Vaccinated, dewormed, sterilized: 1 yes, 2 no, 3 not sure. Health: 1 healthy, 2 minor injury, 3 serious injury. Add <code>"photo": "https://…"</code> with the address of the listing's photo and the illustration is replaced by it.</p>
     <textarea id="pet" spellcheck="false" aria-label="Pet fields as JSON"></textarea>
     <p class="err" id="err" role="alert"></p>
+    </div>
   </div>
 </div></main>
 
@@ -144,8 +151,8 @@ $("copy").addEventListener("click", async () => {
 });
 }
 </script>
-<script src="widget.js?v=202612232049"></script>
-<script src="motion.js?v=202612232049" defer></script>
+<script src="widget.js?v=202612240750"></script>
+<script src="motion.js?v=202612240750" defer></script>
 <footer class="site-foot"><div class="in">
   <div class="f-brand"><b class="brand"><span class="logo" aria-hidden="true"></span>FurGuard &amp; Care</b><p>AI-assisted monthly sponsorship for the pets who wait longest. Built for the PetFinder.my AI Fur Good hackathon on Kaggle.</p><p class="f-fine">Demo pets are invented; photos are credited stock images of other animals · test mode, no real payments.</p></div>
   <div><h2 class="fh">About FurGuard</h2><a href="./#engine">How the AI works</a><a href="./#give">Where the money goes</a><a href="./#ledger">Public ledger</a></div>
